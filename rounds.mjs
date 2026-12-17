@@ -1,4 +1,7 @@
 import { ARROWS, BEAT, CHESTS, COVES, HEIGHT, WIDTH, clamp, shuffled } from './public/catalog.js';
+import { startArena, tickArena, useAbility } from './arena.mjs';
+import { arcadeAction, arcadeScore, startArcade, tickArcade } from './arcade.mjs';
+import { partyAction, privateView, revealParty, startParty, tickParty } from './party.mjs';
 
 const int = n => Math.floor(Math.random() * n);
 const dist = (p, x, y) => Math.hypot(p.x - x, p.y - y);
@@ -25,6 +28,7 @@ export class Round {
   constructor(game, players, deck) {
     this.game = game;
     this.id = game.id;
+    this.turns = game.id === 'sketch' ? players.length : game.turns;
     this.t = 0;
     this.turn = 0;
     this.done = false;
@@ -59,6 +63,7 @@ export class Round {
 
   next() {
     this.turn++;
+    this.turnStart = this.t;
     this.clue = {};
     this.stage('go', this.game.seconds);
     for (const p of this.actors) {
@@ -71,6 +76,9 @@ export class Round {
       p.botDelay = 0.55 + Math.random() * Math.min(this.game.seconds - 0.9, 3);
     }
     const b = this.clue;
+    if (this.game.arena) startArena(this);
+    if (this.game.arcade) startArcade(this);
+    if (this.game.party) startParty(this);
     switch (this.id) {
       case 'quiz': {
         const q = this.deck.question(this.categories[this.turn - 1]);
@@ -128,6 +136,7 @@ export class Round {
   clearInput() {
     for (const p of this.actors) {
       p.dx = p.dy = 0;
+      if (p.holding && this.id === 'depth') arcadeAction(this, p, 'up');
       if (p.holding) p.locked = true;
       p.holding = false;
     }
@@ -146,6 +155,12 @@ export class Round {
   action(id, value) {
     const p = this.actors.find(a => a.id === id);
     if (!p || p.locked || this.phase !== 'go') return;
+    if (this.game.arcade) return arcadeAction(this, p, value);
+    if (this.game.party) return partyAction(this, p, value);
+    if (this.game.arena) {
+      if (value === 'use') useAbility(this, p);
+      return;
+    }
     if (this.game.pad === 'stick') {
       if (p.cooldown <= 0 && value === 'use') {
         p.boost = this.id === 'beam' ? 1.35 : 0.4;
@@ -190,12 +205,17 @@ export class Round {
   }
 
   reveal() {
+    if (this.game.party) {
+      revealParty(this);
+      this.stage('show', this.id === 'odd' ? 3.5 : 2.1);
+      return;
+    }
     if (this.id === 'split') {
       this.clue.votes = CHESTS.map((_, i) => this.actors.filter(p => p.answer === i).length);
     }
     if (this.correct !== undefined) this.clue.correct = this.correct;
     for (const p of this.actors) {
-      let points = 0;
+      let points = this.game.arcade ? arcadeScore(this, p) : 0;
       switch (this.id) {
         case 'quiz':
         case 'flip':
@@ -308,6 +328,11 @@ export class Round {
     if (this.done) return;
     this.t += dt;
     this.left = Math.max(0, this.left - dt);
+    if (this.game.arena) {
+      tickArena(this, dt);
+      if (!this.left) this.done = true;
+      return;
+    }
     if (this.phase === 'listen') {
       if (this.id === 'echo') {
         const beat = (this.span - this.left - 0.3) / 0.76;
@@ -318,14 +343,16 @@ export class Round {
     }
     if (this.phase === 'show') {
       if (!this.left) {
-        if (this.turn === this.game.turns) this.done = true;
+        if (this.turn === this.turns) this.done = true;
         else this.next();
       }
       return;
     }
     if (this.id === 'beam') this.clue.angle = precise(this.t * (1 + this.t * 0.018));
     if (this.id === 'pulse') this.clue.progress = precise(this.t % BEAT / BEAT);
-    for (const p of this.actors) {
+    if (this.game.arcade) tickArcade(this, dt);
+    else if (this.game.party) tickParty(this, dt);
+    else for (const p of this.actors) {
       if (p.bot) this.autopilot(p, dt);
       if (this.game.pad === 'stick') this.swim(p, dt);
       if (p.holding) {
@@ -336,30 +363,40 @@ export class Round {
         }
       }
     }
-    if (this.game.turns && this.actors.every(p => p.locked)) this.left = Math.min(this.left, 0.3);
+    if (this.turns && this.actors.every(p => p.locked)) this.left = Math.min(this.left, 0.3);
     if (!this.left) {
-      if (this.game.turns) this.reveal();
+      if (this.turns) this.reveal();
       else this.done = true;
     }
   }
 
-  frame(tv) {
+  frame(tv, id) {
     const actors = this.actors.map(p => {
       const view = { id: p.id, raw: p.raw, locked: p.locked };
       if (p.until > this.t || this.phase === 'show') view.gain = p.gain;
       if (this.game.pad === 'stick') {
         if (tv) Object.assign(view, { x: Math.round(p.x), y: Math.round(p.y), boost: p.boost > 0 });
         view.cooldown = precise(p.cooldown);
-        if (this.id === 'post') view.carrying = p.carrying;
+        if (this.id === 'post' || this.id === 'flag') view.carrying = p.carrying;
+        if (this.id === 'regatta') view.target = p.target;
+        if (this.id === 'reef') view.dir = p.dir;
+        if (this.id === 'trail') view.slow = p.slow > 0;
         if (this.id === 'beam') view.lit = p.lit;
       }
       if (this.id === 'echo') view.step = p.step;
       if (this.id === 'pour') view.fill = Math.round(p.fill);
+      if (this.id === 'hurdles') view.height = Math.round(p.height);
+      if (this.id === 'orbit') Object.assign(view, { angle: precise(p.angle), dir: p.dir });
+      if (this.id === 'sand') Object.assign(view, { stack: p.stack, block: p.block });
+      if (this.id === 'paddle') view.side = p.side;
+      if (this.id === 'depth') view.holding = p.holding;
       if (this.phase === 'show') view.answer = p.answer;
       return view;
     });
     return {
-      phase: this.phase, turn: this.turn, left: precise(this.left), span: this.span, t: precise(this.t),
+      phase: this.phase, turn: this.turn, turns: this.turns, left: precise(this.left), span: this.span, t: precise(this.t),
+      field: tv ? this.field : undefined,
+      ...privateView(this, id),
       clue: this.clue, actors, pearls: tv ? this.pearls : undefined,
       fish: tv && this.id === 'count' && this.phase === 'listen' ? this.correct : undefined
     };

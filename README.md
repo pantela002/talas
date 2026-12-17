@@ -1,7 +1,7 @@
 # Talas!
 
 A Serbian-language party game for a shared screen and **2–8 players**. Phones
-act as controllers. Pick from 12 mini-games, or try a practice match with bots.
+act as controllers. Pick from 34 mini-games, or try a practice match with bots.
 See [Uputstvo.txt](Uputstvo.txt) for the rules in Serbian.
 
 ## Run locally
@@ -16,7 +16,25 @@ npm start
 
 Open `http://127.0.0.1:3210` and choose **Napravi sobu**. For local play, connect
 the phones to the same Wi-Fi and scan the QR code. Use **Isprobaj džojstik**
-to test the controls. To play solo, select **Probaj protiv botova** instead.
+to test the controls. The TV and captain can pick **1, 3, 5, 7** or **Sve**
+(all eligible games). A match contains no repeats. If your selection is smaller
+than the requested length, the start button shows the actual number of games.
+
+## Test any game
+
+Open **Test igara** on the home screen or go to `http://127.0.0.1:3210/test`.
+On Windows, [Probaj.cmd](Probaj.cmd) starts a separate loopback-only instance
+at `http://127.0.0.1:3211/test`. Use [Pokreni.cmd](Pokreni.cmd) for a LAN party.
+
+- **Probaj** opens that exact game with bots. Select **Nove** to see the 22
+  additions. Choose 4, 6 or 8 total participants, including yourself.
+- Select 3, 5 or 7 games, then use **Dodaj** in the order you want or **Dopuni**
+  to fill empty slots at random. **Kreni** starts the sequence.
+- Use **Pauza** to retry, skip to the next selected game or return to the
+  catalog. A retry from the scoreboard replaces the last score.
+- Tests have separate in-memory question and word history. For a one-game
+  rehearsal with real phones, create a regular room, select **1** and
+  choose **Igre → Samo ova** for the game you want.
 
 ## Deploy to Railway
 

@@ -56,6 +56,14 @@ export function createDeck(bank, storage) {
     },
     words(count) {
       return deal(storage, prefix + "words", bank.words, count);
+    },
+    drawing() {
+      const [subject] = deal(storage, prefix + "drawing", bank.words, 1);
+      const other = shuffled(bank.words.filter(item => item.id !== subject.id)).slice(0, 3);
+      return { word: subject.word, options: shuffled([subject, ...other]).map(item => item.word) };
+    },
+    prompts(kind, items, count = 1) {
+      return deal(storage, prefix + kind, items, count);
     }
   };
 }

@@ -1,4 +1,7 @@
-import { CAPACITY, COLORS, CREWS, eligible, gameById, games } from './catalog.js';
+import {
+  CAPACITY, COLORS, CREWS, LENGTHS, PRACTICE_SIZES, eligible, festival, gameById, games,
+  playerRequirement, shuffled, unavailable
+} from './catalog.js';
 import { avatar, esc, icon, logo } from './art.js';
 import { bindStick, Stage, stick } from './stage.js';
 
@@ -9,7 +12,14 @@ const net = $('#net');
 const notice = $('#notice');
 const invite = new URLSearchParams(location.search).get('room')?.toUpperCase() ?? '';
 const internet = location.protocol === 'https:';
-let entry = location.pathname === '/join' || invite ? 'join' : 'home';
+let entry = location.pathname.startsWith('/test') ? 'test' : location.pathname === '/join' || invite ? 'join' : 'home';
+const seatKey = () => entry === 'test' ? 'talas:practice' : 'talas:seat';
+const lab = { size: 4, length: 1, list: [], query: '', filter: 'Sve', scroll: 0 };
+const byRelease = [...festival, ...games.filter(g => !festival.includes(g))];
+const filters = {
+  Sve: () => true, Nove: g => festival.includes(g), Džojstik: g => g.pad === 'stick',
+  Arkada: g => g.arcade, Timske: g => g.teams, 'Reči i kviz': g => ['quiz', 'letters', 'odd', 'sketch', 'estimate'].includes(g.id)
+};
 let socket, state, live, audio, retry, toastTimer, modalEvents, selectedNetwork = 0;
 let skin = Math.floor(Math.random() * CAPACITY);
 let lastReply, pending = false, lastSecond, connectionTries = 0;
@@ -43,7 +53,7 @@ function restore(store, key) {
 }
 
 Object.assign(prefs, restore(localStorage, 'talas:controls'));
-let ticket = restore(sessionStorage, 'talas:seat');
+let ticket = restore(sessionStorage, seatKey());
 if (ticket && (invite && ticket.code !== invite || entry === 'join' && ticket.tv)) ticket = null;
 const captain = () => state && (state.tv || state.leader === state.me);
 const me = () => state.people.find(p => p.id === state.me);
@@ -87,7 +97,7 @@ function send(action) {
 
 function forget(reason) {
   ticket = state = null;
-  remember(sessionStorage, 'talas:seat', null);
+  remember(sessionStorage, seatKey(), null);
   modal.close();
   selectedNetwork = 0;
   render();
@@ -137,7 +147,7 @@ function connect() {
     net.hidden = true;
     if (msg.type === 'ticket') {
       ticket = { token: msg.token, code: msg.code, tv: msg.tv };
-      remember(sessionStorage, 'talas:seat', ticket);
+      remember(sessionStorage, seatKey(), ticket);
     } else if (msg.type === 'left') {
       forget(msg.reason);
     } else if (msg.type === 'error') {
@@ -188,12 +198,12 @@ const brand = () => `<div class="brand">${logo}</div>`;
 
 function home() {
   return `<div class="home screen">
-    ${top(`<button data-do="games" class="catalog">${icon('grid', 20)} Mini-igre <small>${games.length}</small></button>`,
+    ${top(`<button data-do="lab" class="catalog">${icon('grid', 20)} Test igara <small>${games.length}</small></button>`,
       `<button class="help" data-do="help" aria-label="Kako se igra?">${icon('help', 22)}<span>Kako se igra?</span></button>`)}
     <main class="hero">
       <div class="hero-copy">
         <div class="hero-title">
-          <div class="overline">${icon('people', 20)} 2–8 igrača <i></i> ${icon('gamepad', 22)} 12 igara</div>
+          <div class="overline">${icon('people', 20)} 2–8 igrača <i></i> ${icon('gamepad', 22)} ${gameCount(games.length)}</div>
           <h1 class="wordmark">TALAS<span>!</span></h1>
         </div>
         <p class="slogan">Jedan ekran. Telefoni su džojstici.</p>
@@ -240,22 +250,33 @@ function seat(person) {
   </div>`;
 }
 
+function gameCount(n) {
+  const suffix = [11, 12, 13, 14].includes(n % 100) ? 'igara' : n % 10 === 1 ? 'igra' : [2, 3, 4].includes(n % 10) ? 'igre' : 'igara';
+  return `${n} ${suffix}`;
+}
+
+function numbers(options, value, cmd) {
+  return `<div class="segments">${options.map(n =>
+    `<button data-do="${cmd}" data-length="${n}" aria-pressed="${value === n}">${n === games.length ? 'Sve' : n}</button>`
+  ).join('')}</div>`;
+}
+
 function settings() {
   const liveSeats = online();
   const pool = state.selected.filter(id => eligible(gameById[id], liveSeats.length));
   const canStart = pool.length && liveSeats.some(p => !p.bot);
   const hint = !liveSeats.some(p => !p.bot) ? 'Čekamo prvi telefon…' :
     liveSeats.length < 2 ? 'Pozovi još nekog ili dodaj bota.' :
-    !pool.length ? 'Lučka pošta traži 4, 6 ili 8 igrača.' :
-    pool.length < state.selected.length ? 'Lučka pošta se igra sa 4, 6 ili 8 igrača.' : 'Bez ponavljanja igara u partiji.';
+    !pool.length ? unavailable(state.selected) :
+    pool.length < state.length ? `Dostupno: ${gameCount(pool.length)}. Ne ponavljamo igre.` :
+    'Bez ponavljanja igara u partiji.';
   const amount = Math.min(state.length, pool.length);
-  const rounds = amount ? ` · ${amount} ${amount === 1 ? 'runda' : [2,3,4].includes(amount) ? 'runde' : 'rundi'}` : '';
   return `<div class="match-config">
     <div class="config-row">
-      <div class="segments">${[3, 5, games.length].map(n => `<button data-do="length" data-length="${n}" aria-pressed="${state.length === n}">${n === games.length ? 'Sve' : n}</button>`).join('')}</div>
+      <div class="length-choice"><b>Broj igara</b>${numbers([...LENGTHS, games.length], state.length, 'length')}</div>
       ${btn('games', `Igre ${state.selected.length}/${games.length}`, 'grid', 'quiet compact')}
     </div>
-    ${btn('start', `Počni${rounds}`, 'play', 'sun big', canStart ? '' : 'disabled')}
+    ${btn('start', amount ? `Počni · ${gameCount(amount)}` : 'Počni', 'play', 'sun big', canStart ? '' : 'disabled')}
     <small>${hint}</small>
   </div>`;
 }
@@ -300,7 +321,12 @@ function gameStamp(g) {
 }
 
 function roundInfo() {
-  return `<div class="round-pill">${state.practice ? 'Proba' : 'Runda'} ${state.round} / ${state.total}</div>`;
+  return `<div class="round-pill">${state.practice ? 'Proba' : 'Igra'} ${state.round} / ${state.total}</div>`;
+}
+
+function practiceNav() {
+  return `${state.round < state.total ? btn('skip', 'Preskoči', 'right', 'quiet compact') : ''}
+    ${btn('leave', entry === 'test' ? 'Izbor igara' : 'Početak', 'grid', 'quiet compact')}`;
 }
 
 function brief() {
@@ -321,8 +347,8 @@ function brief() {
     <main class="brief-inner">
       ${gameStamp(g)}<h1>${g.name}</h1>${teamLabel}
       <p>${g.rules}</p>
-      ${!state.practice ? teams : `<p class="hint">${g.pad === 'stick' ? 'Strelice / WASD + razmak ili džojstik ispod igre.' : g.pad === 'choice' ? 'Izaberi odgovor dodirom, klikom ili tasterima 1–4.' : 'Igraj dodirom ili mišem.'}</p>`}
-      <div class="brief-actions">${actions}${!state.practice && captain() ? btn('confirm-lobby', 'Nazad u lobi', 'back', 'plain compact') : ''}</div>
+      ${!state.practice ? teams : `<p class="hint">Ti + ${state.people.length - 1} ${state.people.length === 4 ? 'bota' : 'botova'} · ${g.pad === 'stick' ? 'Strelice / WASD + razmak ili džojstik ispod igre.' : g.pad === 'choice' ? 'Dodir, klik ili tasteri 1–4.' : g.pad === 'pair' ? 'Strelice levo i desno ili dodir.' : g.arcade ? 'Razmak ili dugme na ekranu.' : 'Igraj dodirom ili mišem.'}</p>`}
+      <div class="brief-actions">${actions}${state.practice ? practiceNav() : captain() ? btn('confirm-lobby', 'Nazad u lobi', 'back', 'plain compact') : ''}</div>
     </main>
   </div>`;
 }
@@ -350,7 +376,8 @@ function paused() {
       ${gameStamp(gameById[state.game])}<h1>Pauza</h1>
       <p>${!state.tvOnline ? 'Čekamo da se vrati glavni ekran.' : missing.length ? `Čekamo vezu: ${missing.map(p => esc(p.name)).join(', ')}.` : 'Svi su tu. Nastavljamo kada budete spremni.'}</p>
       ${captain() ? btn('pause', 'Nastavi', 'play', 'sun big', blocked ? 'disabled' : '') : '<p>Kapiten nastavlja igru.</p>'}
-      ${!state.practice && captain() ? btn('confirm-lobby', 'Završi partiju', 'exit', 'quiet compact') : ''}
+      ${state.practice ? `<div class="brief-actions">${btn('retry', 'Ponovi igru', 'again', 'quiet compact')}${practiceNav()}</div>` :
+        captain() ? btn('confirm-lobby', 'Završi partiju', 'exit', 'quiet compact') : ''}
     </main>
   </div>`;
 }
@@ -366,8 +393,10 @@ function standings() {
     <b>${esc(p.name)}${p.online ? '' : ' · bez veze'}</b>
     ${final ? '' : `<span class="raw">${p.raw} ${icon('pearl', 16)}</span><span class="gain">+${p.delta}</span>`}
     <strong>${p.points}</strong></li>`).join('');
-  const buttons = final ? `${btn('again', 'Igraj ponovo', 'again', 'sun big')}${btn(state.practice ? 'leave' : 'lobby', state.practice ? 'Početak' : 'U lobi', 'back', 'quiet compact')}` :
-    `${btn('next', last ? 'Pobednik' : 'Sledeća runda', last ? 'trophy' : 'right', 'sun big')}${!state.practice ? btn('confirm-lobby', 'Prekini', 'exit', 'plain compact') : ''}`;
+  const buttons = final ? `${btn('again', 'Igraj ponovo', 'again', 'sun big')}${btn(state.practice ? 'leave' : 'lobby', state.practice ? entry === 'test' ? 'Izbor igara' : 'Početak' : 'U lobi', 'back', 'quiet compact')}` :
+    `${btn('next', last ? 'Pobednik' : 'Sledeća igra', last ? 'trophy' : 'right', 'sun big')}${state.practice ?
+      btn('retry', 'Ponovi igru', 'again', 'quiet compact') + btn('leave', entry === 'test' ? 'Izbor igara' : 'Početak', 'grid', 'quiet compact') :
+      btn('confirm-lobby', 'Prekini', 'exit', 'plain compact')}`;
   return `<div class="screen results">
     ${top(final ? brand() : roundInfo(), tool('help', 'Bodovanje', 'help'))}
     <main class="result-layout">
@@ -375,7 +404,7 @@ function standings() {
         ${final ? `<div class="trophy">${icon('trophy', 74)}</div>` : gameStamp(gameById[state.game])}
         <h1>${heading}</h1>
         ${final ? `<div class="winner-label">${winners.map(p => esc(p.name)).join(' · ')}</div>` :
-          `<p>Poredak posle ${state.round}. runde</p>`}
+          `<p>Poredak posle ${state.round}. igre</p>`}
       </div>
       <div class="rankings"><div class="list-title"><span>Ekipa</span><span>${final ? 'Ukupno' : 'Biseri · Dobitak · Ukupno'}</span></div>
         <ol>${rows}</ol></div>
@@ -392,7 +421,7 @@ function render() {
   live?.destroy();
   live = null;
   document.body.className = `${state && !state.tv ? 'controller ' : ''}${phase}${state?.practice ? ' demo' : ''}`;
-  if (!state) app.innerHTML = entry === 'join' ? joinForm() : home();
+  if (!state) app.innerHTML = entry === 'join' ? joinForm() : entry === 'test' ? testRoom() : home();
   else if (state.pause) app.innerHTML = paused();
   else if (phase === 'lobby') app.innerHTML = lobby();
   else if (phase === 'brief') app.innerHTML = brief();
@@ -403,7 +432,7 @@ function render() {
     app.innerHTML = `<div class="live">${gameHeader()}<main class="stage"></main></div>`;
     live = new Stage($('.stage'), state, prefs, send, tone);
   } else app.innerHTML = standings();
-  window.scrollTo(0, same ? scroll : 0);
+  window.scrollTo(0, phase === 'test' ? lab.scroll : same ? scroll : 0);
 }
 
 function dialog(kind, title, body) {
@@ -416,21 +445,86 @@ function dialog(kind, title, body) {
   modal.scrollTop = scroll;
 }
 
+function card(g, chosen, controls) {
+  const off = state && !eligible(g, online().length);
+  return `<article style="--tile:${g.color}" class="game-card${chosen ? ' chosen' : ''}" data-card="${g.id}">
+    <div>${gameStamp(g)}<div><h3>${g.name}</h3><small>${playerRequirement(g)}${off ? ' · Nedostaju igrači' : ''}</small></div></div>
+    <p>${g.rules}</p>${controls}</article>`;
+}
+
 function openGames() {
-  const choose = state?.phase === 'lobby' && captain();
-  const tiles = games.map(g => {
-    const chosen = choose && state.selected.includes(g.id);
-    return `<article style="--tile:${g.color}" class="game-card${chosen ? ' chosen' : ''}">
-      <div>${gameStamp(g)}<div><h3>${g.name}</h3><small>${g.teams ? 'Ekipe · 4, 6 ili 8' : '2–8 igrača'}</small></div></div>
-      <p>${g.rules}</p>
-      ${choose ? `<footer><button data-do="select" aria-pressed="${chosen}" data-game="${g.id}" ${chosen && state.selected.length === 1 ? 'disabled' : ''}>${chosen ? icon('check', 17) + ' Uključena' : 'Uključi'}</button>
-        <button data-do="only" data-game="${g.id}">Samo ova</button></footer>` :
-        `<button data-do="practice" data-game="${g.id}">${icon('play', 16)} Probaj</button>`}
-    </article>`;
+  const query = $('#picker-query')?.value ?? '';
+  const tiles = byRelease.map(g => {
+    const chosen = state.selected.includes(g.id);
+    return card(g, chosen, `<footer>
+      <button data-do="select" aria-pressed="${chosen}" data-game="${g.id}" ${chosen && state.selected.length === 1 ? 'disabled' : ''}>${chosen ? icon('check', 17) + ' Uključena' : 'Uključi'}</button>
+      <button data-do="only" data-game="${g.id}">Samo ova</button></footer>`);
   }).join('');
-  dialog('games', choose ? `Izbor igara · ${state.selected.length}/${games.length}` : 'Mini-igre',
-    `<div class="game-grid">${tiles}</div>${choose ? `<div class="dialog-foot">
-      ${btn('all', 'Uključi sve', 'grid', 'quiet compact')}${btn('close', 'Gotovo', 'check', 'sun compact')}</div>` : ''}`);
+  dialog('games', `Izbor igara · ${state.selected.length}/${games.length}`,
+    `<input type="search" id="picker-query" aria-label="Pretraži igre" placeholder="Pretraži igre…" value="${esc(query)}">
+      <div class="game-grid">${tiles}</div><div class="dialog-foot">
+      ${btn('all', 'Uključi sve', 'grid', 'quiet compact')}${btn('close', 'Gotovo', 'check', 'sun compact')}</div>`);
+  filterPicker(query);
+}
+
+const fold = text => text.trim().toLowerCase().replaceAll('đ', 'dj').normalize('NFD').replace(/\p{Mark}/gu, '');
+
+function filterPicker(query) {
+  for (const tile of modal.querySelectorAll('[data-card]')) {
+    tile.hidden = !fold(gameById[tile.dataset.card].name).includes(fold(query));
+  }
+}
+
+function testCards() {
+  const visible = byRelease.filter(g => filters[lab.filter](g) && fold(g.name).includes(fold(lab.query)));
+  return visible.map(g => {
+    const position = lab.list.indexOf(g.id);
+    const selected = position >= 0;
+    const start = `<button data-do="try" data-game="${g.id}">${icon('play', 16)} Probaj</button>`;
+    const add = `<button data-do="pick" data-game="${g.id}" aria-pressed="${selected}" ${!selected && lab.list.length >= lab.length ? 'disabled' : ''}>
+      ${selected ? `${position + 1}. Ukloni` : `${icon('add', 17)} Dodaj`}</button>`;
+    return card(g, selected, `<footer>${start}${lab.length > 1 ? add : ''}</footer>`);
+  }).join('') || '<p class="empty-filter">Nema rezultata. Probaj drugi naziv ili izaberi „Sve“.</p>';
+}
+
+function testBar() {
+  const full = lab.list.length === lab.length;
+  return `<div class="lab-bar">
+    <div><b>Broj igara</b>${numbers(LENGTHS, lab.length, 'test-length')}</div>
+    <div><b>Igrači sa botovima</b>${numbers(PRACTICE_SIZES, lab.size, 'test-size')}</div>
+    <div class="lab-buttons">
+      ${lab.length > 1 ? btn('mix', 'Dopuni', 'again', 'quiet compact', full ? 'disabled' : '') : ''}
+      ${btn('play-list', lab.length === 1 ? 'Nasumična igra' : `Kreni · ${lab.list.length}/${lab.length}`, 'play', 'sun compact', full || lab.length === 1 ? '' : 'disabled')}
+    </div>
+    ${lab.length > 1 ? `<div class="lab-order">${lab.list.length ? lab.list.map((id, i) =>
+      `<button data-do="pick" data-game="${id}" title="Ukloni">${i+1}. ${gameById[id].name} ${icon('close', 14)}</button>`).join('') :
+      '<small>Dodaj igre željenim redom ili dopuni izbor nasumično.</small>'}</div>` : ''}
+  </div>`;
+}
+
+function testRoom() {
+  return `<div class="screen lab">
+    ${top(btn('home', 'Početak', 'back', 'quiet compact'), tool('prefs', 'Kontrole', 'settings'))}
+    <main>
+      <div class="lab-title"><div><h1>Test igara</h1>
+        <p>Izaberi „Probaj“ za jednu igru. Za seriju odaberi broj igara i sastavi svoj redosled.</p></div>
+        <input type="search" id="lab-query" placeholder="Pretraži ${gameCount(games.length)}…" aria-label="Pretraži igre" value="${esc(lab.query)}">
+      </div>
+      <div class="lab-filters">${Object.keys(filters).map(label =>
+        `<button data-do="filter" data-filter="${label}" aria-pressed="${label === lab.filter}">${label}</button>`).join('')}</div>
+      ${testBar()}<div class="game-grid">${testCards()}</div>
+    </main>
+  </div>`;
+}
+
+function updateTest() {
+  $('.lab-bar').outerHTML = testBar();
+  $('.lab .game-grid').innerHTML = testCards();
+}
+
+function tryGames(list) {
+  lab.scroll = window.scrollY;
+  enter({ type: 'create', practice: true, games: list, players: lab.size });
 }
 
 function controls() {
@@ -446,14 +540,14 @@ function help() {
   dialog('help', 'Kako se igra?', `<ol class="help-steps">
     <li><b>Na velikom ekranu</b><p>Otvori sobu na računaru ili TV-u. Ovaj prozor ostaje otvoren do kraja partije.</p></li>
     <li><b>Na telefonu</b><p>${internet ? 'Otvori pozivnicu ili skeniraj QR kod' : 'Na istom Wi-Fi-ju skeniraj QR kod'}, izaberi ime i uđi. Prvi telefon je kapiten. Ako si sam, izaberi probu protiv botova.</p></li>
-    <li><b>Izaberi igre</b><p>Kapiten i TV biraju igre i dužinu partije. Svaki igrač potvrđuje da je spreman. Igre se ne ponavljaju u istoj partiji.</p></li>
+    <li><b>Izaberi igre</b><p>Kapiten i TV biraju 1, 3, 5, 7 ili sve dostupne igre. Igraj jednu po jednu sa botovima preko dugmeta „Test igara“.</p></li>
     <li><b>Bodovanje</b><p>Biseri određuju plasman u rundi. Mesta nose 10, 8, 6, 5, 4, 3, 2 i 1 poen. Isti broj bisera deli mesto. Bez bisera nema poena. Najveći zbir pobeđuje!</p></li>
   </ol>${btn('close', 'Razumem', 'check')}`);
 }
 
 function openEntry(mode) {
   entry = mode;
-  history.replaceState(null, '', mode === 'join' ? '/join' : '/');
+  history.replaceState(null, '', mode === 'home' ? '/' : `/${mode}`);
   render();
 }
 
@@ -492,6 +586,11 @@ document.addEventListener('submit', e => {
 });
 document.addEventListener('input', e => {
   if (e.target.id === 'code') e.target.value = e.target.value.toUpperCase().replace(/[^A-Z]/g, '');
+  if (e.target.id === 'picker-query') filterPicker(e.target.value);
+  if (e.target.id === 'lab-query') {
+    lab.query = e.target.value;
+    $('.lab .game-grid').innerHTML = testCards();
+  }
 });
 document.addEventListener('change', e => {
   if (e.target.id === 'network') {
@@ -515,6 +614,34 @@ document.addEventListener('click', e => {
   switch (command) {
     case 'home': openEntry('home'); break;
     case 'join': openEntry('join'); break;
+    case 'lab': openEntry('test'); break;
+    case 'test-length':
+      lab.length = Number(button.dataset.length);
+      lab.list = lab.length === 1 ? [] : lab.list.slice(0, lab.length);
+      updateTest();
+      break;
+    case 'test-size':
+      lab.size = Number(button.dataset.length);
+      updateTest();
+      break;
+    case 'filter':
+      lab.filter = button.dataset.filter;
+      for (const tab of document.querySelectorAll('[data-filter]')) tab.setAttribute('aria-pressed', tab === button);
+      $('.lab .game-grid').innerHTML = testCards();
+      break;
+    case 'try': tryGames([game]); break;
+    case 'pick':
+      if (lab.list.includes(game)) lab.list = lab.list.filter(id => id !== game);
+      else if (lab.list.length < lab.length) lab.list.push(game);
+      updateTest();
+      break;
+    case 'mix':
+      lab.list = [...lab.list, ...shuffled(games.map(g => g.id).filter(id => !lab.list.includes(id)))].slice(0, lab.length);
+      updateTest();
+      break;
+    case 'play-list':
+      tryGames(lab.length === 1 ? [shuffled(games)[0].id] : lab.list);
+      break;
     case 'create': enter({ type: 'create' }); break;
     case 'practice': enter({ type: 'create', practice: true, game }); break;
     case 'prevSkin':

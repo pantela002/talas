@@ -5,7 +5,7 @@ import WebSocket from 'ws';
 import { library } from '../library.mjs';
 import { station } from '../server.mjs';
 
-async function openRoom(t, config, host) {
+async function openRoom(t, config, host, message = { type: 'create' }) {
   const bind = '127.0.0.1';
   const server = station({ bind, deck: library(), ...config });
   server.listen(0, bind);
@@ -24,9 +24,31 @@ async function openRoom(t, config, host) {
       if (msg.type === 'state' || msg.type === 'error') resolve(msg);
     });
   });
-  ws.send(JSON.stringify({ type: 'create' }));
-  return { local, msg: await result };
+  ws.send(JSON.stringify(message));
+  return { local, ws, msg: await result };
 }
+
+test('the test page can run one chosen game without consuming the real room deck', { timeout: 6500 }, async t => {
+  const deck = library();
+  let draws = 0;
+  const liveDeck = { ...deck, question(category) { draws++; return deck.question(category); } };
+  const { local, ws, msg } = await openRoom(t, { deck: liveDeck }, null, { type: 'create', practice: true, games: ['quiz'] });
+  const page = await fetch(`http://${local}/test`);
+  assert.equal(page.status, 200);
+  assert.match(await page.text(), /app\.js/);
+  assert.equal(msg.game, 'quiz');
+  assert.equal(msg.total, 1);
+  const started = new Promise(resolve => {
+    ws.on('message', data => {
+      const frame = JSON.parse(data);
+      if (frame.clue?.options) resolve(frame);
+    });
+  });
+  ws.send(JSON.stringify({ type: 'begin', rev: msg.rev }));
+  const frame = await started;
+  assert.equal(frame.clue.options.length, 4);
+  assert.equal(draws, 0);
+});
 
 test('Railway serves health checks and invites over the HTTPS domain used by the TV', { timeout: 5000 }, async t => {
   const { local, msg } = await openRoom(t, { hosted: true, railwayDomain: 'talas.up.railway.app' }, 'play.example.com');

@@ -10,7 +10,6 @@ import QRCode from 'qrcode';
 import { WebSocket, WebSocketServer } from 'ws';
 import { library } from './library.mjs';
 import { GameError, Room } from './room.mjs';
-import { games } from './public/catalog.js';
 
 const alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ';
 function roomCode(rooms) {
@@ -40,7 +39,7 @@ function assets() {
     const type = types[path.split('.').at(-1)];
     files.set(route, { type, data: readFileSync(new URL(path, import.meta.url)) });
   }
-  for (const file of ['index.html', 'app.css', 'app.js', 'catalog.js', 'art.js', 'stage.js', 'water.js', 'tide.svg', 'logo.svg']) {
+  for (const file of ['index.html', 'app.css', 'app.js', 'catalog.js', 'art.js', 'stage.js', 'water.js', 'arcade.js', 'tide.svg', 'logo.svg']) {
     add('/' + file, './public/' + file);
   }
   for (const lang of ['latin', 'latin-ext']) {
@@ -64,6 +63,7 @@ function httpsOrigin(value) {
 
 export function station({ bind, deck, publicUrl, railwayDomain, hosted = false }) {
   const files = assets();
+  const practiceDeck = library();
   const rooms = new Map();
   const links = new Map();
   const canonical = publicUrl ? httpsOrigin(publicUrl) : null;
@@ -80,7 +80,7 @@ export function station({ bind, deck, publicUrl, railwayDomain, hosted = false }
 
   const server = createServer(async (req, res) => {
     const path = req.url.split('?')[0];
-    const asset = files.get(path === '/' || path === '/join' ? '/index.html' : path);
+    const asset = files.get(['/', '/join', '/test', '/test/'].includes(path) ? '/index.html' : path);
     res.setHeader('Cache-Control', 'no-store');
     if (path === '/health') {
       res.setHeader('Content-Type', 'application/json');
@@ -125,11 +125,18 @@ export function station({ bind, deck, publicUrl, railwayDomain, hosted = false }
       if (link.room !== room || ws.bufferedAmount > 32768) continue;
       const tv = link.seat === room.tv;
       if (!tv && tvOnly) continue;
-      if (!snapshots.has(tv)) {
-        const view = room.phase === 'countdown' ? { left: room.left } : room.round.frame(tv);
-        snapshots.set(tv, { type: 'frame', rev: room.rev, ...view });
+      const id = link.seat.playerId ?? link.seat.id;
+      const key = room.current.personal ? id : tv;
+      if (!snapshots.has(key)) {
+        const view = room.phase === 'countdown' ? { left: room.left } : room.round.frame(tv, id);
+        if (view.ink !== undefined) {
+          const revision = `${room.rev}:${view.turn}:${view.ink}`;
+          if (link.lastDrawing === revision) delete view.strokes;
+          else link.lastDrawing = revision;
+        }
+        snapshots.set(key, { type: 'frame', rev: room.rev, ...view });
       }
-      send(ws, snapshots.get(tv));
+      send(ws, snapshots.get(key));
     }
   }
 
@@ -163,13 +170,12 @@ export function station({ bind, deck, publicUrl, railwayDomain, hosted = false }
   function enter(ws, msg, origin) {
     let room, seat;
     if (msg.type === 'create') {
-      if (msg.practice && msg.game && !games.some(g => g.id === msg.game)) throw new GameError('Nepoznata igra.');
       if (rooms.size >= 64) throw new GameError('Sve sobe su zauzete. Zatvori neku pa probaj ponovo.');
-      room = new Room(roomCode(rooms), deck, Boolean(msg.practice));
+      room = new Room(roomCode(rooms), msg.practice ? practiceDeck : deck, Boolean(msg.practice));
       room.links = room.practice ? [] : addresses(origin).map(({ base, label }) => ({
         label, invite: `${base}/join?room=${room.code}`
       }));
-      if (room.practice) room.openPractice(msg.game);
+      if (room.practice) room.openPractice(msg.games ?? msg.game, msg.players);
       rooms.set(room.code, room);
       seat = room.tv;
     } else {
@@ -301,7 +307,7 @@ if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.ur
       console.log(`TALAS!  Port ${server.address().port} · /health`);
       return;
     }
-    const url = `http://127.0.0.1:${server.address().port}`;
+    const url = `http://127.0.0.1:${server.address().port}${process.env.TALAS_TEST === '1' ? '/test' : ''}`;
     console.log(`TALAS!  ${url}\nZa kraj zatvori ovaj prozor ili pritisni Ctrl+C.`);
     if (process.argv.includes('--open') && process.platform === 'win32') {
       execFile('rundll32.exe', ['url.dll,FileProtocolHandler', url], err => {

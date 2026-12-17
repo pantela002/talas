@@ -6,10 +6,23 @@ POKRETANJE NA WINDOWS RAČUNARU
    Za izvorni kod sa GitHub-a prvo prati odeljak ZA RAZVOJ.
 2. Ostavi komandni prozor otvoren. Ako se pregledač ne otvori sam,
    na ovom računaru otvori http://127.0.0.1:3210.
-3. Za probnu partiju izaberi "Probaj protiv botova". U meniju "Mini-igre"
-   možeš da probaš i samo jednu igru.
+3. Za brzu probu izaberi "Probaj protiv botova". Za izbor pojedinačne
+   igre ili sopstvenog redosleda otvori "Test igara".
 4. Za kraj zatvori komandni prozor ili pritisni Ctrl+C. Zatvaranje taba
    u pregledaču ne zaustavlja server.
+
+TEST IGARA NA RAČUNARU
+
+Probaj.cmd pokreće odvojenu probu na http://127.0.0.1:3211/test samo na
+ovom računaru. Ako je igra već pokrenuta preko Pokreni.cmd, dovoljno je
+da klikneš na "Test igara" ili otvoriš http://127.0.0.1:3210/test.
+
+U katalogu ima 34 igre. Filter "Nove" prikazuje 22 dodatne igre.
+Izaberi broj učesnika (ti i botovi: 4, 6 ili 8). Dugme "Probaj" na
+kartici odmah bira samo tu igru. Za seriju odaberi 3, 5 ili 7 igara,
+pa klikći "Dodaj" željenim redom. "Dopuni" nasumično popunjava ostatak.
+Klikni na "Kreni". U pauzi možeš da ponoviš igru, preskočiš na sledeću
+ili se vratiš na izbor. Proba ne troši istoriju pitanja za partije sa ekipom.
 
 IGRA SA TELEFONIMA NA LOKALNOJ MREŽI
 
@@ -33,9 +46,12 @@ Uputstvo za postavljanje nalazi se u README.md.
 PRAVILA
 
 U sobi ima mesta za ukupno 2–8 igrača, uključujući botove. TV nije igrač.
-Prvi telefon je kapiten. Kapiten i TV biraju igre i broj rundi. Partija ne
-ponavlja igre, pa traje kraće ako izabereš manje igara od broja rundi.
-Za Lučku poštu potrebne su dve jednake ekipe (4, 6 ili 8 igrača).
+Prvi telefon je kapiten. Kapiten i TV biraju 1, 3, 5, 7 ili sve dostupne
+igre. To je broj igara, ne broj pitanja ili poteza unutar jedne igre.
+Ako imaš manje dostupnih igara, partija je kraća, bez ponavljanja.
+Za tačno jednu izaberi broj 1 pa "Igre" i "Samo ova".
+Timske igre traže dve jednake ekipe (4, 6 ili 8 igrača), a za Tajnog
+turistu treba bar troje. U lobiju možeš dodati botove.
 
 Na telefonu isprobaj džojstik pre početka. Okreni telefon vodoravno za
 džojstik i akciju jedno pored drugog. U probnoj partiji na računaru koriste
@@ -61,15 +77,15 @@ Lokalni server podrazumevano sluša na portu 3210. Za probu samo na ovom
 računaru pokreni u PowerShell-u:
   $env:HOST='127.0.0.1'; .\.runtime\node.exe server.mjs
 
-Sadržaj: data\sr.json. Koristi stabilne ID oznake, četiri različita odgovora
-i ista imena kategorija. Kviz sadrži 320 pitanja. Slovoplov bira iz 319
-od ukupno 400 reči: samo jednu reč dužine 4–8 slova. Istorija izvučenih
-oznaka čuva se u .state\played.json ili na Railway volumenu, odvojeno od
-soba i imena. Kategorija se obnavlja tek kada potroši sva pitanja.
-Za novu istoriju zaustavi server
-i preimenuj tu datoteku.
+Sadržaj: data\sr.json i prompts.mjs. Kviz sadrži 320 pitanja. Slovoplov i
+Morski atelje za ljude koriste po 319 reči dužine 4–8 slova. Botovi imaju
+20 svojih crteža. Proceni! ima 40 zadataka, a Tajni turista 16 mesta.
+Istorija oznaka se čuva u .state\played.json ili na Railway volumenu,
+odvojeno od soba i imena. Za novu istoriju zaustavi server i preimenuj tu
+datoteku.
 
-Igre i pravila: public\catalog.js i rounds.mjs. Sobe i bodovanje: room.mjs.
+Igre i pravila: public\catalog.js, rounds.mjs, arena.mjs, arcade.mjs i
+party.mjs. Sobe i bodovanje: room.mjs.
 Server: server.mjs. Ekrani i kontrole: public\app.js, public\stage.js,
 public\water.js i public\app.css.
 

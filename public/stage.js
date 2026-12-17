@@ -1,6 +1,7 @@
 import { ARROWS, CHESTS, COLORS, CREWS, HEIGHT, SHAPES, SHAPE_NAMES, WIDTH, clamp, gameById } from './catalog.js';
 import { avatar, esc, icon, shapes } from './art.js';
-import { waterScene } from './water.js';
+import { arenaLabel, waterScene } from './water.js';
+import { arcadePanel, drawArcade } from './arcade.js';
 
 const tones = [294, 370, 440, 587];
 const $ = (selector, parent = document) => parent.querySelector(selector);
@@ -64,25 +65,98 @@ function scoreStrip(s) {
 
 function buttons(s, f) {
   const { clue: b } = f;
-  const list = s.game === 'quiz' ? b.options : s.game === 'echo' ? SHAPES : s.game === 'flip' ? ARROWS : CHESTS;
+  const symbolic = ['echo', 'crew'].includes(s.game);
+  const list = b.options ?? (symbolic ? SHAPES : s.game === 'flip' ? ARROWS : CHESTS);
   return `<div class="answers a-${s.game}">${list.map((label, i) => {
-    const content = s.game === 'echo' ? icon(label, 44)
+    const content = symbolic ? icon(label, 44)
       : s.game === 'split' ? `${icon('treasure', 36)} ${label}${b.votes ? `<small>${icon('people', 16)} ${b.votes[i]}</small>` : ''}`
       : s.game === 'flip' ? label : `<b>${'ABCD'[i]}</b><span>${esc(label)}</span>`;
-    const title = s.game === 'echo' ? SHAPE_NAMES[i] : label;
+    const title = symbolic ? SHAPE_NAMES[i] : label;
     const correct = f.phase === 'show' && b.correct === i;
     return `<button class="answer${correct ? ' correct' : ''}" style="--tile:${shapes[i]}" data-value="${i}"
       aria-label="${esc(title)}" ${s.me && f.phase === 'go' ? '' : 'disabled'}>${content}${correct ? icon('check') : ''}</button>`;
   }).join('')}</div>`;
 }
 
+const pens = ['#182454', '#ec5258', '#038764', '#305ae0'];
+
+function drawInk(canvas, strokes) {
+  const ctx = canvas.getContext('2d');
+  ctx.clearRect(0, 0, 400, 240);
+  ctx.lineWidth = 5;
+  ctx.lineCap = 'round';
+  ctx.lineJoin = 'round';
+  for (const path of strokes) {
+    ctx.strokeStyle = pens[path[0]];
+    ctx.beginPath();
+    ctx.moveTo(path[1], path[2]);
+    for (let i = 1; i < path.length; i += 2) ctx.lineTo(path[i], path[i + 1]);
+    ctx.stroke();
+  }
+}
+
+function sketch(s, f) {
+  const artist = s.people.find(person => person.id === f.clue.artist);
+  const show = f.phase === 'show';
+  const title = show ? `Reč: ${f.clue.options[f.clue.correct]}` :
+    f.word ? `Nacrtaj: ${f.word}` : `${artist.name} crta`;
+  return `<div class="art-title">${esc(title)}</div>
+    <div class="art-space"><canvas id="sketchpad" width="400" height="240" aria-label="Papir za crtanje"></canvas></div>
+    ${show ? '' : f.word ?
+      `<div class="art-tools">${pens.map((color,i) => `<button data-pen="${i}" aria-pressed="${i === 0}" aria-label="${['Plava', 'Crvena', 'Zelena', 'Svetloplava'][i]}" style="--pen:${color}"></button>`).join('')}
+      <button data-ink="undo" aria-label="Poništi potez">${icon('back')}</button>
+      <button data-ink="clear" aria-label="Obriši sve">${icon('again')}</button></div>` : buttons(s, f)}`;
+}
+
+function tourist(s, f) {
+  const b = f.clue;
+  const reveal = f.phase === 'show';
+  if (b.writing) {
+    if (!s.me) return `${icon('map', 70)}<h2 class="prompt">Pogledajte svoje telefone</h2><div class="topic">Napišite po jednu asocijaciju.</div>`;
+    return `<div class="topic">Tvoje tajno mesto</div><h2 class="prompt">${esc(f.word)}</h2>
+      <form class="association">
+        <label>Asocijacija · jedna reč<input type="text" placeholder="Ne otkrivaj naziv mesta" required maxlength="20" autocomplete="off" spellcheck="false"></label>
+        <button class="btn sun compact" type="submit">Pošalji ${icon('right', 18)}</button>
+      </form>`;
+  }
+  const heading = reveal ? `Turista: ${s.people.find(p => p.id === b.tourist).name}` : 'Ko ima drugo mesto?';
+  return `<h2 class="prompt">${esc(heading)}</h2>
+    ${s.me && !reveal ? `<div class="topic">Tvoje mesto: ${esc(f.word)}</div>` : ''}
+    <div class="voters">${s.people.map((p, i) =>
+      `<button data-vote="${p.id}" style="--color:${COLORS[p.skin]}" class="${p.id === b.tourist ? 'found' : ''}" ${!s.me || s.me === p.id || reveal ? 'disabled' : ''}>
+        <small>${esc(p.name)}${s.me === p.id ? ' · ti' : ''}</small>
+        <b>${esc(b.hints[i])}</b>${reveal ? `<small>${esc(b.places[i])}</small>` : ''}
+      </button>`).join('')}</div>`;
+}
+
+function crew(s, f) {
+  const jobs = f.clue.jobs;
+  const mySlot = s.people.findIndex(p => p.id === s.me);
+  if (mySlot >= 0) {
+    if (!s.practice && f.phase === 'go') return `<div class="order-sign">Pronađi svoj znak na TV-u</div>${buttons(s, f)}`;
+    const job = jobs[mySlot];
+    return `<div class="order-sign" style="--tile:${shapes[job]}">${icon(SHAPES[job], 46)}
+      ${f.phase === 'show' ? `${f.actors[mySlot].answer === job ? 'Tačno' : 'Promašaj'} · ` : ''}${SHAPE_NAMES[job]}</div>
+      ${buttons(s, f)}`;
+  }
+  return `<h2 class="prompt">Pronađi svoj znak</h2><div class="jobs">
+    ${CREWS.map((team, n) => `<div><strong style="color:${COLORS[n]}">${team}</strong>
+    ${s.people.map((p,i) => p.team === n ? `<div style="--tile:${shapes[jobs[i]]}">${icon(SHAPES[jobs[i]],42)} <b>${esc(p.name)}</b>
+      ${f.phase === 'show' ? icon(f.actors[i].answer === jobs[i] ? 'check' : 'close') : ''}</div>` : '').join('')}</div>`).join('')}
+    </div>`;
+}
+
 function challenge(s, f) {
   const game = gameById[s.game];
+  if (game.arcade) return arcadePanel(s, f);
   const b = f.clue;
   const result = f.phase === 'show';
   const listen = f.phase === 'listen';
   const show = text => `<h2 class="prompt">${text}</h2>`;
   switch (s.game) {
+    case 'sketch': return sketch(s, f);
+    case 'odd': return tourist(s, f);
+    case 'crew': return crew(s, f);
     case 'quiz':
       return `<div class="topic">${esc(b.topic)}</div>${show(esc(b.title))}${buttons(s, f)}`;
     case 'echo':
@@ -99,12 +173,16 @@ function challenge(s, f) {
         <div class="letter-row">${b.tiles.map((letter, i) => `<button data-letter="${i}" ${s.me ? '' : 'disabled'}>${esc(letter)}</button>`).join('')}</div>
         ${s.me ? `<div class="spelling-tools"><button data-undo>${icon('back', 18)} Obriši</button><button data-clear>${icon('again', 18)} Ponovo</button></div>` : ''}`}`;
     case 'count':
+    case 'estimate': {
       if (listen) return s.tv ? ocean : `${icon('fish', 68)}${show('Gledaj jato na TV-u!')}`;
-      if (result) return show(`Broj riba: ${b.correct}`);
-      return `${show('Koliko riba je prošlo?')}${s.me ?
-        `<div class="number-picker"><div><button data-step="-1">−</button><output id="number">15</output><button data-step="1">+</button></div>
-          <input type="range" min="0" max="32" value="15" aria-label="Broj riba">
-          <button class="btn sun" data-guess>Potvrdi ${icon('check')}</button></div>` : icon('fish', 76)}`;
+      const estimating = s.game === 'estimate';
+      const initial = estimating ? 50 : 15;
+      if (result) return show(`${estimating ? 'Tačan odgovor' : 'Broj riba'}: ${b.correct}`);
+      return `${show(estimating ? esc(b.title) : 'Koliko riba je prošlo?')}${s.me ?
+        `<div class="number-picker"><div><button data-step="-1">−</button><output id="number">${initial}</output><button data-step="1">+</button></div>
+          <input type="range" min="0" max="${estimating ? 100 : 32}" value="${initial}" aria-label="Procena">
+          <button class="btn sun" data-guess>Potvrdi ${icon('check')}</button></div>` : icon(game.icon, 76)}`;
+    }
     case 'pulse':
       return `<div class="pulse-track"><div id="beat"></div></div>${s.me ? `<button class="btn action" data-press>${game.action}</button>` : show('Pogodi sredinu!')}`;
     case 'pour': {
@@ -150,9 +228,24 @@ export class Stage {
         this.pump = setInterval(() => this.sendMove(), 33);
       }
       root.addEventListener('click', e => this.choose(e), { signal });
+      root.addEventListener('submit', e => {
+        if (!e.target.matches('.association')) return;
+        e.preventDefault();
+        const input = $('input', e.target);
+        const value = input.value.trim();
+        if (!/^[\p{L}]{1,20}$/u.test(value) || value.toLowerCase() === this.frame.word.toLowerCase()) {
+          input.setCustomValidity('Upiši jednu reč različitu od naziva mesta.');
+          input.reportValidity();
+          return;
+        }
+        input.blur();
+        this.act(value);
+      }, { signal });
       root.addEventListener('input', e => {
         if (e.target.type === 'range') $('#number').value = e.target.value;
+        if (e.target.type === 'text') e.target.setCustomValidity('');
       }, { signal });
+      if (state.game === 'sketch') this.bindPen(signal);
       root.addEventListener('pointerdown', e => {
         const btn = e.target.closest('[data-press]');
         if (!btn || btn.disabled || e.button !== 0 || this.pointer !== undefined) return;
@@ -186,8 +279,34 @@ export class Stage {
   reset() {
     this.heldKeys.clear();
     this.resetStick?.();
+    this.penPointer = undefined;
     this.pointer = undefined;
     this.press(false);
+  }
+
+  bindPen(signal) {
+    const trace = e => {
+      if (e.pointerId !== this.penPointer) return;
+      const rect = e.target.getBoundingClientRect();
+      const x = clamp(Math.round((e.clientX - rect.left) * 400 / rect.width), 0, 400);
+      const y = clamp(Math.round((e.clientY - rect.top) * 240 / rect.height), 0, 240);
+      if (e.type === 'pointermove' && Math.hypot(x - this.penX, y - this.penY) < 4) return;
+      this.penX = x;
+      this.penY = y;
+      this.act([e.type === 'pointerdown' ? this.pen : -1, x, y]);
+    };
+    this.root.addEventListener('pointerdown', e => {
+      if (e.target.id !== 'sketchpad' || !this.frame.word || this.penPointer !== undefined || e.button !== 0) return;
+      e.target.setPointerCapture(e.pointerId);
+      this.penPointer = e.pointerId;
+      trace(e);
+    }, { signal });
+    this.root.addEventListener('pointermove', trace, { signal });
+    for (const key of ['pointerup', 'pointercancel', 'lostpointercapture']) {
+      this.root.addEventListener(key, e => {
+        if (e.pointerId === this.penPointer) this.penPointer = undefined;
+      }, { signal });
+    }
   }
 
   steer(x, y) {
@@ -234,6 +353,9 @@ export class Stage {
       else this.heldKeys.delete(key);
       const held = (a, b) => Number(this.heldKeys.has(a) || this.heldKeys.has(b));
       this.steer(held('ArrowRight', 'KeyD') - held('ArrowLeft', 'KeyA'), held('ArrowDown', 'KeyS') - held('ArrowUp', 'KeyW'));
+    } else if (down && this.game.pad === 'pair' && ['ArrowLeft', 'ArrowRight'].includes(key)) {
+      event.preventDefault();
+      this.act(key === 'ArrowLeft' ? 0 : 1);
     } else if (key === 'Space' && $('[data-press]', this.root)) {
       event.preventDefault();
       this.press(down);
@@ -248,6 +370,19 @@ export class Stage {
     const btn = e.target.closest('button');
     if (!btn || this.frame?.phase !== 'go' || this.mine.locked || btn.disabled) return;
     const data = btn.dataset;
+    if ('vote' in data) {
+      btn.classList.add('picked');
+      this.act(Number(data.vote));
+    }
+    if ('pen' in data) {
+      this.pen = Number(data.pen);
+      for (const pen of this.root.querySelectorAll('[data-pen]')) pen.setAttribute('aria-pressed', pen === btn);
+    }
+    if ('ink' in data) this.act(data.ink);
+    if ('oar' in data) {
+      this.act(Number(data.oar));
+      this.play(tones[Number(data.oar)], 0.07, 8);
+    }
     if ('value' in data) {
       const index = Number(data.value);
       this.act(index);
@@ -294,11 +429,14 @@ export class Stage {
     const b = f.clue;
     const mine = f.actors.find(p => p.id === s.me);
     this.mine = mine;
-    const stamp = `${f.turn}:${f.phase}`;
-    if (this.stamp !== stamp) {
+    const stamp = `${f.turn}:${f.phase}:${b.writing}`;
+    const changed = this.stamp !== stamp;
+    if (changed) {
       this.stamp = stamp;
       this.down = false;
       this.pointer = undefined;
+      this.penPointer = undefined;
+      this.pen = 0;
       this.lastNote = -1;
       this.lastAttempt = 0;
       this.letters = [];
@@ -315,9 +453,15 @@ export class Stage {
       if (f.phase === 'show') this.play(mine && !mine.gain ? 165 : 659, 0.16, 22);
       if (f.phase === 'go') this.play(523, 0.1, 10);
     }
-    const clock = `${this.game.turns ? `${f.turn}/${this.game.turns} · ` : ''}${Math.ceil(f.left)} s`;
+    const hiddenTime = s.game === 'depth' && f.phase === 'go';
+    const clock = `${f.turns ? `${f.turn}/${f.turns} · ` : ''}${hiddenTime ? '–' : `${Math.ceil(f.left)} s`}`;
     if ($('#clock').textContent !== clock) $('#clock').textContent = clock;
-    $('.timebar i', this.root).style.transform = `scaleX(${clamp(f.left / f.span, 0, 1)})`;
+    $('.timebar i', this.root).style.transform = `scaleX(${hiddenTime ? 1 : clamp(f.left / f.span, 0, 1)})`;
+    if (this.game.arcade) drawArcade(this.root, s, f, mine);
+    if (s.game === 'sketch' && (f.strokes || changed)) {
+      this.ink = f.strokes ?? this.ink ?? [];
+      drawInk($('#sketchpad'), this.ink);
+    }
     this.water?.update(f);
     for (const a of f.actors) {
       const cell = $(`#raw-${a.id}`);
@@ -346,7 +490,8 @@ export class Stage {
     }
     if (this.game.pad === 'stick') {
       const me = s.people.find(p => p.id === s.me);
-      const label = s.game === 'cove' ? `${icon(SHAPES[b.island])} ${SHAPE_NAMES[b.island]}`
+      const label = this.game.arena ? arenaLabel(s, f, mine, me)
+        : s.game === 'cove' ? `${icon(SHAPES[b.island])} ${SHAPE_NAMES[b.island]}`
         : s.game === 'post' ? (me ? `${CREWS[me.team]} · ${mine.carrying ? 'Vrati se u luku' : 'Preuzmi paket'}` : 'Paket iz sredine vrati svojoj luci')
         : s.game === 'beam' ? (mine?.lit ? 'Svetlo te vidi!' : 'Ostani u mraku')
         : 'Beli biser +1 · Zlatni +3';
@@ -365,6 +510,7 @@ export class Stage {
       else if (mine.locked) msg = s.game === 'echo' && mine.step < b.size ? 'Kraj niza' : 'Primljeno!';
       else if (this.lastAttempt && this.letters.length === b.tiles?.length && performance.now() - this.lastAttempt > 360) msg = 'Probaj ponovo!';
       if (mine.gain !== undefined) msg = mine.gain ? `+${mine.gain}  ·  Ukupno ${mine.raw}` : 'Bez pogotka';
+      if (s.game === 'sketch' && f.word && f.phase === 'go') msg = f.full ? 'Obriši potez za još prostora' : 'Crtaj bez slova';
       if (feedback.textContent !== msg) feedback.textContent = msg;
       if (mine.locked && f.phase === 'go') {
         for (const el of this.root.querySelectorAll('button:not(:disabled),input:not(:disabled)')) el.disabled = true;

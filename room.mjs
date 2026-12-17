@@ -1,5 +1,5 @@
 import { randomUUID } from 'node:crypto';
-import { CAPACITY, eligible, gameById, games, shuffled } from './public/catalog.js';
+import { CAPACITY, LENGTHS, PRACTICE_SIZES, eligible, gameById, games, shuffled, unavailable } from './public/catalog.js';
 import { Round } from './rounds.mjs';
 
 const botNames = ['Foka', 'Mango', 'Kivi', 'Kokos', 'Lima', 'Bubi', 'Čupko', 'Mrvica'];
@@ -66,11 +66,17 @@ export class Room {
     return this.join(name, undefined, true);
   }
 
-  openPractice(mode) {
+  openPractice(modes = ['shell', 'quiz', 'pulse'], count = 4) {
+    const list = typeof modes === 'string' ? [modes] : modes;
+    if (!Array.isArray(list) || !LENGTHS.includes(list.length) || new Set(list).size !== list.length ||
+        list.some(id => !games.some(g => g.id === id))) {
+      throw new GameError('Izaberi 1, 3, 5 ili 7 različitih igara za probu.');
+    }
+    if (!PRACTICE_SIZES.includes(count)) throw new GameError('Izaberi 4, 6 ili 8 igrača za probu.');
     this.tv.playerId = this.join('Ti', 0).id;
-    for (let i = 0; i < 3; i++) this.addBot();
-    this.selected = mode ? [mode] : ['shell', 'quiz', 'pulse'];
-    this.length = this.selected.length;
+    while (this.people.length < count) this.addBot();
+    this.selected = list;
+    this.length = list.length;
     this.start();
   }
 
@@ -100,7 +106,7 @@ export class Room {
     const active = this.present;
     if (active.length < 2 || !active.some(p => !p.bot)) throw new GameError('Potrebna su dva igrača, od toga bar jedan na telefonu.');
     const pool = this.selected.filter(id => eligible(gameById[id], active.length));
-    if (!pool.length) throw new GameError('Za Lučku poštu treba 4, 6 ili 8 igrača. Dodaj igrače ili izaberi drugu igru.');
+    if (!pool.length) throw new GameError(unavailable(this.selected));
     const order = this.practice ? pool : shuffled(pool);
     if (!this.practice && order.length > 1 && order[0] === this.lastGame) order.push(order.shift());
     this.order = order.slice(0, this.length);
@@ -167,7 +173,17 @@ export class Room {
       return true;
     }
     if (!controller) throw new GameError('Ovom opcijom upravlja domaćin.');
-    if (msg.type === 'lobby' && !this.practice) {
+    if (msg.type === 'retry' && this.practice && (this.playing || this.phase === 'scores')) {
+      for (const p of this.people) {
+        if (this.phase === 'scores') p.points -= p.delta;
+        p.delta = 0;
+      }
+      this.brief();
+    } else if (msg.type === 'skip' && this.practice && this.index + 1 < this.order.length &&
+               (this.playing || this.phase === 'brief')) {
+      this.index++;
+      this.brief();
+    } else if (msg.type === 'lobby' && !this.practice) {
       this.toLobby();
     } else if (msg.type === 'pause' && this.playing) {
       if (this.pause && (!this.tv.online || this.present.length !== this.people.length)) {
@@ -188,7 +204,7 @@ export class Room {
           break;
         }
         case 'length':
-          if (![3, 5, games.length].includes(msg.length)) throw new GameError('Nepoznata dužina partije.');
+          if (!LENGTHS.includes(msg.length) && msg.length !== games.length) throw new GameError('Nepoznata dužina partije.');
           this.length = msg.length;
           break;
         case 'select':

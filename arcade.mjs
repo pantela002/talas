@@ -1,0 +1,205 @@
+import { clamp, shuffled } from './public/catalog.js';
+
+const TAU = Math.PI * 2;
+const ms = value => Math.round(value * 1000);
+const towerBase = () => [[0, 185]];
+
+export function startArcade(r) {
+  const b = r.clue;
+  switch (r.id) {
+    case 'hurdles':
+      b.waveAt = 2;
+      b.high = false;
+      b.number = 0;
+      for (const p of r.actors) p.height = p.vy = p.jumps = 0;
+      break;
+    case 'orbit':
+      b.fallAt = 3;
+      b.angle = Math.random() * TAU;
+      for (const p of r.actors) {
+        p.angle = -Math.PI / 2;
+        p.dir = 1;
+      }
+      break;
+    case 'sand':
+      for (const p of r.actors) {
+        p.stack = towerBase();
+        p.block = -124;
+        p.since = 0;
+      }
+      break;
+    case 'camera':
+      r.centerAt = 1.42 + Math.random() * 1.16;
+      r.arc = (Math.random() - 0.5) * 170;
+      b.fish = [0, 0];
+      for (const p of r.actors) p.botDelay = r.centerAt + Math.random() * 0.91 - 0.45;
+      break;
+    case 'flash':
+      r.greenAt = 1 + Math.random() * 2.25;
+      b.green = false;
+      for (const p of r.actors) p.botDelay = r.greenAt + 0.21 + Math.random() * 0.65;
+      break;
+    case 'depth':
+      r.goals ??= shuffled([2, 2.4, 2.9, 3.2, 3.7, 4.1, 4.5, 5.2]);
+      b.goal = r.goals.pop();
+      for (const p of r.actors) {
+        p.botDelay = Math.random() * 0.9 + 0.2;
+        p.botStop = b.goal + Math.random() * 1.6 - 0.8;
+      }
+      break;
+    case 'paddle':
+      b.distance = [0, 0];
+      for (const p of r.actors) {
+        p.side = 0;
+        p.readyAt = 0;
+        p.botDelay = 0.3 + Math.random() * 0.6;
+      }
+      break;
+  }
+}
+
+function drop(r, p) {
+  if (r.t - p.since < 0.28) return;
+  const [center, width] = p.stack.at(-1);
+  const gap = Math.abs(center - p.block);
+  if (gap >= width) {
+    p.stack = towerBase();
+    r.award(p, 0);
+  } else {
+    const perfect = gap <= 10;
+    p.stack.push(perfect ? [center, width] : [Math.round((center + p.block) / 2), Math.max(8, width - gap)]);
+    if (p.stack.length > 10) p.stack.shift();
+    r.award(p, perfect ? 3 : 1);
+  }
+  p.since = r.t;
+}
+
+export function arcadeAction(r, p, value) {
+  if (r.game.pad === 'tap' && value !== 'tap') return;
+  switch (r.id) {
+    case 'hurdles':
+      if (p.jumps < 2) {
+        p.jumps++;
+        p.vy = 330;
+      }
+      break;
+    case 'orbit':
+      p.dir *= -1;
+      break;
+    case 'sand':
+      drop(r, p);
+      break;
+    case 'camera':
+      p.answer = [...r.clue.fish];
+      p.locked = true;
+      break;
+    case 'flash':
+      p.answer = r.clue.green ? ms(r.t - r.signalAt) : -1;
+      p.locked = true;
+      break;
+    case 'depth':
+      if (value === 'down' && !p.holding) {
+        p.diveAt = r.t;
+        p.holding = true;
+      } else if (value === 'up' && p.holding) {
+        p.holding = false;
+        p.answer = ms(r.t - p.diveAt);
+        p.locked = true;
+      }
+      break;
+    case 'paddle':
+      if (value !== p.side || r.t < p.readyAt) return;
+      p.side = 1 - value;
+      p.readyAt = r.t + 0.21;
+      r.clue.distance[p.team]++;
+      for (const q of r.actors) if (q.team === p.team) r.award(q, 1);
+      break;
+  }
+}
+
+function automatic(r, p, dt) {
+  if (p.locked || (p.botDelay -= dt) > 0) return;
+  p.botDelay = 0.12;
+  switch (r.id) {
+    case 'hurdles': {
+      const time = r.clue.waveAt - r.t;
+      if (p.jumps === 0 && time < p.jumpAt || p.jumps === 1 && r.clue.high && time < 0.15) arcadeAction(r, p, 'tap');
+      break;
+    }
+    case 'orbit': {
+      const aim = p.angle + p.dir * 2.15 * (r.clue.fallAt - r.t);
+      if (Math.cos(aim - r.clue.angle) < 0.82 && Math.random() < 0.55) arcadeAction(r, p, 'tap');
+      p.botDelay = 0.23;
+      break;
+    }
+    case 'sand':
+      if (Math.abs(p.stack.at(-1)[0] - p.block) < 27) arcadeAction(r, p, 'tap');
+      p.botDelay = 0.085 + Math.random() * 0.08;
+      break;
+    case 'paddle':
+      arcadeAction(r, p, p.side);
+      p.botDelay = 0.34 + Math.random() * 0.27;
+      break;
+    case 'depth':
+      arcadeAction(r, p, p.holding ? 'up' : 'down');
+      p.botDelay = p.botStop;
+      break;
+    default:
+      arcadeAction(r, p, 'tap');
+  }
+}
+
+export function tickArcade(r, dt) {
+  const b = r.clue;
+  const elapsed = r.t - r.turnStart;
+  if (r.id === 'camera') {
+    const offset = elapsed - r.centerAt;
+    b.fish = [Math.round(offset * 257 * (r.turn % 2 ? 1 : -1)), Math.round(r.arc * Math.sin(offset * 3.2))];
+  }
+  if (r.id === 'flash') {
+    r.signalAt = r.turnStart + r.greenAt;
+    b.green = r.t >= r.signalAt;
+  }
+  for (const p of r.actors) {
+    switch (r.id) {
+      case 'hurdles':
+        if (p.jumpAt === undefined) {
+          p.jumpAt = 0.18 + Math.random() * 0.53;
+          p.botDelay = 0;
+        }
+        p.vy -= 750 * dt;
+        p.height = clamp(p.height + p.vy * dt, 0, 128);
+        if (p.height === 0) p.vy = p.jumps = 0;
+        if (r.t >= b.waveAt) {
+          r.award(p, p.height >= (b.high ? 87 : 33) ? 2 : 0);
+          p.jumpAt = undefined;
+        }
+        break;
+      case 'orbit':
+        p.angle = (p.angle + p.dir * dt * 2.15) % TAU;
+        if (r.t >= b.fallAt) r.award(p, Math.cos(p.angle - b.angle) > 0.86 ? 3 : 0);
+        break;
+      case 'sand':
+        p.block = Math.round(-124 * Math.cos((r.t - p.since) * (2.2 + 0.04 * r.t)));
+        break;
+    }
+    if (p.bot) automatic(r, p, dt);
+  }
+  if (r.id === 'hurdles' && r.t >= b.waveAt) {
+    b.number++;
+    b.waveAt += 1.45 + Math.random() * 0.56;
+    b.high = b.number % 3 === 2;
+  }
+  if (r.id === 'orbit' && r.t >= b.fallAt) {
+    b.fallAt += 2.65;
+    b.angle = Math.random() * TAU;
+  }
+}
+
+export function arcadeScore(r, p) {
+  if (p.answer === null) return 0;
+  if (r.id === 'camera') return Math.max(0, 5 - Math.floor(Math.hypot(...p.answer) / 26));
+  if (r.id === 'flash') return p.answer < 0 ? 0 : Math.max(1, 5 - Math.floor(p.answer / 185));
+  const error = Math.abs(ms(r.clue.goal) - p.answer);
+  return error <= 130 ? 5 : error <= 350 ? 3 : error <= 750 ? 1 : 0;
+}

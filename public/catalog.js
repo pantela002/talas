@@ -9,8 +9,10 @@ export const ARROWS = ['↑', '→', '↓', '←'];
 export const COVES = [[217, 132], [863, 132], [217, 408], [863, 408]];
 export const CHESTS = [3, 5, 7, 9];
 export const BEAT = 1.32;
+export const LENGTHS = [1, 3, 5, 7];
+export const PRACTICE_SIZES = [4, 6, 8];
 
-export const games = [
+const originals = [
   {
     id: 'shell', name: 'Biserna trka', icon: 'pearl', color: '#68e6ce', pad: 'stick', action: 'Zalet',
     seconds: 30, rules: 'Sakupljaj bisere na pučini. Beli vrede 1, a zlatni 3. Zalet te nakratko ubrzava!'
@@ -61,10 +63,122 @@ export const games = [
   }
 ];
 
+const lagoon = [
+  {
+    id: 'regatta', name: 'Regata lampiona', icon: 'sail', color: '#ffcf52', action: 'Pun gas',
+    rules: 'Obiđi lampione redom. Obruč tvoje boje pokazuje sledeći cilj. Svaki lampion donosi 2 bisera, a ceo krug još 4.'
+  },
+  {
+    id: 'reef', name: 'Koralni prolazi', icon: 'reef', color: '#ff9279', action: 'Zaroni',
+    rules: 'Kreni udesno i provuci se između korala. Zaroni da prođeš kroz prepreku. Posle poslednjeg prolaza okreni se i vrati.'
+  },
+  {
+    id: 'vortex', name: 'Kralj vrtloga', icon: 'spiral', color: '#9ab8ff', action: 'Talas',
+    rules: 'Zadrži se u pokretnom zlatnom krugu. Svaka sekunda vredi 2 bisera. Talasom pomeri obližnje rivale.'
+  },
+  {
+    id: 'spark', name: 'Nemirna iskra', icon: 'spark', color: '#ffac57', action: 'Predaj',
+    rules: 'Ako imaš iskru, priđi drugom igraču i predaj mu je. Svakih 5 sekundi svi bez iskre dobijaju po 2 bisera.'
+  },
+  {
+    id: 'tide', name: 'Oseka', icon: 'tiles', color: '#6ce8cb', action: 'Plovak',
+    rules: 'Žute ploče uskoro tonu. Pređi na zelenu ili aktiviraj plovak pre nego što voda poraste. Svaka suva provera vredi 2 bisera.'
+  },
+  {
+    id: 'masks', name: 'Maskenbal', icon: 'mask', color: '#eeb0ff', action: 'Fotka',
+    rules: 'Svi ste prerušeni. Pomeri svoj lik, uđi u svetleći kadar i pritisni Fotka za 3 bisera. Na trenutak ćeš videti svoj pravi lik.'
+  },
+  {
+    id: 'trail', name: 'Svetleći trag', icon: 'trail', color: '#75eaff', action: 'Proleti',
+    rules: 'Plivaj što dalje za više bisera. Ako pređeš preko tuđeg traga, nakratko usporavaš. Pritisni Proleti za zaštitu.'
+  },
+  {
+    id: 'paint', name: 'Šareni sprud', icon: 'paint', color: '#ff97bd', action: 'Razlij',
+    rules: 'Pređi preko pločica da ih obojiš ili razlij boju oko sebe. Na kraju svaka pločica tvoje boje vredi jedan biser.'
+  },
+  {
+    id: 'ports', name: 'Svetla luke', icon: 'light', color: '#ffe383', action: 'Zalet', teams: true,
+    rules: 'Zauzmite tri svetionika. Svake dve sekunde po biser za svaki krug u kom je više članova vaše ekipe.'
+  },
+  {
+    id: 'flag', name: 'Barjak na vetru', icon: 'flag', color: '#8eeea9', action: 'Zvižduk', teams: true,
+    rules: 'Za uzimanje tuđeg barjaka dobijaš biser, a za povratak kući još 4. Zviždukom na svojoj polovini zaustavi kradljivca u blizini.'
+  },
+  {
+    id: 'polo', name: 'Pena gol', icon: 'ball', color: '#75cdfb', action: 'Odboj', teams: true,
+    rules: 'Guraj loptu u otvor na suprotnom kraju bazena. Pritisni Odboj blizu lopte za snažniji udarac prema golu. Gol vredi 4 bisera.'
+  }
+].map(game => ({ pad: 'stick', arena: true, seconds: 30, ...game }));
+
+const arcade = [
+  {
+    id: 'hurdles', name: 'Skok po peni', icon: 'jump', color: '#78e9fc', action: 'Skoči', seconds: 26,
+    rules: 'Preskoči nadolazeće talase. Dodirni još jednom u vazduhu za drugi skok. Svaki preskočeni talas donosi 2 bisera.'
+  },
+  {
+    id: 'orbit', name: 'Zvezdani čuvar', icon: 'orbit', color: '#e6baff', action: 'Promeni smer', seconds: 30,
+    rules: 'Mreža kruži oko ostrva. Okreni joj smer tako da zvezda padne u mrežu kad stigne do obale. Ulov vredi 3 bisera.'
+  },
+  {
+    id: 'sand', name: 'Peščani dvorac', icon: 'castle', color: '#ffd97b', action: 'Spusti', seconds: 26,
+    rules: 'Spuštaj spratove jedan na drugi. Rub koji štrči otpada, savršeno poravnanje donosi bonus. Posle promašaja gradiš iznova.'
+  },
+  {
+    id: 'camera', name: 'U kadru', icon: 'camera', color: '#75ecd8', action: 'Okini', turns: 6, seconds: 4,
+    rules: 'Uhvati ribu što bliže sredini objektiva. Imaš jednu fotografiju po prolazu. Savršena fotografija donosi 5 bisera.'
+  },
+  {
+    id: 'flash', name: 'Zeleni signal', icon: 'flash', color: '#abed71', action: 'Javi se', turns: 6, seconds: 4.3,
+    rules: 'Sačekaj da se pojavi zelena zvezda pa dodirni što brže. Raniji dodir ne donosi ništa. Brzi odgovori vrede do 5 bisera.'
+  },
+  {
+    id: 'depth', name: 'Duboki zaron', icon: 'watch', color: '#8fc4ff', pad: 'hold', action: 'Drži za zaron', turns: 4, seconds: 9,
+    rules: 'Drži dugme tačno onoliko sekundi koliko piše na ekranu. Dok držiš, sat je skriven. Pusti da zaustaviš merenje.'
+  },
+  {
+    id: 'paddle', name: 'Veslački duel', icon: 'paddle', color: '#ffb994', pad: 'pair', teams: true, seconds: 22,
+    rules: 'Naizmenično veslaj levo i desno. Počni levo i prati osvetljenu stranu. Svaki dobar zaveslaj pomera čamac tvoje ekipe.'
+  }
+].map(game => ({ pad: 'tap', arcade: true, ...game }));
+
+const party = [
+  {
+    id: 'crew', name: 'Paluba zove', icon: 'wheel', color: '#ffdc84', pad: 'choice', teams: true, turns: 8, seconds: 4.5,
+    rules: 'Nađi svoje ime na palubi i izaberi pripadajući znak. Ekipa dobija biser za svaki pogodak i 3 dodatna ako svi pogode.'
+  },
+  {
+    id: 'estimate', name: 'Proceni!', icon: 'estimate', color: '#83e7e8', pad: 'number', turns: 5, seconds: 9,
+    rules: 'Upiši procenu od 0 do 100. Najbliži osvaja 3 bisera, a potpuno tačan odgovor donosi još 2.'
+  },
+  {
+    id: 'sketch', name: 'Morski atelje', icon: 'pen', color: '#ffb6d2', pad: 'draw', personal: true, seconds: 18,
+    rules: 'Svako jednom crta zadatu reč bez pisanja slova. Ostali biraju jedan od četiri odgovora. Pogodak donosi 3 bisera, a crtaču 1 po pogotku.'
+  },
+  {
+    id: 'odd', name: 'Tajni turista', icon: 'map', color: '#c7abff', pad: 'vote', personal: true, min: 3, turns: 3, seconds: 10,
+    rules: 'Jedan igrač je dobio drugo mesto. Napiši jednu asocijaciju bez imena mesta. Zatim izaberi uljeza. Pogodak vredi 3 bisera, neotkriveni turista dobija 5.'
+  }
+];
+
+export const festival = [...lagoon, ...arcade, ...party.map(game => ({ party: true, ...game }))];
+export const games = [...originals, ...festival];
 export const gameById = Object.fromEntries(games.map(game => [game.id, game]));
 
 export function eligible(game, players) {
-  return players >= 2 && (!game.teams || (players >= 4 && players % 2 === 0));
+  return players >= (game.min ?? 2) && (!game.teams || (players >= 4 && players % 2 === 0));
+}
+
+export function playerRequirement(game) {
+  if (game.teams) return 'Ekipe · 4, 6 ili 8 igrača';
+  return `${game.min ?? 2}–8 igrača`;
+}
+
+export function unavailable(ids) {
+  if (ids.length === 1) {
+    const g = gameById[ids[0]];
+    return `${g.name}: ${playerRequirement(g)}.`;
+  }
+  return 'Dodaj igrače ili odaberi igre za manju grupu.';
 }
 
 export function shuffled(array) {
