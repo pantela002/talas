@@ -1,0 +1,12 @@
+{
+  "name": "Talas! — Kontroler",
+  "short_name": "Talas!",
+  "lang": "sr-Latn",
+  "start_url": "/join",
+  "display": "fullscreen",
+  "theme_color": "#172a72",
+  "background_color": "#182a70",
+  "icons": [
+    { "src": "/logo.svg", "type": "image/svg+xml", "sizes": "any" }
+  ]
+}

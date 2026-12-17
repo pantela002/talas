@@ -11,6 +11,9 @@ export const CHESTS = [3, 5, 7, 9];
 export const BEAT = 1.32;
 export const LENGTHS = [1, 3, 5, 7];
 export const PRACTICE_SIZES = [4, 6, 8];
+export const fold = text => text.trim().toLowerCase().replaceAll('đ', 'dj').normalize('NFD').replace(/\p{Mark}/gu, '');
+export const TRACK = { x: 540, y: 280, rx: 390, ry: 170, inner: 0.66, outer: 1.24 };
+export const LIGHT_ROWS = [110, 280, 450];
 
 const originals = [
   {
@@ -160,7 +163,46 @@ const party = [
   }
 ];
 
-export const festival = [...lagoon, ...arcade, ...party.map(game => ({ party: true, ...game }))];
+const wave = [
+  {
+    id: 'circuit', name: 'Turbo zaliv', icon: 'speed', color: '#80eaff', arena: true, pad: 'stick', action: 'Turbo', seconds: 36,
+    rules: 'Vozi gliser u smeru kazaljke na satu. Prođi kroz četiri kapije redom: svaka vredi biser, a ceo krug još 4. Pusti gas pre krivine!'
+  },
+  {
+    id: 'bubbles', name: 'Lavirint mehurića', icon: 'bubbles', color: '#caa1ff', arena: true, pad: 'stick', action: 'Mehur', seconds: 32,
+    rules: 'Okreni se ka rivalu i pusti mehur. Odbija se od zidova, a kad dotakne rivala uspori ga i donosi ti 2 bisera. Prati strelicu ispred sebe.'
+  },
+  {
+    id: 'floe', name: 'Klizava santa', icon: 'ice', color: '#a7deff', arena: true, pad: 'stick', action: 'Odraz', seconds: 30,
+    rules: 'Ostani na klizavoj santi koja se topi. Odrazi se u smeru kretanja. Svaka sekunda na ledu vredi biser, a ako nekog izguraš dobijaš još 3. Posle pada se vraćaš.'
+  },
+  {
+    id: 'shoal', name: 'Riblji voz', icon: 'shoal', color: '#70edbe', arena: true, pad: 'stick', action: 'Zaklon', seconds: 32,
+    rules: 'Vodi jato džojstikom. Svaka zlatna ribica produžava rep i donosi biser. Ako dodirneš tuđi rep, gubiš do 2 ribice. Zaklon te nakratko čuva.'
+  },
+  {
+    id: 'beacons', name: 'Duel svetionika', icon: 'beacons', color: '#ffac84', arena: true, teams: true, pad: 'stick', action: 'Mehur', seconds: 34,
+    rules: 'Na svojoj polovini presreći mehure i šalji ih pravo preko vode. Ugasi suparničko svetlo za 1 biser celoj ekipi. Kad ugasite sva tri, dobijate još 3 i svetla se pale.'
+  },
+  {
+    id: 'signal', name: 'Pravi signal', icon: 'signal', color: '#ffdb72', arcade: true, pad: 'tap', action: 'To je to!', turns: 6, seconds: 6,
+    rules: 'Sačekaj karticu koja odgovara zadatku. Traži zbir, broj tačaka ili reč napisanu unazad. Jedan dodir po zadatku, do 5 bisera za brzinu.'
+  },
+  {
+    id: 'tug', name: 'Povuci bovu', icon: 'rope', color: '#ff918b', arcade: true, teams: true, pad: 'tap', action: 'Povuci', seconds: 16 * BEAT,
+    rules: 'Povuci jednom po taktu, kad oznaka uđe u žuti pojas. Bliže sredini znači jači potez. Svaki uspešan potez donosi ekipi biser, a dovlačenje bove još 4.'
+  },
+  {
+    id: 'voyage', name: 'Četiri smene', icon: 'compass', color: '#9fbaff', party: true, teams: true, pad: 'station', turns: 4, seconds: 7,
+    rules: 'Svake smene dobijaš drugu ulogu: kormilo, jedro, sonar ili radio. Prati zadatak na telefonu. Svaka uspešna stanica donosi ekipi 2 bisera, a sve zajedno još 3.'
+  },
+  {
+    id: 'doodle', name: 'Skrivena skica', icon: 'doodle', color: '#ffafd8', party: true, personal: true, pad: 'draw', seconds: 24,
+    rules: 'Jedan igrač crta, ostali upisuju reč bez ponuđenih odgovora. Pokušaj više puta, može i bez kvačica. Pogodak vredi 4 bisera, posle otkrivanja prvog slova 2. Crtaču po 1.'
+  }
+];
+
+export const festival = [...wave, ...lagoon, ...arcade, ...party.map(game => ({ party: true, ...game }))];
 export const games = [...originals, ...festival];
 export const gameById = Object.fromEntries(games.map(game => [game.id, game]));
 

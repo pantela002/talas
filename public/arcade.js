@@ -7,15 +7,20 @@ const yellow = '#ffdc61';
 const mint = '#71f0d9';
 const tau = Math.PI * 2;
 
+export function pairButtons() {
+  return `<div class="paddle-buttons">
+    <button class="btn action" data-oar="0">${icon('back')} Levo</button>
+    <button class="btn action" data-oar="1">Desno ${icon('right')}</button></div>`;
+}
+
 export function arcadePanel(s, f) {
   const g = gameById[s.game];
   const hint = s.game === 'depth' ? `Cilj: ${f.clue.goal.toFixed(1)} s` : {
     orbit: 'Preseci putanju zvezde', sand: 'Poravnaj spratove', hurdles: 'Visok talas? Skoči dvaput!',
-    camera: 'Uhvati ribu u krugu', flash: 'Čekaj zelenu zvezdu', paddle: 'Naizmenično levo i desno'
+    camera: 'Uhvati ribu u krugu', flash: 'Čekaj zelenu zvezdu', paddle: 'Naizmenično levo i desno',
+    signal: f.clue.title, tug: 'Povuci u žutom pojasu'
   }[s.game];
-  const controls = g.pad === 'pair' ? `<div class="paddle-buttons">
-    <button class="btn action" data-oar="0">${icon('back')} Levo</button>
-    <button class="btn action" data-oar="1">Desno ${icon('right')}</button></div>` :
+  const controls = g.pad === 'pair' ? pairButtons() :
     `<button class="btn action" data-press>${g.action}</button>`;
   return `<div class="arcade-title">${hint}</div>
     <div class="arcade-board"><canvas id="board" width="1080" height="540" aria-label="${g.name}"></canvas></div>
@@ -135,6 +140,35 @@ function focus(ctx, f, people) {
   }
 }
 
+function signal(ctx, f, mine) {
+  const result = f.phase === 'show';
+  const text = result ? f.clue.correct : f.clue.card || '…';
+  box(ctx, 25, 22, 430, 149, '#233d80', result ? mint : '#7bb8f7');
+  label(ctx, text, 240, 99, result ? mint : '#fff', 66, 386);
+  const answer = mine?.answer;
+  const info = answer === -1 ? 'Pogrešna kartica' : answer != null ? `${answer} ms` : 'Rešenje';
+  label(ctx, result ? info : mine?.locked ? 'Izabrano!' : 'Čekaj svoju karticu', 240, 214, yellow, 27, 420);
+}
+
+function tug(ctx, b, mine) {
+  for (const i of [0, 1]) {
+    const x = i ? 402 : 78;
+    label(ctx, `${CREWS[i]} · ${b.force[i]}`, x, 36, COLORS[i], 23, 143);
+    line(ctx, [[x, 72], [x, 129]], COLORS[i], 11);
+  }
+  line(ctx, [[43, 99], [437, 99]], '#ffc88a', 11);
+  const x = 240 + b.balance / b.edge * 162;
+  circle(ctx, x, 99, 30, '#ff805b', '#fff9d7', 7);
+  circle(ctx, x, 99, 14, ink, '#fff9d7', 4);
+  if (b.won != null) label(ctx, `${CREWS[b.won]} +4`, 240, 36, yellow, 24);
+  box(ctx, 30, 157, 420, 38, '#0e1c4f');
+  box(ctx, 135, 157, 210, 38, yellow);
+  box(ctx, 212, 157, 56, 38, '#fff8cb');
+  circle(ctx, 30 + b.progress * 420, 176, 19, mint, ink, 5);
+  const text = mine?.pull == null ? 'Uhvati sredinu' : mine.pull ? `Snaga +${mine.pull}` : 'Van pojasa';
+  label(ctx, text, 240, 232, '#fff', 24, 390);
+}
+
 function timed(ctx, s, f, mine) {
   const response = mine?.answer;
   const result = f.phase === 'show';
@@ -183,6 +217,8 @@ export function drawArcade(root, s, f, mine) {
   ctx.scale(2.25,2);
   box(ctx, 0, 0, 480, 270, '#17285d');
   if (s.game === 'camera') focus(ctx, f, s.people);
+  else if (s.game === 'signal') signal(ctx, f, mine);
+  else if (s.game === 'tug') tug(ctx, f.clue, mine);
   else if (s.game === 'paddle') {
     race(ctx, f.clue);
     if (mine) {

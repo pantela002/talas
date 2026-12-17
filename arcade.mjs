@@ -1,12 +1,58 @@
-import { clamp, shuffled } from './public/catalog.js';
+import { BEAT, clamp, shuffled } from './public/catalog.js';
 
 const TAU = Math.PI * 2;
 const ms = value => Math.round(value * 1000);
 const towerBase = () => [[0, 185]];
 
+function signals(deck) {
+  const tasks = [];
+  const sums = shuffled(Array.from({ length: 15 }, (_, i) => i + 5));
+  const counts = shuffled([3, 4, 5, 6, 7, 8, 9]);
+  const wordCards = deck.words(10).map(item => item.word.toUpperCase());
+  for (let i = 0; i < 2; i++) {
+    const values = [sums[i], ...shuffled(sums.filter(n => n !== sums[i])).slice(0, 4)];
+    const cards = values.map(n => {
+      const a = 1 + Math.floor(Math.random() * (n - 1));
+      return `${a} + ${n - a}`;
+    });
+    tasks.push({ title: `Zbir: ${sums[i]}`, cards });
+    const dots = [counts[i], ...shuffled(counts.filter(n => n !== counts[i])).slice(0, 4)];
+    tasks.push({ title: `Broj tačaka: ${counts[i]}`, cards: dots.map(n => '●'.repeat(n)) });
+    const words = wordCards.splice(0, 5);
+    tasks.push({ title: `Unazad: ${[...words[0]].reverse().join('')}`, cards: words });
+  }
+  return shuffled(tasks);
+}
+
+function nextPull(r) {
+  const b = r.clue;
+  b.force = [0, 0];
+  for (const p of r.actors) {
+    p.pull = null;
+    p.botDelay = BEAT * (0.19 + Math.random() * 0.62);
+  }
+}
+
 export function startArcade(r) {
   const b = r.clue;
   switch (r.id) {
+    case 'signal': {
+      r.signals ??= signals(r.deck);
+      const { title, cards } = r.signals.pop();
+      b.title = title;
+      b.card = '';
+      r.correct = cards[0];
+      r.cards = shuffled(cards);
+      const at = 1 + r.cards.indexOf(r.correct);
+      r.signalAt = r.turnStart + at;
+      for (const p of r.actors) p.botDelay = at + 0.26 + Math.random() * 0.92;
+      break;
+    }
+    case 'tug':
+      b.balance = b.beat = b.progress = 0;
+      b.edge = r.actors.length * 1.5;
+      nextPull(r);
+      break;
     case 'hurdles':
       b.waveAt = 2;
       b.high = false;
@@ -77,6 +123,20 @@ function drop(r, p) {
 export function arcadeAction(r, p, value) {
   if (r.game.pad === 'tap' && value !== 'tap') return;
   switch (r.id) {
+    case 'signal':
+      p.answer = r.clue.card === r.correct ? ms(r.t - r.signalAt) : -1;
+      p.locked = true;
+      break;
+    case 'tug': {
+      const b = r.clue;
+      if (p.lastBeat === b.beat) return;
+      p.lastBeat = b.beat;
+      const miss = Math.abs(b.progress - 0.5);
+      p.pull = miss <= 0.065 ? 3 : miss <= 0.14 ? 2 : miss <= 0.25 ? 1 : 0;
+      b.force[p.team] += p.pull;
+      if (p.pull) for (const q of r.actors) if (q.team === p.team) r.award(q, 1);
+      break;
+    }
     case 'hurdles':
       if (p.jumps < 2) {
         p.jumps++;
@@ -140,6 +200,10 @@ function automatic(r, p, dt) {
       arcadeAction(r, p, p.side);
       p.botDelay = 0.34 + Math.random() * 0.27;
       break;
+    case 'tug':
+      arcadeAction(r, p, 'tap');
+      p.botDelay = BEAT;
+      break;
     case 'depth':
       arcadeAction(r, p, p.holding ? 'up' : 'down');
       p.botDelay = p.botStop;
@@ -152,6 +216,23 @@ function automatic(r, p, dt) {
 export function tickArcade(r, dt) {
   const b = r.clue;
   const elapsed = r.t - r.turnStart;
+  if (r.id === 'signal') b.card = r.cards[Math.floor(elapsed) - 1] ?? '';
+  if (r.id === 'tug') {
+    const beat = Math.floor(elapsed / BEAT);
+    if (beat !== b.beat || !r.left) {
+      // Resolve both teams together so the first message cannot win a tied pull.
+      b.balance += b.force[1] - b.force[0];
+      b.won = null;
+      if (Math.abs(b.balance) >= b.edge) {
+        b.won = b.balance < 0 ? 0 : 1;
+        for (const p of r.actors) if (p.team === b.won) r.award(p, 4);
+        b.balance = 0;
+      }
+      b.beat = beat;
+      nextPull(r);
+    }
+    b.progress = elapsed / BEAT - beat;
+  }
   if (r.id === 'camera') {
     const offset = elapsed - r.centerAt;
     b.fish = [Math.round(offset * 257 * (r.turn % 2 ? 1 : -1)), Math.round(r.arc * Math.sin(offset * 3.2))];
@@ -199,7 +280,7 @@ export function tickArcade(r, dt) {
 export function arcadeScore(r, p) {
   if (p.answer === null) return 0;
   if (r.id === 'camera') return Math.max(0, 5 - Math.floor(Math.hypot(...p.answer) / 26));
-  if (r.id === 'flash') return p.answer < 0 ? 0 : Math.max(1, 5 - Math.floor(p.answer / 185));
+  if (r.id === 'flash' || r.id === 'signal') return p.answer < 0 ? 0 : Math.max(1, 5 - Math.floor(p.answer / 185));
   const error = Math.abs(ms(r.clue.goal) - p.answer);
   return error <= 130 ? 5 : error <= 350 ? 3 : error <= 750 ? 1 : 0;
 }

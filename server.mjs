@@ -34,12 +34,15 @@ function localAddresses() {
 
 function assets() {
   const files = new Map();
-  const types = { js: 'text/javascript', html: 'text/html', css: 'text/css', svg: 'image/svg+xml', woff2: 'font/woff2' };
+  const types = {
+    js: 'text/javascript', html: 'text/html', css: 'text/css', svg: 'image/svg+xml',
+    woff2: 'font/woff2', webmanifest: 'application/manifest+json'
+  };
   function add(route, path) {
     const type = types[path.split('.').at(-1)];
     files.set(route, { type, data: readFileSync(new URL(path, import.meta.url)) });
   }
-  for (const file of ['index.html', 'app.css', 'app.js', 'catalog.js', 'art.js', 'stage.js', 'water.js', 'arcade.js', 'tide.svg', 'logo.svg']) {
+  for (const file of ['index.html', 'controller.webmanifest', 'app.css', 'app.js', 'catalog.js', 'art.js', 'stage.js', 'water.js', 'arcade.js', 'tide.svg', 'logo.svg']) {
     add('/' + file, './public/' + file);
   }
   for (const lang of ['latin', 'latin-ext']) {

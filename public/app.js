@@ -1,5 +1,5 @@
 import {
-  CAPACITY, COLORS, CREWS, LENGTHS, PRACTICE_SIZES, eligible, festival, gameById, games,
+  CAPACITY, COLORS, CREWS, LENGTHS, PRACTICE_SIZES, eligible, festival, fold, gameById, games,
   playerRequirement, shuffled, unavailable
 } from './catalog.js';
 import { avatar, esc, icon, logo } from './art.js';
@@ -12,13 +12,23 @@ const net = $('#net');
 const notice = $('#notice');
 const invite = new URLSearchParams(location.search).get('room')?.toUpperCase() ?? '';
 const internet = location.protocol === 'https:';
+const standalone = navigator.standalone || matchMedia('(display-mode: standalone), (display-mode: fullscreen)').matches;
+const screenRoot = document.documentElement;
+const standardFull = Boolean(document.fullscreenEnabled && screenRoot.requestFullscreen && document.exitFullscreen);
+const webkitFull = Boolean(document.webkitFullscreenEnabled && screenRoot.webkitRequestFullscreen && document.webkitExitFullscreen);
+const canFull = !standalone && (standardFull || webkitFull);
+const isFull = () => Boolean(document.fullscreenElement || document.webkitFullscreenElement);
+const controllerManifest = document.createElement('link');
+controllerManifest.rel = 'manifest';
+controllerManifest.href = '/controller.webmanifest';
+let autoFull = Boolean(invite) || navigator.maxTouchPoints > 0;
 let entry = location.pathname.startsWith('/test') ? 'test' : location.pathname === '/join' || invite ? 'join' : 'home';
 const seatKey = () => entry === 'test' ? 'talas:practice' : 'talas:seat';
 const lab = { size: 4, length: 1, list: [], query: '', filter: 'Sve', scroll: 0 };
 const byRelease = [...festival, ...games.filter(g => !festival.includes(g))];
 const filters = {
   Sve: () => true, Nove: g => festival.includes(g), Džojstik: g => g.pad === 'stick',
-  Arkada: g => g.arcade, Timske: g => g.teams, 'Reči i kviz': g => ['quiz', 'letters', 'odd', 'sketch', 'estimate'].includes(g.id)
+  Arkada: g => g.arcade, Timske: g => g.teams, 'Reči i kviz': g => g.pad === 'draw' || ['quiz', 'letters', 'odd', 'signal', 'estimate'].includes(g.id)
 };
 let socket, state, live, audio, retry, toastTimer, modalEvents, selectedNetwork = 0;
 let skin = Math.floor(Math.random() * CAPACITY);
@@ -187,10 +197,62 @@ function sound() {
   return tool('sound', prefs.sound ? 'Isključi zvuk' : 'Uključi zvuk', prefs.sound ? 'sound' : 'mute');
 }
 
+function fullscreenTool() {
+  if (!canFull) {
+    return !standalone && entry === 'join' ? tool('full-help', 'Kako do celog ekrana?', 'max') : '';
+  }
+  return isFull() ? tool('full', 'Izađi iz celog ekrana', 'min') : tool('full', 'Ceo ekran', 'max');
+}
+
+function syncFullscreen() {
+  const button = app.querySelector('[data-do="full"]');
+  if (button) button.outerHTML = fullscreenTool();
+}
+
+function fullscreenError(error) {
+  console.warn('Ceo ekran:', error);
+  message('Pregledač nije dozvolio promenu prikaza. Možeš da nastaviš igru.');
+}
+
+function fullscreenHelp() {
+  const steps = 'standalone' in navigator
+    ? 'U Safariju izaberi „Podeli“ → „Dodaj na početni ekran“. Ako vidiš „Otvori kao veb-aplikaciju“, ostavi tu opciju uključenu.'
+    : 'Otvori link u pregledaču telefona. U meniju izaberi „Instaliraj aplikaciju“ ili „Dodaj na početni ekran“ ako je dostupno.';
+  dialog('full-help', 'Ceo ekran', `<p>Ovaj pregledač ne podržava ceo ekran u tabu.</p>
+    <p>${steps}</p><p>Pre sledeće partije otvori Talas preko ikonice i unesi kod sa TV-a.</p>
+    ${btn('close', 'Razumem', 'check')}`);
+}
+
+async function toggleFullscreen() {
+  autoFull = false;
+  try {
+    if (isFull()) {
+      if (standardFull) await document.exitFullscreen();
+      else await document.webkitExitFullscreen();
+    } else if (standardFull) {
+      await screenRoot.requestFullscreen({ navigationUI: 'hide' });
+    } else {
+      await screenRoot.webkitRequestFullscreen();
+    }
+  } catch (error) {
+    fullscreenError(error);
+  }
+}
+
+function controllerFullscreen() {
+  if (!autoFull || !canFull || isFull()) return;
+  if (document.activeElement instanceof HTMLInputElement) document.activeElement.blur();
+  // Fullscreen requires the user's tap, not a later WebSocket response.
+  toggleFullscreen();
+}
+
+document.addEventListener('fullscreenchange', syncFullscreen);
+document.addEventListener('webkitfullscreenchange', syncFullscreen);
+document.addEventListener('webkitfullscreenerror', fullscreenError);
+
 function top(left, extras = '') {
   return `<header class="topbar">${left}<nav class="tools">
-    ${extras}${sound()}
-    ${document.fullscreenEnabled && entry !== 'join' ? tool('full', 'Ceo ekran', 'max') : ''}
+    ${extras}${sound()}${fullscreenTool()}
     ${state ? tool('exit', 'Izađi', 'exit') : ''}</nav></header>`;
 }
 
@@ -236,6 +298,7 @@ function joinForm() {
         </div>
       </form>
       <p class="hint">${internet ? 'Unesi kod sa glavnog ekrana ili skeniraj QR kod.' : 'Poveži se na isti Wi-Fi kao glavni ekran.'}</p>
+      ${!standalone && !canFull ? `<button class="btn plain compact" data-do="full-help">${icon('max')} Kako do celog ekrana?</button>` : ''}
     </main>
   </div>`;
 }
@@ -257,7 +320,7 @@ function gameCount(n) {
 
 function numbers(options, value, cmd) {
   return `<div class="segments">${options.map(n =>
-    `<button data-do="${cmd}" data-length="${n}" aria-pressed="${value === n}">${n === games.length ? 'Sve' : n}</button>`
+    `<button data-do="${cmd}" data-length="${n}" aria-pressed="${value === n}">${n}</button>`
   ).join('')}</div>`;
 }
 
@@ -273,7 +336,7 @@ function settings() {
   const amount = Math.min(state.length, pool.length);
   return `<div class="match-config">
     <div class="config-row">
-      <div class="length-choice"><b>Broj igara</b>${numbers([...LENGTHS, games.length], state.length, 'length')}</div>
+      <div class="length-choice"><b>Broj igara</b>${numbers(LENGTHS, state.length, 'length')}</div>
       ${btn('games', `Igre ${state.selected.length}/${games.length}`, 'grid', 'quiet compact')}
     </div>
     ${btn('start', amount ? `Počni · ${gameCount(amount)}` : 'Počni', 'play', 'sun big', canStart ? '' : 'disabled')}
@@ -361,7 +424,7 @@ function gameHeader() {
     <div class="live-info">
       ${state.tv ? '' : '<span id="ping" title="Odziv veze">Veza OK</span>'}
       <b id="clock"></b>
-      ${state.tv ? sound() : ''}
+      ${state.tv ? sound() : fullscreenTool()}
       ${captain() ? tool('pause', 'Pauza', 'pause') : tool('help', 'Pomoć', 'help')}
     </div>
   </header>`;
@@ -415,6 +478,9 @@ function standings() {
 
 function render() {
   const scroll = window.scrollY;
+  const phone = state ? !state.tv : entry === 'join';
+  if (phone && !controllerManifest.isConnected) document.head.append(controllerManifest);
+  if (!phone) controllerManifest.remove();
   const phase = state?.phase ?? entry;
   const same = app.dataset.view === phase;
   app.dataset.view = phase;
@@ -466,8 +532,6 @@ function openGames() {
       ${btn('all', 'Uključi sve', 'grid', 'quiet compact')}${btn('close', 'Gotovo', 'check', 'sun compact')}</div>`);
   filterPicker(query);
 }
-
-const fold = text => text.trim().toLowerCase().replaceAll('đ', 'dj').normalize('NFD').replace(/\p{Mark}/gu, '');
 
 function filterPicker(query) {
   for (const tile of modal.querySelectorAll('[data-card]')) {
@@ -540,7 +604,7 @@ function help() {
   dialog('help', 'Kako se igra?', `<ol class="help-steps">
     <li><b>Na velikom ekranu</b><p>Otvori sobu na računaru ili TV-u. Ovaj prozor ostaje otvoren do kraja partije.</p></li>
     <li><b>Na telefonu</b><p>${internet ? 'Otvori pozivnicu ili skeniraj QR kod' : 'Na istom Wi-Fi-ju skeniraj QR kod'}, izaberi ime i uđi. Prvi telefon je kapiten. Ako si sam, izaberi probu protiv botova.</p></li>
-    <li><b>Izaberi igre</b><p>Kapiten i TV biraju 1, 3, 5, 7 ili sve dostupne igre. Igraj jednu po jednu sa botovima preko dugmeta „Test igara“.</p></li>
+    <li><b>Izaberi igre</b><p>Kapiten i TV biraju 1, 3, 5 ili 7 igara po partiji. „Uključi sve“ vraća sve igre u izbor, ne menja dužinu partije. Svaku možeš da probaš u „Test igara“.</p></li>
     <li><b>Bodovanje</b><p>Biseri određuju plasman u rundi. Mesta nose 10, 8, 6, 5, 4, 3, 2 i 1 poen. Isti broj bisera deli mesto. Bez bisera nema poena. Najveći zbir pobeđuje!</p></li>
   </ol>${btn('close', 'Razumem', 'check')}`);
 }
@@ -558,6 +622,7 @@ function enter(payload) {
     return;
   }
   pending = true;
+  if (payload.type === 'join') controllerFullscreen();
   send(payload);
 }
 
@@ -656,11 +721,12 @@ document.addEventListener('click', e => {
       tone(660, 0.14);
       button.outerHTML = sound();
       break;
-    case 'full': {
-      const action = document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen();
-      action.catch(() => message('Ceo ekran nije dostupan u ovom pregledaču.'));
+    case 'full': toggleFullscreen(); break;
+    case 'full-help': fullscreenHelp(); break;
+    case 'ready':
+      controllerFullscreen();
+      send({ type: 'ready' });
       break;
-    }
     case 'close': modal.close(); break;
     case 'help': help(); break;
     case 'prefs': controls(); break;

@@ -81,3 +81,17 @@ test('offline practice and local rooms do not need a public domain', { timeout: 
   const { local, msg } = await openRoom(t, {});
   assert.equal(msg.links[0].invite, `http://${local}/join?room=${msg.code}`);
 });
+
+test('the home screen controller opens the join page independently of the scanned room', { timeout: 5000 }, async t => {
+  const { msg } = await openRoom(t, {});
+  const invite = new URL(msg.links[0].invite);
+  const response = await fetch(new URL('/controller.webmanifest', invite));
+  assert.equal(response.status, 200);
+  assert.match(response.headers.get('content-type'), /application\/manifest\+json/);
+  const manifest = await response.json();
+  const start = new URL(manifest.start_url, response.url);
+  assert.equal(start.href, invite.origin + invite.pathname);
+  const page = await fetch(start);
+  assert.equal(page.status, 200);
+  assert.match(page.headers.get('content-type'), /text\/html/);
+});

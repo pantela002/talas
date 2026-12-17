@@ -1,4 +1,4 @@
-import { WIDTH, HEIGHT, COVES, SHAPES, COLORS, CREWS } from './catalog.js';
+import { WIDTH, HEIGHT, COVES, SHAPES, COLORS, CREWS, LIGHT_ROWS, TRACK } from './catalog.js';
 import { avatar, esc, icon, shapes } from './art.js';
 
 const TAU = Math.PI * 2;
@@ -40,7 +40,7 @@ function background(mode) {
   surface.width = WIDTH;
   surface.height = HEIGHT;
   const ctx = surface.getContext('2d');
-  const night = ['beam', 'trail', 'regatta', 'ports'].includes(mode);
+  const night = ['beam', 'trail', 'regatta', 'ports', 'bubbles', 'beacons'].includes(mode);
   const sea = ctx.createLinearGradient(0, 0, WIDTH * 0.18, HEIGHT);
   sea.addColorStop(0, night ? '#2e3c86' : '#1196c6');
   sea.addColorStop(1, night ? '#142458' : '#1755ac');
@@ -162,6 +162,14 @@ export function arenaLabel(state, f, mine, person) {
   const time = Math.max(0, Math.ceil(b.next - f.t));
   const team = person ? `${CREWS[person.team]} · ` : '';
   switch (state.game) {
+    case 'circuit': return mine ? `Krug ${1 + Math.floor(mine.target / 4)} · kapija ${1 + mine.target % 4}` : 'Kroz kapije 1 → 2 → 3 → 4 · prati strelice';
+    case 'bubbles': return mine?.slow ? 'U mehuru!' : 'Usmeri strelicu · odbij mehur';
+    case 'floe': return mine?.slow ? 'Vraćaš se na led…' : `Nova santa za ${10 - Math.floor(f.t % 10)} s`;
+    case 'shoal': return mine?.slow ? 'Pazi na repove!' : 'Skupljaj zlatne ribice';
+    case 'beacons': {
+      const lights = side => b.lit[side].map(on => on ? '●' : '○').join(' ');
+      return mine ? `${team}${person.team ? '←' : '→'} ${lights(1 - person.team)}` : `Koral ${lights(0)}    ·    ${lights(1)} Laguna`;
+    }
     case 'regatta': return mine ? `Lampion ${mine.target + 1} · prati svoj obruč` : 'Prati svoj obruč · obiđi lampione redom';
     case 'reef': return mine ? (mine.dir > 0 ? 'Ka desnoj obali →' : '← Ka levoj obali') : 'Prođi kroz korale · tamo i nazad';
     case 'vortex': return 'Ostani u zlatnom krugu';
@@ -202,11 +210,143 @@ function pennant(ctx, x, y, team) {
   ctx.stroke();
 }
 
+function oval(ctx, x, y, rx, ry, fill, stroke, width = 4) {
+  ctx.beginPath();
+  ctx.ellipse(x, y, rx, ry, 0, 0, TAU);
+  ctx.fillStyle = fill;
+  ctx.fill();
+  if (stroke) {
+    ctx.strokeStyle = stroke;
+    ctx.lineWidth = width;
+    ctx.stroke();
+  }
+}
+
+function track(ctx) {
+  const { x, y, rx, ry, inner, outer } = TRACK;
+  oval(ctx, x, y, rx * outer, ry * outer, '#184891', '#b6f7ff', 6);
+  oval(ctx, x, y, rx * inner, ry * inner, '#4ed7aa', '#ffdf88', 12);
+  oval(ctx, x, y, rx * 0.56, ry * 0.49, '#2cbd96');
+  label(ctx, '↻', x, y - 20, '#fff', 74);
+  label(ctx, 'KRUG +4', x, y + 40, '#ffeb87', 24);
+  ctx.setLineDash([16, 11]);
+  oval(ctx, x, y, rx * 0.95, ry * 0.95, 'transparent', '#a6ecff70', 3);
+  ctx.setLineDash([]);
+  for (let i = 0; i < 4; i++) {
+    const a = (i - 1) * Math.PI / 2;
+    const point = radius => [x + radius * rx * Math.cos(a), y + radius * ry * Math.sin(a)];
+    const inside = point(inner), outside = point(outer);
+    line(ctx, [inside, outside], '#fffcee', 6);
+    circle(ctx, ...outside, 12, '#ff8572', navy);
+    circle(ctx, ...inside, 22, '#ffd456', navy);
+    label(ctx, i + 1, ...inside, 'white', 25);
+    const bend = a + Math.PI / 4;
+    ctx.save();
+    ctx.translate(x + 0.95 * rx * Math.cos(bend), y + 0.95 * ry * Math.sin(bend));
+    ctx.rotate(Math.atan2(ry * Math.cos(bend), -rx * Math.sin(bend)));
+    line(ctx, [[-11, -12], [6, 0], [-11, 12]], '#9fe8ff', 7);
+    ctx.restore();
+  }
+}
+
+function speedboat(ctx, x, y, p, person) {
+  const color = COLORS[person.skin];
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.rotate(p.angle);
+  if (p.boost) line(ctx, [[-60, -17], [-17, 0], [-60, 17]], '#aaf6ffbc', 7);
+  ctx.beginPath();
+  ctx.moveTo(-24, -18);
+  ctx.quadraticCurveTo(17, -23, 34, 0);
+  ctx.quadraticCurveTo(17, 23, -24, 18);
+  ctx.closePath();
+  ctx.fillStyle = color;
+  ctx.fill();
+  ctx.strokeStyle = '#fff';
+  ctx.lineWidth = 3;
+  ctx.stroke();
+  ctx.restore();
+  if (faces[person.skin].naturalWidth) ctx.drawImage(faces[person.skin], x - 22, y - 25, 44, 44);
+  label(ctx, person.name, x, y - 42, '#fff', 16, 57);
+  if (p.gain) label(ctx, `+${p.gain}`, x, y + 35, '#ffdf71', 20);
+}
+
+function ice(ctx, size) {
+  ctx.save();
+  ctx.translate(540, 280);
+  ctx.scale(size, size);
+  oval(ctx, 0, 11, 435, 216, '#459dd9', navy);
+  oval(ctx, 0, 0, 435, 216, '#a6eaff', '#ffffff', 9);
+  oval(ctx, 0, 0, 414, 197, '#cbf3ff', '#65c9ed');
+  for (let i = 0; i < 8; i++) {
+    ctx.save();
+    ctx.scale(2, 1);
+    ctx.rotate(i * TAU / 8 + 0.3);
+    line(ctx, [[213, 0], [178, 11], [165, -4], [127, 10]], '#66c4eb', 3);
+    ctx.restore();
+  }
+  ctx.restore();
+}
+
+function littleFish(ctx, x, y, color, dir) {
+  ctx.save();
+  ctx.translate(x, y);
+  ctx.scale(dir, 1);
+  line(ctx, [[-18, -7], [-10, 0], [-18, 7]], color, 6);
+  oval(ctx, 0, 0, 14, 10, color, navy, 2);
+  circle(ctx, 6, -2, 2.5, navy);
+  ctx.restore();
+}
+
 function field(ctx, state, f) {
   const map = f.field;
   const color = i => COLORS[state.people[i].skin];
   const wave = Math.sin(f.t * 4);
   switch (state.game) {
+    case 'circuit':
+      track(ctx);
+      break;
+    case 'floe':
+      ice(ctx, map.size);
+      break;
+    case 'shoal':
+      map.tails.forEach((tail, i) => {
+        if (tail.length < 2) return;
+        line(ctx, tail, color(i) + '72', 16);
+        tail.forEach(([x, y], j) => {
+          if (j) littleFish(ctx, x, y, color(i), x > tail[j - 1][0] ? -0.82 : 0.82);
+        });
+      });
+      for (const [x, y] of map.food) {
+        circle(ctx, x, y, 22 + wave * 2, '#ffec8240', '#ffe99185');
+        littleFish(ctx, x, y, '#ffdd50', 1);
+      }
+      break;
+    case 'bubbles':
+      for (const [x, y, w, h] of map.walls) {
+        ctx.beginPath();
+        ctx.roundRect(x, y, w, h, 11);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = '#9ff6ff';
+        ctx.stroke();
+        ctx.fillStyle = '#567dd3';
+        ctx.fill();
+        line(ctx, [[x + 9, y + h - 10], [x + 9, y + 9], [x + w - 9, y + 9]], '#85b8ff', 5);
+      }
+      break;
+    case 'beacons':
+      line(ctx, [[540, 0], [540, HEIGHT]], '#ffffff70', 4);
+      LIGHT_ROWS.forEach((y, i) => {
+        line(ctx, [[80, y], [1000, y]], '#ffffff16', 106);
+        for (const team of [0, 1]) {
+          const x = team ? 1000 : 80;
+          const lit = f.clue.lit[team][i];
+          circle(ctx, x, y, 53, lit ? COLORS[team] + '72' : navy, COLORS[team], 5);
+          circle(ctx, x, y, 32 + wave, lit ? '#fff4b9' : '#314479', navy);
+          label(ctx, lit ? '✦' : '×', x, y, lit ? '#ffd752' : '#abb8df', 38);
+        }
+      });
+      break;
     case 'regatta':
       ctx.setLineDash([13, 15]);
       line(ctx, [...map.course, map.course[0]], '#8deada88', 5);
@@ -350,6 +490,22 @@ export function waterScene(canvas, state) {
             if (faces[3].naturalWidth) ctx.drawImage(faces[3], x - 33, y - 36, 66, 66);
             return;
           }
+          if (state.game === 'floe' && p.slow) {
+            oval(ctx, x, y, 31 + 6 * Math.sin(frame.t * 7), 16, '#ffffff25', color, 5);
+            return;
+          }
+          if (state.game === 'circuit') {
+            speedboat(ctx, x, y, p, person);
+            return;
+          }
+          if (state.game === 'bubbles') {
+            ctx.save();
+            ctx.translate(x, y);
+            ctx.rotate(p.angle);
+            line(ctx, [[39, -10], [52, 0], [39, 10]], navy, 10);
+            line(ctx, [[39, -10], [52, 0], [39, 10]], color, 5);
+            ctx.restore();
+          }
           circle(ctx, x, y + 8, 30, '#0f275580');
           if (p.slow) circle(ctx, x, y, 39, '#ff6a7744', '#ff736f', 5);
           if (p.boost && ['vortex', 'flag', 'paint'].includes(state.game)) {
@@ -367,6 +523,11 @@ export function waterScene(canvas, state) {
           if (state.game === 'trail' && p.slow) label(ctx, '!', x, y, '#ffb894', 34);
           if (state.me === p.id) circle(ctx, x, y + 34, 6, color, '#fff', 2);
         });
+      }
+      for (const [x, y, slot] of frame.field?.bubbles ?? []) {
+        const c = state.game === 'beacons' ? COLORS[state.people[slot].team] : COLORS[state.people[slot].skin];
+        circle(ctx, x, y, 13, c + '99', c, 4);
+        circle(ctx, x - 4, y - 4, 4, '#fff');
       }
       if (frame.field?.ball) {
         const [x,y] = frame.field.ball;

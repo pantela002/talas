@@ -28,7 +28,7 @@ export class Round {
   constructor(game, players, deck) {
     this.game = game;
     this.id = game.id;
-    this.turns = game.id === 'sketch' ? players.length : game.turns;
+    this.turns = game.pad === 'draw' ? players.length : game.turns;
     this.t = 0;
     this.turn = 0;
     this.done = false;
@@ -136,7 +136,7 @@ export class Round {
   clearInput() {
     for (const p of this.actors) {
       p.dx = p.dy = 0;
-      if (p.holding && this.id === 'depth') arcadeAction(this, p, 'up');
+      if (p.holding && (this.id === 'depth' || this.id === 'voyage')) this.action(p.id, 'up');
       if (p.holding) p.locked = true;
       p.holding = false;
     }
@@ -378,9 +378,10 @@ export class Round {
         if (tv) Object.assign(view, { x: Math.round(p.x), y: Math.round(p.y), boost: p.boost > 0 });
         view.cooldown = precise(p.cooldown);
         if (this.id === 'post' || this.id === 'flag') view.carrying = p.carrying;
-        if (this.id === 'regatta') view.target = p.target;
+        if (this.id === 'regatta' || this.id === 'circuit') view.target = p.target;
+        if (tv && (this.id === 'circuit' || this.id === 'bubbles')) view.angle = precise(p.angle);
         if (this.id === 'reef') view.dir = p.dir;
-        if (this.id === 'trail') view.slow = p.slow > 0;
+        if (p.slow > 0) view.slow = true;
         if (this.id === 'beam') view.lit = p.lit;
       }
       if (this.id === 'echo') view.step = p.step;
@@ -389,7 +390,11 @@ export class Round {
       if (this.id === 'orbit') Object.assign(view, { angle: precise(p.angle), dir: p.dir });
       if (this.id === 'sand') Object.assign(view, { stack: p.stack, block: p.block });
       if (this.id === 'paddle') view.side = p.side;
+      if (this.id === 'tug') view.pull = p.pull;
       if (this.id === 'depth') view.holding = p.holding;
+      if (this.id === 'voyage') Object.assign(view, {
+        job: p.job, fill: Math.round(p.fill), step: p.step, holding: p.holding
+      });
       if (this.phase === 'show') view.answer = p.answer;
       return view;
     });

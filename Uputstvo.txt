@@ -17,12 +17,24 @@ Probaj.cmd pokreće odvojenu probu na http://127.0.0.1:3211/test samo na
 ovom računaru. Ako je igra već pokrenuta preko Pokreni.cmd, dovoljno je
 da klikneš na "Test igara" ili otvoriš http://127.0.0.1:3210/test.
 
-U katalogu ima 34 igre. Filter "Nove" prikazuje 22 dodatne igre.
+U katalogu su 43 igre. Filter "Nove" prikazuje 31 dodatnu igru.
 Izaberi broj učesnika (ti i botovi: 4, 6 ili 8). Dugme "Probaj" na
 kartici odmah bira samo tu igru. Za seriju odaberi 3, 5 ili 7 igara,
 pa klikći "Dodaj" željenim redom. "Dopuni" nasumično popunjava ostatak.
 Klikni na "Kreni". U pauzi možeš da ponoviš igru, preskočiš na sledeću
 ili se vratiš na izbor. Proba ne troši istoriju pitanja za partije sa ekipom.
+
+Na početku kataloga je devet najnovijih igara:
+  Turbo zaliv         - vozi gliser kroz kapije u smeru kazaljke na satu.
+  Lavirint mehurića   - koristi zidove da odbiješ mehur ka rivalu.
+  Klizava santa       - zadrži se na ledu i pazi na klizanje posle odraza.
+  Riblji voz          - uvećaj svoje jato i izbegni tuđe repove.
+  Duel svetionika     - ugasi tri suparnička svetla i brani svoju obalu.
+  Pravi signal        - prepoznaj zbir, broj tačaka ili obrnutu reč.
+  Povuci bovu         - povlači u ritmu sa svojom ekipom.
+  Četiri smene        - vodi kormilo, podigni jedro, prati sonar i radio.
+  Skrivena skica      - pogodi crtež upisivanjem reči, može i bez kvačica
+                        (dj za đ). Posle 12 sekundi otkriva se prvo slovo.
 
 IGRA SA TELEFONIMA NA LOKALNOJ MREŽI
 
@@ -43,11 +55,23 @@ Skeniraj QR kod ili dodirni adresu ispod njega da kopiraš pozivnicu.
 Igrači treba da vide glavni ekran. Kod podeli samo sa svojom ekipom.
 Uputstvo za postavljanje nalazi se u README.md.
 
+CEO EKRAN NA TELEFONU
+
+Skeniraj QR kod, upiši ime i dodirni "Uđi u sobu". Tada kontroler traži
+ceo ekran, jer samo otvaranje linka nije dovoljno za dozvolu pregledača.
+Koristi ikonicu sa četiri ugla u gornjoj traci za izlazak i povratak na
+ceo ekran. Ako pregledač odbije zahtev, možeš nastaviti igru u tabu.
+
+Ako iPhone ne nudi ceo ekran, u Safariju izaberi Podeli → Dodaj na početni
+ekran i ostavi uključeno "Otvori kao veb-aplikaciju" ako je ponuđeno.
+Otvori Talas preko nove ikonice i upiši trenutni kod sobe sa TV-a.
+
 PRAVILA
 
 U sobi ima mesta za ukupno 2–8 igrača, uključujući botove. TV nije igrač.
-Prvi telefon je kapiten. Kapiten i TV biraju 1, 3, 5, 7 ili sve dostupne
-igre. To je broj igara, ne broj pitanja ili poteza unutar jedne igre.
+Prvi telefon je kapiten. Kapiten i TV biraju 1, 3, 5 ili 7 igara po partiji.
+To je broj igara, ne broj pitanja ili poteza unutar jedne igre.
+"Uključi sve" vraća sve igre u izbor, ne menja trajanje partije.
 Ako imaš manje dostupnih igara, partija je kraća, bez ponavljanja.
 Za tačno jednu izaberi broj 1 pa "Igre" i "Samo ova".
 Timske igre traže dve jednake ekipe (4, 6 ili 8 igrača), a za Tajnog
@@ -77,8 +101,8 @@ Lokalni server podrazumevano sluša na portu 3210. Za probu samo na ovom
 računaru pokreni u PowerShell-u:
   $env:HOST='127.0.0.1'; .\.runtime\node.exe server.mjs
 
-Sadržaj: data\sr.json i prompts.mjs. Kviz sadrži 320 pitanja. Slovoplov i
-Morski atelje za ljude koriste po 319 reči dužine 4–8 slova. Botovi imaju
+Sadržaj: data\sr.json i prompts.mjs. Kviz sadrži 320 pitanja. Slovoplov,
+Pravi signal i igre crtanja koriste 319 reči dužine 4–8 slova. Botovi imaju
 20 svojih crteža. Proceni! ima 40 zadataka, a Tajni turista 16 mesta.
 Istorija oznaka se čuva u .state\played.json ili na Railway volumenu,
 odvojeno od soba i imena. Za novu istoriju zaustavi server i preimenuj tu

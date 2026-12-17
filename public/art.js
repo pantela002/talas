@@ -1,6 +1,15 @@
 import { COLORS } from './catalog.js';
 
 const icons = {
+  speed: '<path d="M4 11h17l-6 6H7zm3 0 3-5h5l3 5M2 20q3-2 6 0t6 0 6 0M2 7h3M2 4h6"/>',
+  bubbles: '<circle cx="9" cy="14" r="7"/><circle cx="17" cy="5" r="3"/><circle cx="20" cy="16" r="2"/><path d="M6 14q0-3 3-3"/>',
+  ice: '<path d="m2 11 7-7 9 2 4 7-8 7-9-2zM2 11l12 3 8-1m-8 1v6M9 4l2 4-2 2 5 4"/>',
+  shoal: '<path d="M9 7q6-8 13 0-7 8-13 0l-5 3V4zM6 17q5-6 11 0-6 6-11 0l-4 2v-4zM17 7h.1M13 17h.1"/>',
+  beacons: '<path d="M5 21h14m-11 0 2-12h4l2 12M8 9h8V5l-4-3-4 3zm-5-4 2 2-3 2m19-4-2 2 3 2M9 13l6 3"/>',
+  signal: '<rect x="5" y="9" width="14" height="12" rx="3"/><path d="M8 5h8m-6-3h4m-5 13 2 2 4-4"/>',
+  rope: '<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="3"/><path d="M2 12h3m14 0h3M7 7l3 3m4 4 3 3m0-10-3 3m-4 4-3 3"/>',
+  compass: '<circle cx="12" cy="12" r="10"/><path d="m17 7-3 7-7 3 3-7zM10 10l4 4M12 2v2m0 16v2"/>',
+  doodle: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="M7 15q3-12 6-8c2 3-6 12 0 9l4-3m0 4h.1"/>',
   sail: '<path d="M3 16h18l-4 5H7zM12 2v14m-2-3H4l6-9zm5-6 5 6h-5z"/>',
   reef: '<path d="M10 21v-8C3 16 2 10 3 7m11 14v-7c8-1 7-6 7-9m-11 5V3m4 7V2M5 21h14M7 8 3 11m14-5v4"/>',
   spiral: '<path d="M5 18C-5 5 17-5 21 8s-15 16-15 5C6 5 18 5 17 12s-8 4-5 0"/>',
@@ -30,6 +39,7 @@ const icons = {
   mute: '<path d="M3 9h4l5-5v16l-5-5H3ZM16 10l6 6m0-6-6 6"/>',
   help: '<circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3.2h.01"/>',
   max: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  min: '<path d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/>',
   grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
   right: '<path d="M3 12h17M13 5l7 7-7 7"/>',
   back: '<path d="M21 12H4m7-7-7 7 7 7"/>',

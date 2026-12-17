@@ -204,7 +204,7 @@ export class Room {
           break;
         }
         case 'length':
-          if (!LENGTHS.includes(msg.length) && msg.length !== games.length) throw new GameError('Nepoznata dužina partije.');
+          if (!LENGTHS.includes(msg.length)) throw new GameError('Izaberi 1, 3, 5 ili 7 igara.');
           this.length = msg.length;
           break;
         case 'select':

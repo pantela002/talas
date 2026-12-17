@@ -6,7 +6,7 @@ import { join } from 'node:path';
 import { library } from '../library.mjs';
 import { GameError, Room } from '../room.mjs';
 import { Round } from '../rounds.mjs';
-import { gameById, games } from '../public/catalog.js';
+import { gameById, games, LIGHT_ROWS } from '../public/catalog.js';
 
 function setup(n) {
   const room = new Room('TEST', library());
@@ -17,6 +17,15 @@ function setup(n) {
 function until(room, phase, seconds) {
   for (let t = 0; t < 30 * seconds && room.phase !== phase; t++) room.tick(1 / 30);
   assert.equal(room.phase, phase);
+}
+
+function play(id, seats) {
+  const room = setup(seats);
+  room.selected = [id];
+  room.start();
+  room.countdown();
+  until(room, 'play', 3);
+  return room.round;
 }
 
 test('TV filters survive captain edits; an ineligible selection never launches a different game', () => {
@@ -37,6 +46,9 @@ test('match length counts games, not individual questions, for captain and TV al
   for (const length of [1, 3, 5, 7]) {
     const who = length < 4 ? room.tv : room.people[0];
     room.command(who, { type: 'length', length, rev: room.rev });
+    room.command(room.tv, { type: 'all', rev: room.rev });
+    assert.equal(room.state(room.tv).length, length);
+    assert.equal(room.state(room.people[0]).length, length);
     room.command(who, { type: 'start', rev: room.rev });
     assert.equal(room.state(room.people[1]).total, length);
     assert.equal(new Set(room.order).size, length);
@@ -44,7 +56,9 @@ test('match length counts games, not individual questions, for captain and TV al
     assert.equal(room.index, 0);
     room.toLobby();
   }
-  assert.throws(() => room.command(room.tv, { type: 'length', length: 2, rev: room.rev }), GameError);
+  for (const length of [2, games.length]) {
+    assert.throws(() => room.command(room.tv, { type: 'length', length, rev: room.rev }), GameError);
+  }
 });
 
 test('a rehearsal follows the requested order, supports teams and never double-counts a retry', () => {
@@ -143,15 +157,22 @@ test('a first answer locks, a stale answer is ignored and the key is revealed on
 test('the entire selected lineup plays without repeats and a double Next cannot skip a round', () => {
   const room = setup(1);
   for (let i = 0; i < 7; i++) room.addBot();
-  room.length = games.length;
-  room.start();
+  room.command(room.tv, { type: 'length', length: 7, rev: room.rev });
   const played = new Set();
   for (let i = 0; i < games.length; i++) {
+    if (i % 7 === 0) {
+      if (i) {
+        assert.equal(room.phase, 'final');
+        room.toLobby();
+      }
+      room.selected = games.slice(i, i + 7).map(g => g.id);
+      room.start();
+    }
     assert.equal(room.phase, 'brief');
     played.add(room.current.id);
     room.countdown();
     // At the easel everyone gets a full drawing turn, even when no one guesses.
-    const limit = room.current.id === 'sketch' ? 3 + room.people.length * (room.current.seconds + 2.2) : 80;
+    const limit = room.current.pad === 'draw' ? 3 + room.people.length * (room.current.seconds + 2.2) : 80;
     until(room, 'scores', limit);
     const before = room.people.map(p => p.points);
     const cmd = { type: 'next', rev: room.rev };
@@ -164,6 +185,160 @@ test('the entire selected lineup plays without repeats and a double Next cannot 
   room.command(room.tv, { type: 'again', rev: room.rev });
   assert.equal(room.phase, 'brief');
   assert(room.people.every(p => p.points === 0));
+});
+
+test('only passing the next race gate clockwise advances the lap', () => {
+  const r = play('circuit', 8);
+  const p = r.actors[0];
+  for (const [x, y, vx, vy, score] of [
+    [930, 279, 0, 100, 0], [541, 110, -100, 0, 0], [539, 110, 100, 0, 1],
+    [930, 279, 0, 100, 2], [541, 450, -100, 0, 3], [150, 281, 0, -100, 8]
+  ]) {
+    Object.assign(p, { x, y, vx, vy });
+    r.tick(1/30);
+    assert.equal(p.raw, score);
+  }
+});
+
+test('a bubble rebounds off a reef, tags a rival only once and respects cooldown', () => {
+  const r = play('bubbles', 2);
+  const [a, b] = r.actors;
+  Object.assign(a, { x: 150, y: 265 });
+  Object.assign(b, { x: 65, y: 265 });
+  r.move(a.id, 1, 0);
+  r.action(a.id, 'use');
+  r.action(a.id, 'use');
+  for (let i = 0; i < 4; i++) r.tick(1/30);
+  assert(a.x <= 165);
+  assert.equal(r.field.bubbles.length, 1);
+  assert(r.field.bubbles[0][0] < 178);
+  for (let i = 0; i < 10; i++) r.tick(1/30);
+  assert.equal(r.field.bubbles.length, 0);
+  assert.equal(a.raw, 2);
+  assert(b.slow > 0);
+});
+
+test('teammates share points for distinct lights and a full set resets the other bank', () => {
+  const r = play('beacons', 4);
+  const a = r.actors.find(p => p.team === 0);
+  for (const p of r.actors) p.y = 190;
+  a.x = 465;
+  for (const [i, expected] of [[0,1], [0,1], [1,2], [2,6]]) {
+    a.y = LIGHT_ROWS[i];
+    r.action(a.id, 'use');
+    for (let j = 0; j < 41; j++) r.tick(1/30);
+    for (const p of r.actors) assert.equal(p.raw, p.team ? 0 : expected);
+  }
+  assert(r.clue.lit[1].every(Boolean));
+});
+
+test('an ice collision credits the push and the player returns after a fall', () => {
+  const r = play('floe', 2);
+  const [a,b] = r.actors;
+  Object.assign(a, { x: 911, y: 280 });
+  Object.assign(b, { x: 972, y: 280 });
+  r.move(a.id, 1, 0);
+  r.action(a.id, 'use');
+  for (let i = 0; i < 3; i++) r.tick(1/30);
+  assert.equal(a.raw, 3);
+  assert(b.slow > 0);
+  for (let i = 0; i < 45; i++) r.tick(1/30);
+  assert.equal(b.slow, 0);
+  assert(b.x < 750);
+});
+
+test('a fish extends the shoal; contact with a rival tail costs fish unless protected', () => {
+  const r = play('shoal', 2);
+  const [a,b] = r.actors;
+  r.field.food = [[a.x, a.y]];
+  r.tick(1/30);
+  assert.equal(a.raw, 1);
+  r.field.food = [[65, 80]];
+  for (let i = 0; i < 5; i++) r.tick(1/30);
+  assert.equal(r.field.tails[0].length, 2);
+  b.raw = 1;
+  r.field.tails[1] = [[b.x, b.y], [a.x, a.y]];
+  r.action(a.id, 'use');
+  r.tick(1/30);
+  assert.equal(a.raw, 1);
+  a.boost = 0;
+  r.tick(1/30);
+  assert.equal(a.raw, 0);
+  assert.equal(r.field.tails[0].length, 1);
+});
+
+test('signal cards lock on a mistake and score only the matching time window', () => {
+  const r = play('signal', 2);
+  const [a,b] = r.actors;
+  const tasks = new Set();
+  for (let i = 0; i < 30 * 53 && !r.done; i++) {
+    if (r.phase === 'go') {
+      tasks.add(r.clue.title);
+      assert.equal(r.frame(false, b.id).clue.correct, undefined);
+      r.action(a.id, 'tap');
+      if (r.clue.card === r.correct) r.action(b.id, 'tap');
+    }
+    r.tick(1/30);
+  }
+  assert.equal(tasks.size, 6);
+  assert.equal(a.raw, 0);
+  assert.equal(b.raw, 30);
+});
+
+test('opposing pulls cancel at the beat boundary and repeat taps cannot add force', () => {
+  const r = play('tug', 4);
+  for (let i = 0; i < 20; i++) r.tick(1/30);
+  for (const p of r.actors) {
+    r.action(p.id, 'tap');
+    r.action(p.id, 'tap');
+  }
+  assert(r.actors.every(p => p.raw === 2));
+  for (let i = 0; i < 40; i++) r.tick(1/30);
+  assert.equal(r.clue.balance, 0);
+  for (const p of r.actors) if (!p.team) r.action(p.id, 'tap');
+  for (let i = 0; i < 21; i++) r.tick(1/30);
+  for (const p of r.actors) assert.equal(p.raw, p.team ? 2 : 8);
+});
+
+test('four stations rotate fairly and accept their own controls for each team size', () => {
+  for (const n of [4, 6, 8]) {
+    const r = play('voyage', n);
+    const jobs = r.actors.map(() => new Set());
+    for (let tick = 0; tick < 30 * 40 && !r.done; tick++) {
+      const b = r.clue;
+      for (const [i,p] of r.actors.entries()) {
+        jobs[i].add(p.job);
+        if (p.locked || r.phase !== 'go') continue;
+        if (p.job === 'helm') r.action(p.id, p.fill < b.targets.helm ? 1 : 0);
+        if (p.job === 'radio') r.action(p.id, b.code[p.step]);
+        if (p.job === 'sonar' && Math.abs(p.fill - b.targets.sonar) < 4) r.action(p.id, 'tap');
+        if (p.job === 'sail') r.action(p.id, p.fill < b.targets.sail ? 'down' : 'up');
+      }
+      r.tick(1/30);
+    }
+    assert(r.done);
+    assert(jobs.every(set => set.size === 4));
+    assert(r.actors.every(p => p.raw === (n + 3) * 4));
+  }
+});
+
+test('free guesses are private and repeatable; the first-letter hint reduces the reward', () => {
+  const r = new Round(gameById.doodle, setup(3).people, { drawing: () => ({ word: 'Đumbir' }) });
+  const [a,b,c] = r.actors;
+  assert.equal(r.frame(false, a.id).word, 'Đumbir');
+  assert(!JSON.stringify(r.frame(true, 0)).includes('Đumbir'));
+  assert.equal(r.frame(false, b.id).clue.options, undefined);
+  r.action(b.id, 'greška');
+  assert.equal(r.frame(false, b.id).attempts, 1);
+  assert(!JSON.stringify(r.frame(false, c.id)).includes('greška'));
+  r.action(b.id, 'DJUMBIR');
+  assert.equal(b.locked, true);
+  for (let i = 0; i < 362; i++) r.tick(1/30);
+  assert.equal(r.clue.first, 'Đ');
+  r.action(c.id, 'đumbir');
+  for (let i = 0; i < 17; i++) r.tick(1/30);
+  assert.equal(r.clue.correct, 'Đumbir');
+  assert.deepEqual(r.actors.map(p => p.raw), [2, 4, 2]);
 });
 
 test('returning a pennant scores for both teammates, but staying in port cannot score twice', () => {

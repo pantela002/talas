@@ -1,4 +1,4 @@
-import { HEIGHT, WIDTH, clamp, shuffled } from './public/catalog.js';
+import { HEIGHT, LIGHT_ROWS, TRACK, WIDTH, clamp, shuffled } from './public/catalog.js';
 
 const distance = (p, x, y) => Math.hypot(p.x - x, p.y - y);
 const random = items => items[Math.floor(Math.random() * items.length)];
@@ -7,6 +7,17 @@ const indexAt = (p, cols, rows) => Math.floor(p.y * rows / HEIGHT) * cols + Math
 const center = (index, cols, rows) => [
   (index % cols + 0.5) * WIDTH / cols, (Math.floor(index / cols) + 0.5) * HEIGHT / rows
 ];
+const passage = [
+  [95, 106], [380, 106], [380, 275], [700, 275], [700, 106], [985, 106],
+  [985, 445], [700, 445], [700, 275], [380, 275], [380, 445], [95, 445]
+];
+const reefWalls = [
+  [195, 188, 100, 32], [195, 188, 32, 180], [195, 336, 100, 32],
+  [785, 188, 100, 32], [853, 188, 32, 180], [785, 336, 100, 32],
+  [507, 0, 66, 191], [507, 357, 66, 183]
+];
+const blocked = (x, y, radius) => reefWalls.some(([l, t, w, h]) =>
+  x > l - radius && x < l + w + radius && y > t - radius && y < t + h + radius);
 
 function teamAward(r, team, value) {
   for (const p of r.actors) if (p.team === team) r.award(p, value);
@@ -14,6 +25,12 @@ function teamAward(r, team, value) {
 
 function tideTiles() {
   return shuffled(Array.from({ length: 45 }, (_, i) => i < 18 ? 2 : 1));
+}
+
+function newFish(r) {
+  const spots = Array.from({ length: 50 }, (_, i) => center(i, 10, 5));
+  return random(spots.filter(([x, y]) => !r.actors.some(p => distance(p, x, y) < 68) &&
+    !r.field.food.some(([fx, fy]) => fx === x && fy === y)));
 }
 
 function startBall(r) {
@@ -39,6 +56,41 @@ export function startArena(r) {
     p.slow = 0;
   }
   switch (r.id) {
+    case 'circuit':
+      for (const p of r.actors) {
+        const lane = 1.22 - (p.slot % 4) * 0.17;
+        p.y = 224 + 113 * Math.floor(p.slot / 4);
+        p.x = TRACK.x - TRACK.rx * Math.sqrt(lane ** 2 - ((p.y - TRACK.y) / TRACK.ry) ** 2);
+        p.vx = p.vy = 0;
+        p.angle = -Math.PI / 2;
+      }
+      break;
+    case 'floe':
+      field.size = 1;
+      for (const p of r.actors) p.vx = p.vy = 0;
+      break;
+    case 'bubbles':
+    case 'beacons':
+      r.bubbles = [];
+      field.bubbles = [];
+      if (r.id === 'beacons') {
+        b.lit = [LIGHT_ROWS.map(() => true), LIGHT_ROWS.map(() => true)];
+        for (const p of r.actors) p.x = p.team ? 835 : 245;
+      } else {
+        field.walls = reefWalls;
+        for (const p of r.actors) {
+          p.target = [0, 6, 4, 10, 1, 7, 5, 11][p.slot];
+          [p.x, p.y] = passage[p.target];
+          p.angle = Math.atan2(270 - p.y, 540 - p.x);
+        }
+      }
+      break;
+    case 'shoal':
+      field.tails = r.actors.map(p => [[Math.round(p.x), Math.round(p.y)]]);
+      field.food = [];
+      while (field.food.length < r.actors.length + 3) field.food.push(newFish(r));
+      for (const p of r.actors) p.angle = Math.atan2(270 - p.y, 540 - p.x);
+      break;
     case 'regatta':
       field.course = [[196, 133], [534, 86], [898, 157], [890, 423], [510, 363], [206, 441]];
       if (Math.random() < 0.5) field.course.reverse();
@@ -104,6 +156,36 @@ export function useAbility(r, p) {
   if (p.cooldown > 0 || p.slow > 0) return;
   const f = r.field;
   switch (r.id) {
+    case 'circuit':
+      p.boost = 0.6;
+      p.cooldown = 2.8;
+      break;
+    case 'floe': {
+      const angle = p.dx || p.dy ? Math.atan2(p.dy, p.dx) : Math.atan2(280 - p.y, 540 - p.x);
+      p.vx = 560 * Math.cos(angle);
+      p.vy = 560 * Math.sin(angle);
+      p.boost = 0.32;
+      p.cooldown = 2.4;
+      break;
+    }
+    case 'shoal':
+      p.boost = 1.3;
+      p.cooldown = 3.3;
+      break;
+    case 'bubbles':
+    case 'beacons': {
+      if (r.id === 'beacons') p.angle = p.team * Math.PI;
+      else if (p.bot) {
+        const rival = closest(r.actors, p);
+        p.angle = Math.atan2(rival.y - p.y, rival.x - p.x);
+      } else if (p.dx || p.dy) p.angle = Math.atan2(p.dy, p.dx);
+      r.bubbles.push({
+        x: p.x, y: p.y, slot: p.slot, life: 2.6,
+        vx: 420 * Math.cos(p.angle), vy: 420 * Math.sin(p.angle)
+      });
+      p.cooldown = 0.9;
+      break;
+    }
     case 'vortex':
       for (const q of r.actors) {
         const d = distance(p, q.x, q.y);
@@ -173,6 +255,38 @@ function pilot(r, p, dt) {
   const b = r.clue;
   let target;
   switch (r.id) {
+    case 'circuit': {
+      const { x, y, rx, ry } = TRACK;
+      const a = Math.atan2((p.y - y) / ry, (p.x - x) / rx) + 0.48;
+      const lane = 0.86 + p.slot % 4 * 0.07;
+      target = [x + rx * lane * Math.cos(a), y + ry * lane * Math.sin(a)];
+      if (Math.abs(p.y - y) > 110 && Math.random() < dt * 1.25) useAbility(r, p);
+      break;
+    }
+    case 'floe': {
+      const q = closest(r.actors, p);
+      const inward = Math.hypot((p.x - 540) / 435, (p.y - 280) / 216) > f.size * 0.65;
+      target = inward || q.slow ? [540, 280] : [q.x, q.y];
+      if (!inward && distance(p, ...target) < 128 && Math.random() < dt * 1.3) useAbility(r, p);
+      break;
+    }
+    case 'bubbles':
+      if (distance(p, ...passage[p.target]) < 25) p.target = (p.target + (p.slot % 2 ? 1 : -1) + passage.length) % passage.length;
+      target = passage[p.target];
+      if (Math.random() < dt * 1.5) useAbility(r, p);
+      break;
+    case 'beacons': {
+      const lit = LIGHT_ROWS.filter((_, i) => b.lit[1 - p.team][i]);
+      const row = lit[(Math.floor(r.t / 1.8) + p.slot) % lit.length];
+      const x = 170 + (p.slot % 4) * 65;
+      target = [p.team ? WIDTH - x : x, row];
+      if (Math.abs(p.y - row) < 36 && Math.random() < dt * 3) useAbility(r, p);
+      break;
+    }
+    case 'shoal':
+      target = f.food.reduce((a, v) => distance(p, ...v) < distance(p, ...a) ? v : a);
+      if (Math.random() < dt * 0.27) useAbility(r, p);
+      break;
     case 'regatta':
       target = f.course[p.target];
       break;
@@ -247,6 +361,135 @@ function pilot(r, p, dt) {
   p.dx = (target[0] - p.x) * amount;
   p.dy = (target[1] - p.y) * amount;
   if (['regatta', 'reef', 'vortex', 'trail', 'paint', 'ports'].includes(r.id) && Math.random() < dt * 0.34) useAbility(r, p);
+}
+
+function glide(p, speed, friction, dt) {
+  const drag = Math.exp(-friction * dt);
+  p.vx = p.vx * drag + p.dx * speed * (1 - drag);
+  p.vy = p.vy * drag + p.dy * speed * (1 - drag);
+  p.x += p.vx * dt;
+  p.y += p.vy * dt;
+}
+
+function race(r, p, dt) {
+  const { x, y, rx, ry, inner, outer } = TRACK;
+  const beforeX = p.x, beforeY = p.y;
+  glide(p, p.boost ? 560 : 315, 6.8, dt);
+  if (Math.hypot(p.vx, p.vy) > 5) p.angle = Math.atan2(p.vy, p.vx);
+  const radius = Math.hypot((p.x - x) / rx, (p.y - y) / ry);
+  const factor = clamp(radius, inner, outer) / radius;
+  p.x = x + (p.x - x) * factor;
+  p.y = y + (p.y - y) * factor;
+  const passed = [
+    beforeX < x && p.x >= x && p.y < y,
+    beforeY < y && p.y >= y && p.x > x,
+    beforeX > x && p.x <= x && p.y > y,
+    beforeY > y && p.y <= y && p.x < x
+  ];
+  if (passed[p.target % 4]) {
+    p.target++;
+    r.award(p, p.target % 4 === 0 ? 5 : 1);
+  }
+}
+
+function slide(r, dt) {
+  const size = r.field.size = 1 - (r.t % 10) * 0.037;
+  for (const p of r.actors) {
+    if (p.slow) continue;
+    for (let i = p.slot + 1; i < r.actors.length; i++) {
+      const q = r.actors[i];
+      const d = distance(p, q.x, q.y);
+      if (q.slow || d >= 62) continue;
+      const angle = Math.atan2(q.y - p.y, q.x - p.x);
+      const nx = Math.cos(angle), ny = Math.sin(angle);
+      const overlap = (62 - d) / 2;
+      p.x -= overlap * nx;
+      p.y -= overlap * ny;
+      q.x += overlap * nx;
+      q.y += overlap * ny;
+      const impulse = Math.max(0, (p.vx - q.vx) * nx + (p.vy - q.vy) * ny);
+      p.vx -= impulse * nx;
+      p.vy -= impulse * ny;
+      q.vx += impulse * nx;
+      q.vy += impulse * ny;
+      if (impulse > 80) {
+        p.rival = q.slot;
+        q.rival = p.slot;
+        p.contactUntil = q.contactUntil = r.t + 1.25;
+      }
+    }
+  }
+  for (const p of r.actors) {
+    if (p.slow) continue;
+    if (Math.hypot((p.x - 540) / 435, (p.y - 280) / 216) > size) {
+      if (r.t < p.contactUntil) r.award(r.actors[p.rival], 3);
+      p.slow = 1.4;
+      p.vx = p.vy = p.boost = 0;
+    } else if ((p.streak += dt) >= 1) {
+      p.streak--;
+      r.award(p, 1);
+    }
+  }
+}
+
+function swimSchool(r, p, dt) {
+  const { food, tails } = r.field;
+  if (p.dx || p.dy) p.angle = Math.atan2(p.dy, p.dx);
+  const speed = p.slow ? 96 : p.bot ? 148 : 195;
+  p.x += Math.cos(p.angle) * speed * dt;
+  p.y += Math.sin(p.angle) * speed * dt;
+  if (p.x < 34 || p.x > WIDTH - 34) p.angle = Math.PI - p.angle;
+  if (p.y < 60 || p.y > HEIGHT - 34) p.angle = -p.angle;
+  p.x = clamp(p.x, 34, WIDTH - 34);
+  p.y = clamp(p.y, 60, HEIGHT - 34);
+  const found = food.findIndex(point => distance(p, ...point) < 39);
+  if (found !== -1) {
+    r.award(p, 1);
+    food[found] = newFish(r);
+  }
+  if (!p.boost && tails.some((line, i) => i !== p.slot && line.some((pt, j) => j && distance(p, ...pt) < 28))) {
+    p.raw = Math.max(0, p.raw - 2);
+    p.until = 0;
+    p.slow = 0.55;
+    p.boost = 1.35;
+  }
+  const tail = tails[p.slot];
+  if (distance(p, ...tail[0]) >= 29) tail.unshift([Math.round(p.x), Math.round(p.y)]);
+  tail.length = Math.min(tail.length, p.raw + 1, 13);
+}
+
+function floatBubbles(r, dt) {
+  const teams = r.id === 'beacons';
+  r.bubbles = r.bubbles.filter(b => {
+    if ((b.life -= dt) <= 0) return false;
+    const owner = r.actors[b.slot];
+    const x = b.x + b.vx * dt, y = b.y + b.vy * dt;
+    if (!teams && (x < 13 || x > WIDTH - 13 || blocked(x, b.y, 13))) b.vx *= -1;
+    else b.x = x;
+    if (!teams && (y < 13 || y > HEIGHT - 13 || blocked(b.x, y, 13))) b.vy *= -1;
+    else b.y = y;
+    const hit = r.actors.find(p => p !== owner && (!teams || p.team !== owner.team) &&
+      !p.boost && distance(p, b.x, b.y) <= 43);
+    if (hit) {
+      hit.slow = 0.65;
+      hit.boost = 1.3;
+      if (!teams) r.award(owner, 2);
+      return false;
+    }
+    if (teams && (owner.team ? b.x <= berth(0) : b.x >= berth(1))) {
+      const lit = r.clue.lit[1 - owner.team];
+      const row = LIGHT_ROWS.findIndex(y => Math.abs(y - b.y) < 53);
+      if (lit[row]) {
+        lit[row] = false;
+        const clear = !lit.some(Boolean);
+        teamAward(r, owner.team, clear ? 4 : 1);
+        if (clear) lit.fill(true);
+      }
+      return false;
+    }
+    return true;
+  });
+  r.field.bubbles = r.bubbles.map(b => [Math.round(b.x), Math.round(b.y), b.slot]);
 }
 
 function reefs(r, p, before) {
@@ -365,15 +608,42 @@ export function tickArena(r, dt) {
     else if (r.t - p.lastMove > 0.48) p.dx = p.dy = 0;
     p.cooldown = Math.max(0, p.cooldown - dt);
     p.boost = Math.max(0, p.boost - dt);
+    if (r.id === 'circuit') {
+      race(r, p, dt);
+      continue;
+    }
+    if (r.id === 'floe') {
+      if (p.slow) {
+        p.slow = Math.max(0, p.slow - dt);
+        if (!p.slow) {
+          const angle = 2 * Math.PI * p.slot / r.actors.length;
+          p.x = 540 + 155 * Math.cos(angle);
+          p.y = 280 + 88 * Math.sin(angle);
+        }
+      } else glide(p, 215, 1.7, dt);
+      continue;
+    }
     p.slow = Math.max(0, p.slow - dt);
+    if (r.id === 'shoal') {
+      swimSchool(r, p, dt);
+      continue;
+    }
     const speed = p.slow ? 57 : p.boost && ['regatta', 'ports'].includes(r.id) ? 520 : 252;
     const { x, y } = p;
     p.x = clamp(x + (p.dx * speed + p.pushX) * dt, 34, WIDTH - 34);
     p.y = clamp(y + (p.dy * speed + p.pushY) * dt, 60, HEIGHT - 34);
     p.pushX *= 0.83;
     p.pushY *= 0.83;
+    if (r.id === 'bubbles') {
+      if (!p.bot && (p.dx || p.dy)) p.angle = Math.atan2(p.dy, p.dx);
+      if (blocked(p.x, y, 30)) p.x = x;
+      if (blocked(p.x, p.y, 30)) p.y = y;
+    }
+    if (r.id === 'beacons') p.x = p.team ? Math.max(574, p.x) : Math.min(506, p.x);
     visit(r, p, x, y, dt);
   }
+  if (r.id === 'floe') slide(r, dt);
+  if (r.bubbles) floatBubbles(r, dt);
   if (r.id === 'polo') playBall(r, dt);
   if (r.id === 'masks') {
     r.check = Math.floor(r.t / 4);
