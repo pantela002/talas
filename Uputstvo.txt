@@ -1,0 +1,78 @@
+TALAS!  |  Igra za ekipu
+
+POKRETANJE NA WINDOWS RAČUNARU
+
+1. Ako imaš Windows ZIP, raspakuj celu fasciklu Talas i otvori Pokreni.cmd.
+   Za izvorni kod sa GitHub-a prvo prati odeljak ZA RAZVOJ.
+2. Ostavi komandni prozor otvoren. Ako se pregledač ne otvori sam,
+   na ovom računaru otvori http://127.0.0.1:3210.
+3. Za probnu partiju izaberi "Probaj protiv botova". U meniju "Mini-igre"
+   možeš da probaš i samo jednu igru.
+4. Za kraj zatvori komandni prozor ili pritisni Ctrl+C. Zatvaranje taba
+   u pregledaču ne zaustavlja server.
+
+IGRA SA TELEFONIMA NA LOKALNOJ MREŽI
+
+Na računaru otvori "Napravi sobu". Možeš povezati računar sa TV-om.
+Telefoni i računar moraju biti na istoj pouzdanoj lokalnoj mreži koja
+dozvoljava direktnu komunikaciju uređaja. Nije potreban internet.
+
+Telefonom skeniraj QR kod, upiši ime i izaberi "Uđi u sobu". Ako ne koristiš
+QR kod, na telefonu otvori adresu ispod koda, izaberi "Pridruži se" i unesi
+četiri slova. Adresa 127.0.0.1 na telefonu ne vodi do računara. Ako se nudi
+više mreža, na TV-u izaberi onu na kojoj su i telefoni.
+
+IGRA PREKO INTERNETA
+
+Kada je igra postavljena na Railway, otvori njen HTTPS domen na TV-u i
+napravi sobu. Telefoni mogu koristiti mobilne podatke ili drugu mrežu.
+Skeniraj QR kod ili dodirni adresu ispod njega da kopiraš pozivnicu.
+Igrači treba da vide glavni ekran. Kod podeli samo sa svojom ekipom.
+Uputstvo za postavljanje nalazi se u README.md.
+
+PRAVILA
+
+U sobi ima mesta za ukupno 2–8 igrača, uključujući botove. TV nije igrač.
+Prvi telefon je kapiten. Kapiten i TV biraju igre i broj rundi. Partija ne
+ponavlja igre, pa traje kraće ako izabereš manje igara od broja rundi.
+Za Lučku poštu potrebne su dve jednake ekipe (4, 6 ili 8 igrača).
+
+Na telefonu isprobaj džojstik pre početka. Okreni telefon vodoravno za
+džojstik i akciju jedno pored drugog. U probnoj partiji na računaru koriste
+se strelice ili WASD, razmak za akciju, tasteri 1–4 za izbor ili miš.
+
+Igra počinje kada su svi spremni, a kapiten ili TV mogu je pokrenuti i ranije.
+Biseri određuju plasman u rundi. Mesta nose 10, 8, 6, 5, 4, 3, 2 i 1 poen.
+Isti broj bisera deli mesto, a bez bisera nema poena. Pobeđuje najveći zbir.
+Ako se prekine veza u igri, ponovo otvori isti tab, pa izaberi "Nastavi".
+Ako se igrač ne vrati, vrati ekipu u lobi. Server pamti aktivnu sobu dok radi,
+a nakon prekida veze sa TV-om čuva je još tri minuta.
+
+ZA RAZVOJ
+
+Prenosivi Node.js dolazi samo u Windows x64 paketu. Za izvorni kod instaliraj
+Node.js 20 ili noviji (preporuka: 24 LTS), otvori terminal u fascikli Talas,
+pa pokreni:
+  npm ci
+  npm start
+Testovi: npm test  (ili na Windows-u: .\.runtime\node.exe --test).
+
+Lokalni server podrazumevano sluša na portu 3210. Za probu samo na ovom
+računaru pokreni u PowerShell-u:
+  $env:HOST='127.0.0.1'; .\.runtime\node.exe server.mjs
+
+Sadržaj: data\sr.json. Koristi stabilne ID oznake, četiri različita odgovora
+i ista imena kategorija. Kviz sadrži 320 pitanja. Slovoplov bira iz 319
+od ukupno 400 reči: samo jednu reč dužine 4–8 slova. Istorija izvučenih
+oznaka čuva se u .state\played.json ili na Railway volumenu, odvojeno od
+soba i imena. Kategorija se obnavlja tek kada potroši sva pitanja.
+Za novu istoriju zaustavi server
+i preimenuj tu datoteku.
+
+Igre i pravila: public\catalog.js i rounds.mjs. Sobe i bodovanje: room.mjs.
+Server: server.mjs. Ekrani i kontrole: public\app.js, public\stage.js,
+public\water.js i public\app.css.
+
+Fontovi Lilita One i Nunito (SIL OFL), biblioteke ws i qrcode (MIT) i njihove
+zavisnosti nalaze se u node_modules sa pripadajućim licencama. Licenca za
+prenosivi Node.js nalazi se u .runtime\LICENSE.

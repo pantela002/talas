@@ -1,0 +1,5848 @@
+{
+  "version": 1,
+  "language": "sr-Latn",
+  "questions": [
+    {
+      "id": "q-geo01",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "U kom gradu se Sava uliva u Dunav?",
+      "correct": "Beograd",
+      "wrong": [
+        "Zagreb",
+        "Novi Sad",
+        "Šabac"
+      ]
+    },
+    {
+      "id": "q-geo02",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Na kojoj reci leži Niš?",
+      "correct": "Nišava",
+      "wrong": [
+        "Tisa",
+        "Tamiš",
+        "Ibar"
+      ]
+    },
+    {
+      "id": "q-geo03",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "U koji grad putuješ da obiđeš Šumarice i jezero Bubanj?",
+      "correct": "Kragujevac",
+      "wrong": [
+        "Valjevo",
+        "Sombor",
+        "Zaječar"
+      ]
+    },
+    {
+      "id": "q-geo04",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Koja planina razdvaja Novi Sad i Rumu?",
+      "correct": "Fruška gora",
+      "wrong": [
+        "Tara",
+        "Rtanj",
+        "Golija"
+      ]
+    },
+    {
+      "id": "q-geo05",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Šta od navedenog pripada Banatu?",
+      "correct": "Vršac",
+      "wrong": [
+        "Senta",
+        "Sremska Mitrovica",
+        "Apatin"
+      ]
+    },
+    {
+      "id": "q-geo06",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Kod kog mesta se spajaju Zapadna i Južna Morava?",
+      "correct": "Stalać",
+      "wrong": [
+        "Požega",
+        "Titel",
+        "Kladovo"
+      ]
+    },
+    {
+      "id": "q-geo07",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Koje jezero je odmah pored Subotice?",
+      "correct": "Palićko",
+      "wrong": [
+        "Vlasinsko",
+        "Perućačko",
+        "Zavojsko"
+      ]
+    },
+    {
+      "id": "q-geo08",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Kojom rekom prolazi granica Srbije i Rumunije u Đerdapu?",
+      "correct": "Dunav",
+      "wrong": [
+        "Drina",
+        "Lim",
+        "Kolubara"
+      ]
+    },
+    {
+      "id": "q-geo09",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Na kojoj planini je vidikovac Banjska stena?",
+      "correct": "Tara",
+      "wrong": [
+        "Avala",
+        "Kosmaj",
+        "Jastrebac"
+      ]
+    },
+    {
+      "id": "q-geo10",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koji od ovih gradova leži na obalama Đetinje?",
+      "correct": "Užice",
+      "wrong": [
+        "Zrenjanin",
+        "Kruševac",
+        "Smederevo"
+      ]
+    },
+    {
+      "id": "q-geo11",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Iz kog jezera ističe reka Crni Drim?",
+      "correct": "Ohridsko",
+      "wrong": [
+        "Skadarsko",
+        "Dojransko",
+        "Prespansko"
+      ]
+    },
+    {
+      "id": "q-geo12",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Koji grad deli reka Miljacka?",
+      "correct": "Sarajevo",
+      "wrong": [
+        "Banja Luka",
+        "Podgorica",
+        "Skoplje"
+      ]
+    },
+    {
+      "id": "q-geo13",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koja reka protiče ispod Starog mosta u Mostaru?",
+      "correct": "Neretva",
+      "wrong": [
+        "Bosna",
+        "Vrbas",
+        "Una"
+      ]
+    },
+    {
+      "id": "q-geo14",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "U koje more se uliva italijanska reka Pad (Po)?",
+      "correct": "Jadransko",
+      "wrong": [
+        "Baltičko",
+        "Crno",
+        "Severno"
+      ]
+    },
+    {
+      "id": "q-geo15",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koju reku pratiš kroz Keln na putu ka Severnom moru?",
+      "correct": "Rajnu",
+      "wrong": [
+        "Senu",
+        "Dnjepar",
+        "Vislu"
+      ]
+    },
+    {
+      "id": "q-geo16",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koje vodopade dele Zambija i Zimbabve?",
+      "correct": "Viktorijine",
+      "wrong": [
+        "Nijagarine",
+        "Iguasu",
+        "Rajnske"
+      ]
+    },
+    {
+      "id": "q-geo17",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Koje ostrvo se nalazi južno od Indije?",
+      "correct": "Šri Lanka",
+      "wrong": [
+        "Kipar",
+        "Tasmanija",
+        "Sicilija"
+      ]
+    },
+    {
+      "id": "q-geo18",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koja država okružuje Lesoto sa svih strana?",
+      "correct": "Južna Afrika",
+      "wrong": [
+        "Kenija",
+        "Angola",
+        "Tanzanija"
+      ]
+    },
+    {
+      "id": "q-geo19",
+      "category": "Geografija",
+      "difficulty": 3,
+      "prompt": "Koja reka pravi veliku unutrašnju deltu u Bocvani?",
+      "correct": "Okavango",
+      "wrong": [
+        "Zambezi",
+        "Kongo",
+        "Niger"
+      ]
+    },
+    {
+      "id": "q-geo20",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koje more zapljuskuje obale Letonije?",
+      "correct": "Baltičko",
+      "wrong": [
+        "Crno",
+        "Severno",
+        "Jonsko"
+      ]
+    },
+    {
+      "id": "q-geo21",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "U kojoj zemlji se nalazi drevni grad Petra?",
+      "correct": "Jordan",
+      "wrong": [
+        "Japan",
+        "Meksiko",
+        "Grčka"
+      ]
+    },
+    {
+      "id": "q-geo22",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "U kom gradu se nalazi muzej Prado?",
+      "correct": "Madrid",
+      "wrong": [
+        "Lisabon",
+        "Barselona",
+        "Sevilja"
+      ]
+    },
+    {
+      "id": "q-geo23",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "U kojoj državi se nalazi istorijski grad Kjoto?",
+      "correct": "Japan",
+      "wrong": [
+        "Kina",
+        "Tajland",
+        "Vijetnam"
+      ]
+    },
+    {
+      "id": "q-geo24",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koju državu preseca kanal koji povezuje dva okeana?",
+      "correct": "Panamu",
+      "wrong": [
+        "Kubu",
+        "Jamajku",
+        "Haiti"
+      ]
+    },
+    {
+      "id": "q-geo25",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Koja pustinja pokriva veliki deo severne Afrike?",
+      "correct": "Sahara",
+      "wrong": [
+        "Gobi",
+        "Atakama",
+        "Namib"
+      ]
+    },
+    {
+      "id": "q-geo26",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "U kojoj državi se nalazi vulkan Popokatepetl?",
+      "correct": "Meksiko",
+      "wrong": [
+        "Filipini",
+        "Italija",
+        "Indonezija"
+      ]
+    },
+    {
+      "id": "q-geo27",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Na kom kontinentu je pustinja Atakama?",
+      "correct": "Južna Amerika",
+      "wrong": [
+        "Azija",
+        "Afrika",
+        "Australija"
+      ]
+    },
+    {
+      "id": "q-geo28",
+      "category": "Geografija",
+      "difficulty": 3,
+      "prompt": "Koje ostrvo pripada i Bruneju i Maleziji i Indoneziji?",
+      "correct": "Borneo",
+      "wrong": [
+        "Sumatra",
+        "Java",
+        "Bali"
+      ]
+    },
+    {
+      "id": "q-geo29",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koji od ovih gradova je najbliži Rtu dobre nade?",
+      "correct": "Kejptaun",
+      "wrong": [
+        "Durban",
+        "Pretorija",
+        "Johanezburg"
+      ]
+    },
+    {
+      "id": "q-geo30",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koja dva mora povezuje Bosfor?",
+      "correct": "Crno i Mramorno",
+      "wrong": [
+        "Crveno i Arabijsko",
+        "Jonsko i Jadransko",
+        "Baltičko i Severno"
+      ]
+    },
+    {
+      "id": "q-geo31",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Na obali kog okeana je Lima, glavni grad Perua?",
+      "correct": "Tihog",
+      "wrong": [
+        "Atlantskog",
+        "Indijskog",
+        "Severnog ledenog"
+      ]
+    },
+    {
+      "id": "q-geo32",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "U kojoj evropskoj prestonici je četvrt Alfama?",
+      "correct": "Lisabon",
+      "wrong": [
+        "Rim",
+        "Atina",
+        "Beč"
+      ]
+    },
+    {
+      "id": "q-geo33",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koja država ima prestonicu po imenu Ulan Bator?",
+      "correct": "Mongolija",
+      "wrong": [
+        "Nepal",
+        "Butan",
+        "Kazahstan"
+      ]
+    },
+    {
+      "id": "q-geo34",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Kroz koju zemlju teče reka Soča pre ulaska u Italiju?",
+      "correct": "Sloveniju",
+      "wrong": [
+        "Hrvatsku",
+        "Austriju",
+        "Švajcarsku"
+      ]
+    },
+    {
+      "id": "q-geo35",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Ako si u Talinu, u kojoj si baltičkoj državi?",
+      "correct": "Estonija",
+      "wrong": [
+        "Letonija",
+        "Litvanija",
+        "Danska"
+      ]
+    },
+    {
+      "id": "q-geo36",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Koji planinski venac odvaja Španiju od Francuske?",
+      "correct": "Pirineji",
+      "wrong": [
+        "Karpati",
+        "Apenini",
+        "Dinaridi"
+      ]
+    },
+    {
+      "id": "q-geo37",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Na granici koje dve zemlje se nalazi jezero Titikaka?",
+      "correct": "Peru i Bolivija",
+      "wrong": [
+        "Peru i Ekvador",
+        "Čile i Argentina",
+        "Brazil i Paragvaj"
+      ]
+    },
+    {
+      "id": "q-geo38",
+      "category": "Geografija",
+      "difficulty": 2,
+      "prompt": "Koji američki grad se nalazi na ušću Hadsona?",
+      "correct": "Njujork",
+      "wrong": [
+        "Los Anđeles",
+        "Boston",
+        "Čikago"
+      ]
+    },
+    {
+      "id": "q-geo39",
+      "category": "Geografija",
+      "difficulty": 1,
+      "prompt": "Kako se zove zamišljena linija na 0° geografske širine?",
+      "correct": "Ekvator",
+      "wrong": [
+        "Južni povratnik",
+        "Grinički meridijan",
+        "Severni polarnik"
+      ]
+    },
+    {
+      "id": "q-geo40",
+      "category": "Geografija",
+      "difficulty": 3,
+      "prompt": "Šta spajaju izohipse na geografskoj karti?",
+      "correct": "Tačke iste visine",
+      "wrong": [
+        "Tačke iste toplote",
+        "Tačke istog pritiska",
+        "Tačke iste starosti"
+      ]
+    },
+    {
+      "id": "q-ist01",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koju dinastiju je osnovao veliki župan Stefan Nemanja?",
+      "correct": "Nemanjiće",
+      "wrong": [
+        "Obrenoviće",
+        "Karađorđeviće",
+        "Petroviće"
+      ]
+    },
+    {
+      "id": "q-ist02",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "U kom gradu je Stefan Dušan krunisan za cara 1346?",
+      "correct": "Skoplje",
+      "wrong": [
+        "Prizren",
+        "Kruševac",
+        "Smederevo"
+      ]
+    },
+    {
+      "id": "q-ist03",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koji grad je knez Lazar izabrao za svoju prestonicu?",
+      "correct": "Kruševac",
+      "wrong": [
+        "Niš",
+        "Subotica",
+        "Sombor"
+      ]
+    },
+    {
+      "id": "q-ist04",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Ko je podigao Smederevsku tvrđavu u 15. veku?",
+      "correct": "Đurađ Branković",
+      "wrong": [
+        "Stefan Prvovenčani",
+        "Knez Mihailo",
+        "Despot Stefan"
+      ]
+    },
+    {
+      "id": "q-ist05",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Kako se zvao prvi ustav Kneževine Srbije iz 1835. godine?",
+      "correct": "Sretenjski",
+      "wrong": [
+        "Namesnički",
+        "Vidovdanski",
+        "Oktroisani"
+      ]
+    },
+    {
+      "id": "q-ist06",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koji grad je 1841. postao prestonica Kneževine Srbije?",
+      "correct": "Beograd",
+      "wrong": [
+        "Loznica",
+        "Užice",
+        "Jagodina"
+      ]
+    },
+    {
+      "id": "q-ist07",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "U kom gradu je osnovana Matica srpska?",
+      "correct": "Pešta",
+      "wrong": [
+        "Novi Sad",
+        "Temišvar",
+        "Beograd"
+      ]
+    },
+    {
+      "id": "q-ist08",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koja dva grada je povezala prva pruga u Kraljevini Srbiji?",
+      "correct": "Beograd i Niš",
+      "wrong": [
+        "Niš i Leskovac",
+        "Šabac i Valjevo",
+        "Kraljevo i Čačak"
+      ]
+    },
+    {
+      "id": "q-ist09",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Čija je zadužbina manastir Manasija?",
+      "correct": "Stefana Lazarevića",
+      "wrong": [
+        "Miloša Obrenovića",
+        "Petra I",
+        "Kralja Uroša I"
+      ]
+    },
+    {
+      "id": "q-ist10",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koji kongres je 1878. priznao nezavisnost Srbije?",
+      "correct": "Berlinski",
+      "wrong": [
+        "Bečki",
+        "Pariski",
+        "Ljubljanski"
+      ]
+    },
+    {
+      "id": "q-ist11",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Kako se zovu znaci slikovnog pisma na staroegipatskim hramovima?",
+      "correct": "Hijeroglifi",
+      "wrong": [
+        "Glagoljica",
+        "Ćirilica",
+        "Rune"
+      ]
+    },
+    {
+      "id": "q-ist12",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koji narod je osnovao Kartaginu?",
+      "correct": "Feničani",
+      "wrong": [
+        "Vikinzi",
+        "Kelti",
+        "Inke"
+      ]
+    },
+    {
+      "id": "q-ist13",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koja se antička oblast prostirala između Tigra i Eufrata?",
+      "correct": "Mesopotamija",
+      "wrong": [
+        "Galija",
+        "Trakija",
+        "Numidija"
+      ]
+    },
+    {
+      "id": "q-ist14",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koji grad je prema legendi osnovao Romul?",
+      "correct": "Rim",
+      "wrong": [
+        "Atinu",
+        "Aleksandriju",
+        "Kartaginu"
+      ]
+    },
+    {
+      "id": "q-ist15",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koji rimski car je rođen u antičkom Naisu?",
+      "correct": "Konstantin Veliki",
+      "wrong": [
+        "Avgust",
+        "Neron",
+        "Hadrijan"
+      ]
+    },
+    {
+      "id": "q-ist16",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Kako se danas zove grad nekada poznat kao Konstantinopolj?",
+      "correct": "Istanbul",
+      "wrong": [
+        "Solun",
+        "Ankara",
+        "Izmir"
+      ]
+    },
+    {
+      "id": "q-ist17",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Kojim su pismom Sumeri pisali na glinenim pločicama?",
+      "correct": "Klinastim",
+      "wrong": [
+        "Runama",
+        "Latinicom",
+        "Ćirilicom"
+      ]
+    },
+    {
+      "id": "q-ist18",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koji vulkan je 79. godine zatrpao Pompeju?",
+      "correct": "Vezuv",
+      "wrong": [
+        "Etna",
+        "Stromboli",
+        "Hekla"
+      ]
+    },
+    {
+      "id": "q-ist19",
+      "category": "Istorija",
+      "difficulty": 3,
+      "prompt": "Ko je pomogao da se dešifruju hijeroglifi sa kamena iz Rozete?",
+      "correct": "Žan-Fransoa Šampolion",
+      "wrong": [
+        "Luj Paster",
+        "Blez Paskal",
+        "Rene Dekart"
+      ]
+    },
+    {
+      "id": "q-ist20",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koji grad je bio središte Mletačke republike?",
+      "correct": "Venecija",
+      "wrong": [
+        "Firenca",
+        "Đenova",
+        "Milano"
+      ]
+    },
+    {
+      "id": "q-ist21",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koje doba evropske istorije dolazi između starog i novog veka?",
+      "correct": "Srednji vek",
+      "wrong": [
+        "Kameno doba",
+        "Industrijsko doba",
+        "Bronzano doba"
+      ]
+    },
+    {
+      "id": "q-ist22",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Kako se zvao srednjovekovni savez trgovačkih gradova severa Evrope?",
+      "correct": "Hanza",
+      "wrong": [
+        "Liga naroda",
+        "Antanta",
+        "Komonvelt"
+      ]
+    },
+    {
+      "id": "q-ist23",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koji engleski kralj je 1215. prihvatio Veliku povelju sloboda?",
+      "correct": "Jovan bez Zemlje",
+      "wrong": [
+        "Henri VIII",
+        "Vilijam I",
+        "Ričard III"
+      ]
+    },
+    {
+      "id": "q-ist24",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Šta je u srednjem veku bio esnaf?",
+      "correct": "Udruženje zanatlija",
+      "wrong": [
+        "Vrsta novca",
+        "Dvorska titula",
+        "Merna jedinica"
+      ]
+    },
+    {
+      "id": "q-ist25",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Ko je morskim putem oko Afrike stigao do Indije 1498?",
+      "correct": "Vasko da Gama",
+      "wrong": [
+        "Marko Polo",
+        "Džejms Kuk",
+        "Amerigo Vespuči"
+      ]
+    },
+    {
+      "id": "q-ist26",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Kako se zvala mreža trgovačkih puteva od Kine do Mediterana?",
+      "correct": "Put svile",
+      "wrong": [
+        "Jantarni put",
+        "Put soli",
+        "Kraljevski put"
+      ]
+    },
+    {
+      "id": "q-ist27",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koja vladarka je dala ime viktorijanskom dobu?",
+      "correct": "Kraljica Viktorija",
+      "wrong": [
+        "Marija Terezija",
+        "Elizabeta I",
+        "Katarina Velika"
+      ]
+    },
+    {
+      "id": "q-ist28",
+      "category": "Istorija",
+      "difficulty": 3,
+      "prompt": "Ko je dovršio prvo putovanje oko sveta posle Magelanove smrti?",
+      "correct": "Huan S. Elkano",
+      "wrong": [
+        "Kristifor Kolumbo",
+        "Abel Tasman",
+        "Frensis Drejk"
+      ]
+    },
+    {
+      "id": "q-ist29",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Čiji je raskošni dvor bio Versaj u vreme Luja XIV?",
+      "correct": "Francuskog kralja",
+      "wrong": [
+        "Ruskog cara",
+        "Španskog kralja",
+        "Osmanskog sultana"
+      ]
+    },
+    {
+      "id": "q-ist30",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koje godine je održana prva svetska izložba u Londonu?",
+      "correct": "1851.",
+      "wrong": [
+        "1751.",
+        "1901.",
+        "1951."
+      ]
+    },
+    {
+      "id": "q-ist31",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koje prevozno sredstvo su 1903. proslavila braća Rajt?",
+      "correct": "Avion",
+      "wrong": [
+        "Lokomotivu",
+        "Podmornicu",
+        "Tramvaj"
+      ]
+    },
+    {
+      "id": "q-ist32",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Kako se zvao prvi veštački satelit Zemlje?",
+      "correct": "Sputnjik 1",
+      "wrong": [
+        "Vostok 1",
+        "Apolo 8",
+        "Vojadžer 2"
+      ]
+    },
+    {
+      "id": "q-ist33",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koja žena je prva letela u svemir?",
+      "correct": "Valentina Tereškova",
+      "wrong": [
+        "Sali Rajd",
+        "Mej Džemison",
+        "Svetlana Savicka"
+      ]
+    },
+    {
+      "id": "q-ist34",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "U kom gradu je 1989. pao zid koji je delio grad na dva dela?",
+      "correct": "Berlinu",
+      "wrong": [
+        "Beču",
+        "Pragu",
+        "Varšavi"
+      ]
+    },
+    {
+      "id": "q-ist35",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Ko je prvi stigao do Južnog pola sa svojom ekipom 1911?",
+      "correct": "Rual Amundsen",
+      "wrong": [
+        "Robert Skot",
+        "Marko Polo",
+        "Vasko da Gama"
+      ]
+    },
+    {
+      "id": "q-ist36",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Gde je 1945. potpisana Povelja Ujedinjenih nacija?",
+      "correct": "San Francisko",
+      "wrong": [
+        "Ženeva",
+        "Njujork",
+        "Pariz"
+      ]
+    },
+    {
+      "id": "q-ist37",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koje godine su se pojavile prve novčanice i kovanice evra?",
+      "correct": "2002.",
+      "wrong": [
+        "1990.",
+        "1999.",
+        "2012."
+      ]
+    },
+    {
+      "id": "q-ist38",
+      "category": "Istorija",
+      "difficulty": 1,
+      "prompt": "Koju je revoluciju obeležila široka primena parne mašine?",
+      "correct": "Industrijsku",
+      "wrong": [
+        "Digitalnu",
+        "Neolitsku",
+        "Francusku"
+      ]
+    },
+    {
+      "id": "q-ist39",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Po kome je nazvana nagrada za mir koja se dodeljuje u Oslu?",
+      "correct": "Alfredu Nobelu",
+      "wrong": [
+        "Henriju Dinanu",
+        "Fridtjofu Nansenu",
+        "Albertu Ajnštajnu"
+      ]
+    },
+    {
+      "id": "q-ist40",
+      "category": "Istorija",
+      "difficulty": 2,
+      "prompt": "Koja žena je prva dobila Nobelovu nagradu, 1903. godine?",
+      "correct": "Marija Kiri",
+      "wrong": [
+        "Ada Lavlejs",
+        "Rozalind Frenklin",
+        "Lize Majtner"
+      ]
+    },
+    {
+      "id": "q-nau01",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koji deo biljke uglavnom upija vodu iz zemlje?",
+      "correct": "Koren",
+      "wrong": [
+        "Cvet",
+        "Plod",
+        "Seme"
+      ]
+    },
+    {
+      "id": "q-nau02",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Kako se zove zeleni pigment u listovima biljaka?",
+      "correct": "Hlorofil",
+      "wrong": [
+        "Melanin",
+        "Hemoglobin",
+        "Keratin"
+      ]
+    },
+    {
+      "id": "q-nau03",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Od koje životinje dobijamo kašmir?",
+      "correct": "Koze",
+      "wrong": [
+        "Lame",
+        "Kunića",
+        "Konja"
+      ]
+    },
+    {
+      "id": "q-nau04",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koja životinja koristi eholokaciju dok leti noću?",
+      "correct": "Slepi miš",
+      "wrong": [
+        "Sova",
+        "Svitac",
+        "Noćni leptir"
+      ]
+    },
+    {
+      "id": "q-nau05",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koja od ovih životinja ima tri srca?",
+      "correct": "Hobotnica",
+      "wrong": [
+        "Delfin",
+        "Morski konjić",
+        "Kornjača"
+      ]
+    },
+    {
+      "id": "q-nau06",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koja životinja prolazi kroz stadijum punoglavca?",
+      "correct": "Žaba",
+      "wrong": [
+        "Vidra",
+        "Pastrmka",
+        "Gušter"
+      ]
+    },
+    {
+      "id": "q-nau07",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koja od ovih životinja je torbar?",
+      "correct": "Koala",
+      "wrong": [
+        "Panda",
+        "Lenjivac",
+        "Lemur"
+      ]
+    },
+    {
+      "id": "q-nau08",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koja ptica može da leti unazad duže od nekoliko trenutaka?",
+      "correct": "Kolibri",
+      "wrong": [
+        "Orao",
+        "Roda",
+        "Galeb"
+      ]
+    },
+    {
+      "id": "q-nau09",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Kako se zove nauka koja proučava ptice?",
+      "correct": "Ornitologija",
+      "wrong": [
+        "Entomologija",
+        "Botanika",
+        "Geologija"
+      ]
+    },
+    {
+      "id": "q-nau10",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Šta štiti mozak u ljudskom telu od udaraca spolja?",
+      "correct": "Lobanja",
+      "wrong": [
+        "Karlica",
+        "Grudna kost",
+        "Lopatica"
+      ]
+    },
+    {
+      "id": "q-nau11",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Kako se zove najmanja kost u ljudskom telu?",
+      "correct": "Uzengija",
+      "wrong": [
+        "Čekić",
+        "Nakovanj",
+        "Čašica"
+      ]
+    },
+    {
+      "id": "q-nau12",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koji mišić razdvaja grudnu i trbušnu duplju?",
+      "correct": "Dijafragma",
+      "wrong": [
+        "Biceps",
+        "Triceps",
+        "List"
+      ]
+    },
+    {
+      "id": "q-nau13",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koje čulo je, uz ravnotežu, povezano s unutrašnjim uhom?",
+      "correct": "Sluh",
+      "wrong": [
+        "Miris",
+        "Vid",
+        "Ukus"
+      ]
+    },
+    {
+      "id": "q-nau14",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Šta je gleđ na ljudskom zubu?",
+      "correct": "Zaštitni sloj",
+      "wrong": [
+        "Vrsta živca",
+        "Krvni sud",
+        "Mišić"
+      ]
+    },
+    {
+      "id": "q-nau15",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koja grupa životinja ima šest nogu u odraslom dobu?",
+      "correct": "Insekti",
+      "wrong": [
+        "Pauci",
+        "Stonoge",
+        "Vodozemci"
+      ]
+    },
+    {
+      "id": "q-nau16",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koje drvo ima plod koji se zove žir?",
+      "correct": "Hrast",
+      "wrong": [
+        "Breza",
+        "Javor",
+        "Jela"
+      ]
+    },
+    {
+      "id": "q-nau17",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "U koju grupu životinja spada kit?",
+      "correct": "Sisari",
+      "wrong": [
+        "Ribe",
+        "Vodozemci",
+        "Gmizavci"
+      ]
+    },
+    {
+      "id": "q-nau18",
+      "category": "Nauka i priroda",
+      "difficulty": 3,
+      "prompt": "Koji mineral ima tvrdoću 1 na Mosovoj skali?",
+      "correct": "Talk",
+      "wrong": [
+        "Gips",
+        "Kvarc",
+        "Topaz"
+      ]
+    },
+    {
+      "id": "q-nau19",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koja pojava nastaje kad se vodena para pretvori u kapi?",
+      "correct": "Kondenzacija",
+      "wrong": [
+        "Isparavanje",
+        "Topljenje",
+        "Sublimacija"
+      ]
+    },
+    {
+      "id": "q-nau20",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koja stena nastaje preobražajem krečnjaka?",
+      "correct": "Mermer",
+      "wrong": [
+        "Granit",
+        "Bazalt",
+        "Peščar"
+      ]
+    },
+    {
+      "id": "q-nau21",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Čime meteorolozi mere vazdušni pritisak?",
+      "correct": "Barometrom",
+      "wrong": [
+        "Ampermetrom",
+        "Termometrom",
+        "Brzinomerom"
+      ]
+    },
+    {
+      "id": "q-nau22",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Šta u fizici merimo teslama?",
+      "correct": "Magnetnu indukciju",
+      "wrong": [
+        "Napon",
+        "Pritisak",
+        "Snagu"
+      ]
+    },
+    {
+      "id": "q-nau23",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koju fizičku veličinu merimo u hercima?",
+      "correct": "Frekvenciju",
+      "wrong": [
+        "Temperaturu",
+        "Masu",
+        "Dužinu"
+      ]
+    },
+    {
+      "id": "q-nau24",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Kako zovemo skretanje svetlosti pri kosom ulasku u vodu?",
+      "correct": "Prelamanje",
+      "wrong": [
+        "Magnetizacija",
+        "Trenje",
+        "Isparavanje"
+      ]
+    },
+    {
+      "id": "q-nau25",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koja vrsta talasa ne može da se širi kroz vakuum?",
+      "correct": "Zvučni",
+      "wrong": [
+        "Radio-talasi",
+        "Mikrotalasi",
+        "Svetlosni"
+      ]
+    },
+    {
+      "id": "q-nau26",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koja boja vidljive svetlosti ima najdužu talasnu dužinu?",
+      "correct": "Crvena",
+      "wrong": [
+        "Zelena",
+        "Plava",
+        "Ljubičasta"
+      ]
+    },
+    {
+      "id": "q-nau27",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Od čega se uglavnom sastoji grafit u olovci?",
+      "correct": "Ugljenika",
+      "wrong": [
+        "Olova",
+        "Srebra",
+        "Kalaja"
+      ]
+    },
+    {
+      "id": "q-nau28",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koji metal nosi oznaku Sn u periodnom sistemu?",
+      "correct": "Kalaj",
+      "wrong": [
+        "Natrijum",
+        "Silicijum",
+        "Srebro"
+      ]
+    },
+    {
+      "id": "q-nau29",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Šta je osnovna jedinica za jačinu električne struje?",
+      "correct": "Amper",
+      "wrong": [
+        "Volt",
+        "Om",
+        "Vat"
+      ]
+    },
+    {
+      "id": "q-nau30",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koja je jedinica za rad i energiju u SI sistemu?",
+      "correct": "Džul",
+      "wrong": [
+        "Paskal",
+        "Kelvin",
+        "Veber"
+      ]
+    },
+    {
+      "id": "q-nau31",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koju planetu zovemo Zornjača ili Večernjača?",
+      "correct": "Venera",
+      "wrong": [
+        "Mars",
+        "Saturn",
+        "Neptun"
+      ]
+    },
+    {
+      "id": "q-nau32",
+      "category": "Nauka i priroda",
+      "difficulty": 1,
+      "prompt": "Koje nebesko telo zaklanja Sunce pri pomračenju Sunca na Zemlji?",
+      "correct": "Mesec",
+      "wrong": [
+        "Merkur",
+        "Jupiter",
+        "Zemlja"
+      ]
+    },
+    {
+      "id": "q-nau33",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Na kojoj planeti je Velika crvena pega?",
+      "correct": "Jupiter",
+      "wrong": [
+        "Saturn",
+        "Mars",
+        "Merkur"
+      ]
+    },
+    {
+      "id": "q-nau34",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Između kojih planeta je glavni pojas asteroida?",
+      "correct": "Marsa i Jupitera",
+      "wrong": [
+        "Venere i Zemlje",
+        "Zemlje i Marsa",
+        "Saturna i Urana"
+      ]
+    },
+    {
+      "id": "q-nau35",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Kojoj planeti pripadaju meseci Fobos i Deimos?",
+      "correct": "Marsu",
+      "wrong": [
+        "Veneri",
+        "Neptunu",
+        "Uranu"
+      ]
+    },
+    {
+      "id": "q-nau36",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Kako se zove zvezda koja označava približan smer severa?",
+      "correct": "Severnjača",
+      "wrong": [
+        "Sirijus",
+        "Vega",
+        "Betelgez"
+      ]
+    },
+    {
+      "id": "q-nau37",
+      "category": "Nauka i priroda",
+      "difficulty": 3,
+      "prompt": "U kom sazvežđu se nalazi zvezda Rigel?",
+      "correct": "Orion",
+      "wrong": [
+        "Veliki medved",
+        "Kasiopeja",
+        "Labud"
+      ]
+    },
+    {
+      "id": "q-nau38",
+      "category": "Nauka i priroda",
+      "difficulty": 3,
+      "prompt": "Koja planeta ima osu rotacije nagnutu za oko 98 stepeni?",
+      "correct": "Uran",
+      "wrong": [
+        "Zemlja",
+        "Venera",
+        "Neptun"
+      ]
+    },
+    {
+      "id": "q-nau39",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Šta meri svetlosna godina?",
+      "correct": "Rastojanje",
+      "wrong": [
+        "Brzinu",
+        "Vreme",
+        "Sjaj"
+      ]
+    },
+    {
+      "id": "q-nau40",
+      "category": "Nauka i priroda",
+      "difficulty": 2,
+      "prompt": "Koja kometa obiđe Sunce za oko 76 godina?",
+      "correct": "Halejeva",
+      "wrong": [
+        "Enkeova",
+        "Hale-Bopova",
+        "Šumejker-Levi 9"
+      ]
+    },
+    {
+      "id": "q-jez01",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Kako se zovu reči istog ili vrlo sličnog značenja?",
+      "correct": "Sinonimi",
+      "wrong": [
+        "Antonimi",
+        "Homonimi",
+        "Arhaizmi"
+      ]
+    },
+    {
+      "id": "q-jez02",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Koji padež koristimo kada nekog dozivamo?",
+      "correct": "Vokativ",
+      "wrong": [
+        "Lokativ",
+        "Genitiv",
+        "Dativ"
+      ]
+    },
+    {
+      "id": "q-jez03",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Koji padež u srpskom uvek ide uz predlog?",
+      "correct": "Lokativ",
+      "wrong": [
+        "Nominativ",
+        "Akuzativ",
+        "Instrumental"
+      ]
+    },
+    {
+      "id": "q-jez04",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koja vrsta reči je „brzo“ u rečenici „Voz juri brzo“?",
+      "correct": "Prilog",
+      "wrong": [
+        "Pridev",
+        "Veznik",
+        "Predlog"
+      ]
+    },
+    {
+      "id": "q-jez05",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Koliko glasova ima reč „ljubav“ u standardnom srpskom?",
+      "correct": "5",
+      "wrong": [
+        "4",
+        "6",
+        "7"
+      ]
+    },
+    {
+      "id": "q-jez06",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Šta je „pročitaću“ prema glagolskom vremenu?",
+      "correct": "Futur I",
+      "wrong": [
+        "Perfekat",
+        "Aorist",
+        "Prezent"
+      ]
+    },
+    {
+      "id": "q-jez07",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Koji je pravilan komparativ prideva „dobar“?",
+      "correct": "Bolji",
+      "wrong": [
+        "Dobariji",
+        "Najbolji",
+        "Dobriji"
+      ]
+    },
+    {
+      "id": "q-jez08",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koja od ovih imenica je zbirna?",
+      "correct": "Lišće",
+      "wrong": [
+        "List",
+        "Listovi",
+        "Listić"
+      ]
+    },
+    {
+      "id": "q-jez09",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Koja od ovih reči ima slogotvorno R?",
+      "correct": "Trg",
+      "wrong": [
+        "Riba",
+        "Vreme",
+        "More"
+      ]
+    },
+    {
+      "id": "q-jez10",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koja glasovna promena povezuje reči „ruka“ i „ruci“?",
+      "correct": "Sibilarizacija",
+      "wrong": [
+        "Palatalizacija",
+        "Jotovanje",
+        "Nepostojano a"
+      ]
+    },
+    {
+      "id": "q-jez11",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Kako zovemo poređenje bez reči „kao“, poput „more svetla“?",
+      "correct": "Metafora",
+      "wrong": [
+        "Onomatopeja",
+        "Inverzija",
+        "Refren"
+      ]
+    },
+    {
+      "id": "q-jez12",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Šta je onomatopeja?",
+      "correct": "Podražavanje zvuka",
+      "wrong": [
+        "Preterivanje",
+        "Suprotstavljanje",
+        "Ublažavanje"
+      ]
+    },
+    {
+      "id": "q-jez13",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Kako zovemo stihove grupisane u jednu celinu u pesmi?",
+      "correct": "Strofa",
+      "wrong": [
+        "Poglavlje",
+        "Scena",
+        "Pasus"
+      ]
+    },
+    {
+      "id": "q-jez14",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koliko stihova ima klasičan sonet?",
+      "correct": "14",
+      "wrong": [
+        "10",
+        "12",
+        "16"
+      ]
+    },
+    {
+      "id": "q-jez15",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koja stilska figura neživom predmetu daje ljudske osobine?",
+      "correct": "Personifikacija",
+      "wrong": [
+        "Gradacija",
+        "Ironija",
+        "Elipsa"
+      ]
+    },
+    {
+      "id": "q-jez16",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Kako se zovu napomene pisca o izvođenju drame na sceni?",
+      "correct": "Didaskalije",
+      "wrong": [
+        "Fusnote",
+        "Monolozi",
+        "Replike"
+      ]
+    },
+    {
+      "id": "q-jez17",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Kako se zove kratka poučna priča u kojoj često govore životinje?",
+      "correct": "Basna",
+      "wrong": [
+        "Sonet",
+        "Ep",
+        "Biografija"
+      ]
+    },
+    {
+      "id": "q-jez18",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koji jezik pripada romanskoj grupi?",
+      "correct": "Rumunski",
+      "wrong": [
+        "Poljski",
+        "Mađarski",
+        "Finski"
+      ]
+    },
+    {
+      "id": "q-jez19",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Koje pismo je starije od ćirilice i vezuje se za Ćirila i Metodija?",
+      "correct": "Glagoljica",
+      "wrong": [
+        "Brajica",
+        "Morseova azbuka",
+        "Klinasto pismo"
+      ]
+    },
+    {
+      "id": "q-jez20",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Kako zovemo reč koja se isto čita s obe strane, poput „radar“?",
+      "correct": "Palindrom",
+      "wrong": [
+        "Anagram",
+        "Akronim",
+        "Neologizam"
+      ]
+    },
+    {
+      "id": "q-jez21",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koji je od ovih romana napisao Meša Selimović?",
+      "correct": "Tvrđava",
+      "wrong": [
+        "Prokleta avlija",
+        "Seobe",
+        "Bašta, pepeo"
+      ]
+    },
+    {
+      "id": "q-jez22",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koja književnica je napisala zbirku „Tražim pomilovanje“?",
+      "correct": "Desanka Maksimović",
+      "wrong": [
+        "Isidora Sekulić",
+        "Mira Alečković",
+        "Milica Stojadinović"
+      ]
+    },
+    {
+      "id": "q-jez23",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Ko je napisao zbirke „Đulići“ i „Đulići uveoci“?",
+      "correct": "Jovan Jovanović Zmaj",
+      "wrong": [
+        "Laza Kostić",
+        "Branko Radičević",
+        "Đura Jakšić"
+      ]
+    },
+    {
+      "id": "q-jez24",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je autor komedije „Pokondirena tikva“?",
+      "correct": "Jovan Sterija Popović",
+      "wrong": [
+        "Branislav Nušić",
+        "Petar Kočić",
+        "Simo Matavulj"
+      ]
+    },
+    {
+      "id": "q-jez25",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koji roman Bore Stankovića prati sudbinu Sofke?",
+      "correct": "Nečista krv",
+      "wrong": [
+        "Seobe",
+        "Koreni",
+        "Derviš i smrt"
+      ]
+    },
+    {
+      "id": "q-jez26",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "U kom gradu je smeštena radnja romana „Zona Zamfirova“?",
+      "correct": "Nišu",
+      "wrong": [
+        "Vranju",
+        "Beogradu",
+        "Užicu"
+      ]
+    },
+    {
+      "id": "q-jez27",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je napisao roman „Bašta, pepeo“?",
+      "correct": "Danilo Kiš",
+      "wrong": [
+        "Milorad Pavić",
+        "Ivo Andrić",
+        "Miloš Crnjanski"
+      ]
+    },
+    {
+      "id": "q-jez28",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koja reka se nalazi u naslovu romana o višegradskom mostu?",
+      "correct": "Drina",
+      "wrong": [
+        "Morava",
+        "Tisa",
+        "Sava"
+      ]
+    },
+    {
+      "id": "q-jez29",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je autor zbirke pesama „Kora“?",
+      "correct": "Vasko Popa",
+      "wrong": [
+        "Milan Rakić",
+        "Aleksa Šantić",
+        "Jovan Dučić"
+      ]
+    },
+    {
+      "id": "q-jez30",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Šta je Vuk Karadžić objavio 1818. godine?",
+      "correct": "Srpski rječnik",
+      "wrong": [
+        "Gorski vijenac",
+        "Žitije Svetog Save",
+        "Srpske narodne priče"
+      ]
+    },
+    {
+      "id": "q-jez31",
+      "category": "Književnost i jezik",
+      "difficulty": 1,
+      "prompt": "Na kom je jeziku Servantes napisao „Don Kihota“?",
+      "correct": "Španskom",
+      "wrong": [
+        "Francuskom",
+        "Italijanskom",
+        "Portugalskom"
+      ]
+    },
+    {
+      "id": "q-jez32",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je napisao „Ponos i predrasude“?",
+      "correct": "Džejn Ostin",
+      "wrong": [
+        "Emili Bronte",
+        "Virdžinija Vulf",
+        "Džordž Eliot"
+      ]
+    },
+    {
+      "id": "q-jez33",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je napisao pustolovni roman „Put oko sveta za 80 dana“?",
+      "correct": "Žil Vern",
+      "wrong": [
+        "Danijel Defo",
+        "Čarls Dikens",
+        "Mark Tven"
+      ]
+    },
+    {
+      "id": "q-jez34",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "U kom italijanskom gradu se odvija ljubavna priča Romea i Julije?",
+      "correct": "Veroni",
+      "wrong": [
+        "Pizi",
+        "Napulju",
+        "Torinu"
+      ]
+    },
+    {
+      "id": "q-jez35",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je autor romana „Slika Dorijana Greja“?",
+      "correct": "Oskar Vajld",
+      "wrong": [
+        "Edgar Alan Po",
+        "Artur Konan Dojl",
+        "Herbert Džordž Vels"
+      ]
+    },
+    {
+      "id": "q-jez36",
+      "category": "Književnost i jezik",
+      "difficulty": 3,
+      "prompt": "Koji ruski književnik je napisao dramu „Višnjik“?",
+      "correct": "Anton Čehov",
+      "wrong": [
+        "Fjodor Dostojevski",
+        "Aleksandar Puškin",
+        "Lav Tolstoj"
+      ]
+    },
+    {
+      "id": "q-jez37",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "U kojoj zemlji je rođen Hans Kristijan Andersen?",
+      "correct": "Danskoj",
+      "wrong": [
+        "Švedskoj",
+        "Nemačkoj",
+        "Norveškoj"
+      ]
+    },
+    {
+      "id": "q-jez38",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Koji ep opisuje Odisejev povratak na Itaku?",
+      "correct": "Odiseja",
+      "wrong": [
+        "Ilijada",
+        "Eneida",
+        "Ep o Gilgamešu"
+      ]
+    },
+    {
+      "id": "q-jez39",
+      "category": "Književnost i jezik",
+      "difficulty": 3,
+      "prompt": "Kako se zove prvi deo Danteove „Božanstvene komedije“?",
+      "correct": "Pakao",
+      "wrong": [
+        "Čistilište",
+        "Raj",
+        "Limbo"
+      ]
+    },
+    {
+      "id": "q-jez40",
+      "category": "Književnost i jezik",
+      "difficulty": 2,
+      "prompt": "Ko je napisao roman „Proces“?",
+      "correct": "Franc Kafka",
+      "wrong": [
+        "Herman Hese",
+        "Tomas Man",
+        "Stefan Cvajg"
+      ]
+    },
+    {
+      "id": "q-ume01",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Kako zovemo sliku na kojoj umetnik prikazuje samog sebe?",
+      "correct": "Autoportret",
+      "wrong": [
+        "Pejzaž",
+        "Mrtva priroda",
+        "Panorama"
+      ]
+    },
+    {
+      "id": "q-ume02",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Koja tehnika koristi komadiće stakla ili kamena za stvaranje slike?",
+      "correct": "Mozaik",
+      "wrong": [
+        "Akvarel",
+        "Bakrorez",
+        "Pastel"
+      ]
+    },
+    {
+      "id": "q-ume03",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Kako se zove slikanje na svežem vlažnom malteru?",
+      "correct": "Fresko-slikarstvo",
+      "wrong": [
+        "Kolaž",
+        "Litografija",
+        "Graviranje"
+      ]
+    },
+    {
+      "id": "q-ume04",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Šta je triptih?",
+      "correct": "Delo iz tri dela",
+      "wrong": [
+        "Slika na svili",
+        "Crtež bez boje",
+        "Okrugla skulptura"
+      ]
+    },
+    {
+      "id": "q-ume05",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Koju boju dobijaš mešanjem žute i crvene tempere?",
+      "correct": "Narandžastu",
+      "wrong": [
+        "Ljubičastu",
+        "Zelenu",
+        "Plavu"
+      ]
+    },
+    {
+      "id": "q-ume06",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koje se umetničko delo pravi tehnikom duboke štampe?",
+      "correct": "Bakrorez",
+      "wrong": [
+        "Vitraž",
+        "Goblen",
+        "Freska"
+      ]
+    },
+    {
+      "id": "q-ume07",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Kako zovemo sliku napravljenu od obojenog stakla na prozoru?",
+      "correct": "Vitraž",
+      "wrong": [
+        "Pastel",
+        "Linorez",
+        "Reljef"
+      ]
+    },
+    {
+      "id": "q-ume08",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koji materijal je ključan za izradu keramike na grnčarskom točku?",
+      "correct": "Glina",
+      "wrong": [
+        "Mermer",
+        "Lan",
+        "Bakar"
+      ]
+    },
+    {
+      "id": "q-ume09",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Kako se zove alat na koji slikar oslanja platno dok radi?",
+      "correct": "Štafelaj",
+      "wrong": [
+        "Paleta",
+        "Gleterica",
+        "Ram za vez"
+      ]
+    },
+    {
+      "id": "q-ume10",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Šta umetniku omogućava da na ravnoj slici prikaže dubinu?",
+      "correct": "Perspektiva",
+      "wrong": [
+        "Kaligrafija",
+        "Simetrija boja",
+        "Potpis"
+      ]
+    },
+    {
+      "id": "q-ume11",
+      "category": "Umetnost i mitologija",
+      "difficulty": 3,
+      "prompt": "Koja slikarska tehnika gradi sliku sitnim tačkama čiste boje?",
+      "correct": "Poentilizam",
+      "wrong": [
+        "Kubizam",
+        "Suprematizam",
+        "Nadrealizam"
+      ]
+    },
+    {
+      "id": "q-ume12",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koji slikar je poznat po nizu slika lokvanja iz Živernija?",
+      "correct": "Klod Mone",
+      "wrong": [
+        "Eduar Mane",
+        "Pol Sezan",
+        "Ogist Renoar"
+      ]
+    },
+    {
+      "id": "q-ume13",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Čija je slika „Rođenje Venere“ u galeriji Ufici?",
+      "correct": "Sandra Botičelija",
+      "wrong": [
+        "Ticijanova",
+        "Rafaelova",
+        "Karavađova"
+      ]
+    },
+    {
+      "id": "q-ume14",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Ko je autor skulpture „Mislilac“?",
+      "correct": "Ogist Roden",
+      "wrong": [
+        "Donatelo",
+        "Bernini",
+        "Henri Mur"
+      ]
+    },
+    {
+      "id": "q-ume15",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "U kom gradu je galerija Ufici?",
+      "correct": "Firenci",
+      "wrong": [
+        "Veneciji",
+        "Torinu",
+        "Milanu"
+      ]
+    },
+    {
+      "id": "q-ume16",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "U kom muzeju u Parizu je izložena Miloska Venera?",
+      "correct": "Luvr",
+      "wrong": [
+        "Orse",
+        "Prado",
+        "Ermitaž"
+      ]
+    },
+    {
+      "id": "q-ume17",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Ko je 1919. naslikao „Kosovku devojku“?",
+      "correct": "Uroš Predić",
+      "wrong": [
+        "Paja Jovanović",
+        "Sava Šumanović",
+        "Đura Jakšić"
+      ]
+    },
+    {
+      "id": "q-ume18",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Čiji je poznati spomenik „Pobednik“ na Beogradskoj tvrđavi?",
+      "correct": "Ivana Meštrovića",
+      "wrong": [
+        "Tome Rosandića",
+        "Petra Lubarde",
+        "Save Šumanovića"
+      ]
+    },
+    {
+      "id": "q-ume19",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koja srpska slikarka je rođena u Čačku 1873. godine?",
+      "correct": "Nadežda Petrović",
+      "wrong": [
+        "Katarina Ivanović",
+        "Ljubica Cuca Sokić",
+        "Beta Vukanović"
+      ]
+    },
+    {
+      "id": "q-ume20",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koji grad u Sremu ima galeriju posvećenu Savi Šumanoviću?",
+      "correct": "Šid",
+      "wrong": [
+        "Inđija",
+        "Ruma",
+        "Irig"
+      ]
+    },
+    {
+      "id": "q-ume21",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Gde se nalazi čuveni Krivi toranj?",
+      "correct": "U Pizi",
+      "wrong": [
+        "U Rimu",
+        "U Bolonji",
+        "U Napulju"
+      ]
+    },
+    {
+      "id": "q-ume22",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "U kom gradu se nalazi Atomijum, simbol svetske izložbe iz 1958?",
+      "correct": "Briselu",
+      "wrong": [
+        "Parizu",
+        "Londonu",
+        "Amsterdamu"
+      ]
+    },
+    {
+      "id": "q-ume23",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "U kojoj zemlji se nalazi Tadž Mahal?",
+      "correct": "Indija",
+      "wrong": [
+        "Iran",
+        "Turska",
+        "Nepal"
+      ]
+    },
+    {
+      "id": "q-ume24",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koji stil odlikuju prelomljeni lukovi i visoki vitraži katedrala?",
+      "correct": "Gotika",
+      "wrong": [
+        "Romanika",
+        "Klasicizam",
+        "Bauhaus"
+      ]
+    },
+    {
+      "id": "q-ume25",
+      "category": "Umetnost i mitologija",
+      "difficulty": 3,
+      "prompt": "Kako se zove grčki stub čiji kapitel ima spiralne ukrase, volute?",
+      "correct": "Jonski",
+      "wrong": [
+        "Dorski",
+        "Toskanski",
+        "Egipatski"
+      ]
+    },
+    {
+      "id": "q-ume26",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koja građevina se nalazi na atinskom Akropolju?",
+      "correct": "Partenon",
+      "wrong": [
+        "Koloseum",
+        "Panteon u Rimu",
+        "Aja Sofija"
+      ]
+    },
+    {
+      "id": "q-ume27",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koji se grčki bog povezuje s vinom i pozorištem?",
+      "correct": "Dionis",
+      "wrong": [
+        "Apolon",
+        "Hermes",
+        "Hefest"
+      ]
+    },
+    {
+      "id": "q-ume28",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Koja grčka boginja se povezuje s mudrošću i sovom?",
+      "correct": "Atina",
+      "wrong": [
+        "Artemida",
+        "Afrodita",
+        "Demetra"
+      ]
+    },
+    {
+      "id": "q-ume29",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Kako se zove mitski krilati konj iz grčkih priča?",
+      "correct": "Pegaz",
+      "wrong": [
+        "Kentaur",
+        "Kerber",
+        "Minotaur"
+      ]
+    },
+    {
+      "id": "q-ume30",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Ko je u grčkom mitu pomogao Tezeju dajući mu klupko konca?",
+      "correct": "Arijadna",
+      "wrong": [
+        "Helena",
+        "Penelopa",
+        "Kalipsa"
+      ]
+    },
+    {
+      "id": "q-ume31",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Koji lik iz mita je leteo preblizu Suncu?",
+      "correct": "Ikar",
+      "wrong": [
+        "Dedal",
+        "Atlas",
+        "Orfej"
+      ]
+    },
+    {
+      "id": "q-ume32",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Ko je u grčkim mitovima držao nebeski svod na ramenima?",
+      "correct": "Atlas",
+      "wrong": [
+        "Ahil",
+        "Persej",
+        "Jason"
+      ]
+    },
+    {
+      "id": "q-ume33",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Kako se zove grčka muza istorije?",
+      "correct": "Klio",
+      "wrong": [
+        "Talija",
+        "Erato",
+        "Uranija"
+      ]
+    },
+    {
+      "id": "q-ume34",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "U šta se prema mitu pretvaralo sve što dotakne kralj Mida?",
+      "correct": "U zlato",
+      "wrong": [
+        "U pesak",
+        "U led",
+        "U drvo"
+      ]
+    },
+    {
+      "id": "q-ume35",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koji rimski bog se prikazuje sa dva lica?",
+      "correct": "Janus",
+      "wrong": [
+        "Vulkan",
+        "Merkur",
+        "Neptun"
+      ]
+    },
+    {
+      "id": "q-ume36",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Ko je u rimskoj mitologiji boginja ljubavi?",
+      "correct": "Venera",
+      "wrong": [
+        "Minerva",
+        "Dijana",
+        "Junona"
+      ]
+    },
+    {
+      "id": "q-ume37",
+      "category": "Umetnost i mitologija",
+      "difficulty": 1,
+      "prompt": "Sa kojom mitologijom povezujemo svet bogova Asgard?",
+      "correct": "Nordijskom",
+      "wrong": [
+        "Egipatskom",
+        "Grčkom",
+        "Rimskom"
+      ]
+    },
+    {
+      "id": "q-ume38",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Koja ptica se, prema legendi, ponovo rađa iz pepela?",
+      "correct": "Feniks",
+      "wrong": [
+        "Grifon",
+        "Harpija",
+        "Sirena"
+      ]
+    },
+    {
+      "id": "q-ume39",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Kako se zove egipatski bog Sunca sa glavom sokola i sunčevim diskom?",
+      "correct": "Ra",
+      "wrong": [
+        "Anubis",
+        "Oziris",
+        "Tot"
+      ]
+    },
+    {
+      "id": "q-ume40",
+      "category": "Umetnost i mitologija",
+      "difficulty": 2,
+      "prompt": "Ko je prema mitu odgonetnuo zagonetku tebanske Sfinge?",
+      "correct": "Edip",
+      "wrong": [
+        "Paris",
+        "Odisej",
+        "Hektor"
+      ]
+    },
+    {
+      "id": "q-muz01",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Kako se zove štap s napetim strunama kojim se svira violina?",
+      "correct": "Gudalo",
+      "wrong": [
+        "Trzalica",
+        "Dirka",
+        "Pisak"
+      ]
+    },
+    {
+      "id": "q-muz02",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koji instrument ima meh i dirke ili dugmad?",
+      "correct": "Harmonika",
+      "wrong": [
+        "Klavir",
+        "Harfa",
+        "Klarinet"
+      ]
+    },
+    {
+      "id": "q-muz03",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koji je najveći instrument u standardnom gudačkom kvartetu?",
+      "correct": "Violončelo",
+      "wrong": [
+        "Viola",
+        "Violina",
+        "Kontrabas"
+      ]
+    },
+    {
+      "id": "q-muz04",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Šta udara u žicu klavira kad pritisnemo dirku?",
+      "correct": "Čekić",
+      "wrong": [
+        "Trzalica",
+        "Gudalo",
+        "Pedala"
+      ]
+    },
+    {
+      "id": "q-muz05",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koji duvački instrument ima dvostruki jezičak?",
+      "correct": "Oboa",
+      "wrong": [
+        "Flauta",
+        "Truba",
+        "Klarinet"
+      ]
+    },
+    {
+      "id": "q-muz06",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koji od ovih instrumenata pripada udaraljkama?",
+      "correct": "Ksilofon",
+      "wrong": [
+        "Saksofon",
+        "Harfa",
+        "Viola"
+      ]
+    },
+    {
+      "id": "q-muz07",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Kako muzičar naziva postepeno pojačavanje zvuka?",
+      "correct": "Krešendo",
+      "wrong": [
+        "Pauza",
+        "Diminuendo",
+        "Ritardando"
+      ]
+    },
+    {
+      "id": "q-muz08",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Čime se pri vežbanju muzike ravnomerno odbrojava tempo?",
+      "correct": "Metronomom",
+      "wrong": [
+        "Mikrofonom",
+        "Gramofonom",
+        "Zvučnikom"
+      ]
+    },
+    {
+      "id": "q-muz09",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Kako zovemo grupu od pet muzičara koji nastupaju zajedno?",
+      "correct": "Kvintet",
+      "wrong": [
+        "Kvartet",
+        "Sekstet",
+        "Oktet"
+      ]
+    },
+    {
+      "id": "q-muz10",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Kako se zove pevanje bez instrumentalne pratnje?",
+      "correct": "A kapela",
+      "wrong": [
+        "Kanon",
+        "Plejbek",
+        "Uvertira"
+      ]
+    },
+    {
+      "id": "q-muz11",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koji je najviši od četiri osnovna horska glasa?",
+      "correct": "Sopran",
+      "wrong": [
+        "Alt",
+        "Tenor",
+        "Bas"
+      ]
+    },
+    {
+      "id": "q-muz12",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koliko polustepena ima oktava u ravnomerno temperovanom sistemu?",
+      "correct": "12",
+      "wrong": [
+        "6",
+        "8",
+        "10"
+      ]
+    },
+    {
+      "id": "q-muz13",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Šta u notama označava italijanska reč „piano“?",
+      "correct": "Tiho",
+      "wrong": [
+        "Brzo",
+        "Glasno",
+        "Sve sporije"
+      ]
+    },
+    {
+      "id": "q-muz14",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koja se nota u solmizaciji nalazi između re i fa?",
+      "correct": "Mi",
+      "wrong": [
+        "Do",
+        "La",
+        "Si"
+      ]
+    },
+    {
+      "id": "q-muz15",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Kako se zove uvodni orkestarski deo opere?",
+      "correct": "Uvertira",
+      "wrong": [
+        "Arija",
+        "Libreto",
+        "Bis"
+      ]
+    },
+    {
+      "id": "q-muz16",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Čija je opera „Čarobna frula“?",
+      "correct": "Mocartova",
+      "wrong": [
+        "Verdijeva",
+        "Vagnerova",
+        "Pučinijeva"
+      ]
+    },
+    {
+      "id": "q-muz17",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Ko je komponovao klavirski ciklus „Slike sa izložbe“?",
+      "correct": "Modest Musorgski",
+      "wrong": [
+        "Frederik Šopen",
+        "Johan Brams",
+        "Klod Debisi"
+      ]
+    },
+    {
+      "id": "q-muz18",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koji kompozitor je napisao balet „Labudovo jezero“?",
+      "correct": "Petar Čajkovski",
+      "wrong": [
+        "Ludvig van Betoven",
+        "Johan Sebastijan Bah",
+        "Franc Šubert"
+      ]
+    },
+    {
+      "id": "q-muz19",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koje godišnje doba otvara Vivaldijeva „Četiri godišnja doba“?",
+      "correct": "Proleće",
+      "wrong": [
+        "Leto",
+        "Jesen",
+        "Zima"
+      ]
+    },
+    {
+      "id": "q-muz20",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Kako se zovu horske kompozicije Stevana Mokranjca u 15 celina?",
+      "correct": "Rukoveti",
+      "wrong": [
+        "Sonate",
+        "Preludijumi",
+        "Etide"
+      ]
+    },
+    {
+      "id": "q-muz21",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koji ples se tradicionalno igra u taktu tri četvrtine?",
+      "correct": "Valcer",
+      "wrong": [
+        "Tango",
+        "Polka",
+        "Marš"
+      ]
+    },
+    {
+      "id": "q-muz22",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Sa kojim karipskim ostrvom se posebno povezuje rege?",
+      "correct": "Jamajka",
+      "wrong": [
+        "Kuba",
+        "Haiti",
+        "Barbados"
+      ]
+    },
+    {
+      "id": "q-muz23",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Po sviranju kog instrumenta je bio čuven Džimi Hendriks?",
+      "correct": "Gitare",
+      "wrong": [
+        "Violine",
+        "Saksofona",
+        "Harmonike"
+      ]
+    },
+    {
+      "id": "q-muz24",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "U kom američkom gradu se početkom 20. veka razvijao džez?",
+      "correct": "Nju Orleansu",
+      "wrong": [
+        "Sijetlu",
+        "Denveru",
+        "Finiksu"
+      ]
+    },
+    {
+      "id": "q-muz25",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Iz kog grada je potekla grupa „Bijelo dugme“?",
+      "correct": "Sarajeva",
+      "wrong": [
+        "Splita",
+        "Zagreba",
+        "Skoplja"
+      ]
+    },
+    {
+      "id": "q-muz26",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Koji instrument je u središtu sabora u Guči?",
+      "correct": "Truba",
+      "wrong": [
+        "Klavir",
+        "Gitara",
+        "Klarinet"
+      ]
+    },
+    {
+      "id": "q-muz27",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koje godine je Srbija pobedila na Evroviziji u Helsinkiju?",
+      "correct": "2007.",
+      "wrong": [
+        "2004.",
+        "2010.",
+        "2012."
+      ]
+    },
+    {
+      "id": "q-muz28",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Kako se zove pisani predložak po kojem se snima film?",
+      "correct": "Scenario",
+      "wrong": [
+        "Plakat",
+        "Najava",
+        "Kritika"
+      ]
+    },
+    {
+      "id": "q-muz29",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Ko je zadužen za izbor i povezivanje kadrova filma u celinu?",
+      "correct": "Montažer",
+      "wrong": [
+        "Kostimograf",
+        "Scenograf",
+        "Šminker"
+      ]
+    },
+    {
+      "id": "q-muz30",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Šta gledaš kada uključiš prevod u dnu ekrana?",
+      "correct": "Titlove",
+      "wrong": [
+        "Špicu",
+        "Rekvizite",
+        "Kadrovanje"
+      ]
+    },
+    {
+      "id": "q-muz31",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Kako se zove film o životu stvarne osobe?",
+      "correct": "Biografski film",
+      "wrong": [
+        "Vestern",
+        "Filmski žurnal",
+        "Mjuzikl"
+      ]
+    },
+    {
+      "id": "q-muz32",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Kako se zove neprekinut snimak između dva reza u filmu?",
+      "correct": "Kadar",
+      "wrong": [
+        "Sekvenca",
+        "Žanr",
+        "Sinopsis"
+      ]
+    },
+    {
+      "id": "q-muz33",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koja se nagrada dodeljuje za najbolji film u Kanu?",
+      "correct": "Zlatna palma",
+      "wrong": [
+        "Zlatni lav",
+        "Zlatni medved",
+        "Kristalni globus"
+      ]
+    },
+    {
+      "id": "q-muz34",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koji grad je domaćin festivala na kom se dodeljuje Zlatni lav?",
+      "correct": "Venecija",
+      "wrong": [
+        "Berlin",
+        "Prag",
+        "Rim"
+      ]
+    },
+    {
+      "id": "q-muz35",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "U kom gradu se održava filmski festival FEST u Srbiji?",
+      "correct": "Beograd",
+      "wrong": [
+        "Novi Sad",
+        "Subotica",
+        "Vršac"
+      ]
+    },
+    {
+      "id": "q-muz36",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koji je raniji naziv za film bez snimljenog dijaloga?",
+      "correct": "Nemi film",
+      "wrong": [
+        "Zvučni film",
+        "Kratki film",
+        "Film u boji"
+      ]
+    },
+    {
+      "id": "q-muz37",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koja braća su 1895. organizovala čuvenu projekciju filmova u Parizu?",
+      "correct": "Limijer",
+      "wrong": [
+        "Rajt",
+        "Grim",
+        "Montgolfje"
+      ]
+    },
+    {
+      "id": "q-muz38",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Koji pionir filma je režirao „Put na Mesec“ iz 1902. godine?",
+      "correct": "Žorž Melijes",
+      "wrong": [
+        "Čarli Čaplin",
+        "Baster Kiton",
+        "Žan Renoar"
+      ]
+    },
+    {
+      "id": "q-muz39",
+      "category": "Muzika i film",
+      "difficulty": 1,
+      "prompt": "Ko osmišljava odeću glumaca u filmu?",
+      "correct": "Kostimograf",
+      "wrong": [
+        "Scenarista",
+        "Snimatelj zvuka",
+        "Montažer"
+      ]
+    },
+    {
+      "id": "q-muz40",
+      "category": "Muzika i film",
+      "difficulty": 2,
+      "prompt": "Kako zovemo niz crteža koji prikazuje plan kadrova pre snimanja?",
+      "correct": "Storibord",
+      "wrong": [
+        "Odjavna špica",
+        "Filmska kritika",
+        "Sinhronizacija"
+      ]
+    },
+    {
+      "id": "q-spo01",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koliko poena donosi uspešno slobodno bacanje u košarci?",
+      "correct": "1",
+      "wrong": [
+        "2",
+        "3",
+        "4"
+      ]
+    },
+    {
+      "id": "q-spo02",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koliko minuta traje jedna četvrtina košarke po pravilima FIBA?",
+      "correct": "10",
+      "wrong": [
+        "8",
+        "12",
+        "15"
+      ]
+    },
+    {
+      "id": "q-spo03",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Kako se zove hvatanje lopte posle promašenog šuta u košarci?",
+      "correct": "Skok",
+      "wrong": [
+        "Asistencija",
+        "Koraci",
+        "Faul"
+      ]
+    },
+    {
+      "id": "q-spo04",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koliko sekundi traje pun napad u košarci po pravilima FIBA?",
+      "correct": "24",
+      "wrong": [
+        "14",
+        "20",
+        "30"
+      ]
+    },
+    {
+      "id": "q-spo05",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koji centar iz Sombora je 2023. osvojio NBA titulu sa Denverom?",
+      "correct": "Nikola Jokić",
+      "wrong": [
+        "Vlade Divac",
+        "Nikola Vučević",
+        "Boban Marjanović"
+      ]
+    },
+    {
+      "id": "q-spo06",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koji klub svoje domaće fudbalske utakmice igra na Enfildu?",
+      "correct": "Liverpul",
+      "wrong": [
+        "Arsenal",
+        "Čelsi",
+        "Everton"
+      ]
+    },
+    {
+      "id": "q-spo07",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Ko je 1930. bio domaćin prvog muškog Mundijala?",
+      "correct": "Urugvaj",
+      "wrong": [
+        "Italija",
+        "Brazil",
+        "Francuska"
+      ]
+    },
+    {
+      "id": "q-spo08",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koji grad je domaćin fudbalskog derbija Milana i Intera?",
+      "correct": "Milano",
+      "wrong": [
+        "Rim",
+        "Torino",
+        "Đenova"
+      ]
+    },
+    {
+      "id": "q-spo09",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koje boje je karton za opomenu u fudbalu?",
+      "correct": "Žute",
+      "wrong": [
+        "Crvene",
+        "Bele",
+        "Zelene"
+      ]
+    },
+    {
+      "id": "q-spo10",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Kako se zove kada jedan igrač postigne tri gola na utakmici?",
+      "correct": "Het-trik",
+      "wrong": [
+        "Autogol",
+        "Ofsajd",
+        "Korner"
+      ]
+    },
+    {
+      "id": "q-spo11",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Na koliko dobijenih setova se igra standardni meč dvoranske odbojke?",
+      "correct": "Tri",
+      "wrong": [
+        "Jedan",
+        "Dva",
+        "Četiri"
+      ]
+    },
+    {
+      "id": "q-spo12",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Kako se zove odbojkaš u dresu druge boje zadužen za odbranu?",
+      "correct": "Libero",
+      "wrong": [
+        "Korektor",
+        "Srednji bloker",
+        "Tehničar"
+      ]
+    },
+    {
+      "id": "q-spo13",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "U odbojci je 24:24. Kolika razlika je potrebna za osvajanje seta?",
+      "correct": "Dva poena",
+      "wrong": [
+        "Jedan poen",
+        "Tri poena",
+        "Pet poena"
+      ]
+    },
+    {
+      "id": "q-spo14",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koliko igrača čini jednu ekipu u odbojci na pesku na terenu?",
+      "correct": "Dva",
+      "wrong": [
+        "Tri",
+        "Četiri",
+        "Šest"
+      ]
+    },
+    {
+      "id": "q-spo15",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "U kom sportu se dosuđuje sedmerac?",
+      "correct": "Rukomet",
+      "wrong": [
+        "Košarka",
+        "Vaterpolo",
+        "Odbojka"
+      ]
+    },
+    {
+      "id": "q-spo16",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koliko igrača jedne ekipe je u vodi na početku vaterpolo meča?",
+      "correct": "Sedam",
+      "wrong": [
+        "Pet",
+        "Šest",
+        "Osam"
+      ]
+    },
+    {
+      "id": "q-spo17",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "U kom sportu postoji pozicija nazvana „sidraš“?",
+      "correct": "Vaterpolo",
+      "wrong": [
+        "Badminton",
+        "Bejzbol",
+        "Stoni tenis"
+      ]
+    },
+    {
+      "id": "q-spo18",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koji teniski grend slem se igra na travi u Londonu?",
+      "correct": "Vimbldon",
+      "wrong": [
+        "Ju-Es open",
+        "Rolan Garos",
+        "Australijan open"
+      ]
+    },
+    {
+      "id": "q-spo19",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Kako se zove ispravan teniski servis koji protivnik ne dodirne?",
+      "correct": "As",
+      "wrong": [
+        "Volej",
+        "Lob",
+        "Smeč"
+      ]
+    },
+    {
+      "id": "q-spo20",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koliko igrača je na terenu u teniskom dublu, ukupno?",
+      "correct": "Četiri",
+      "wrong": [
+        "Dva",
+        "Tri",
+        "Šest"
+      ]
+    },
+    {
+      "id": "q-spo21",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koji se grend slem turnir igra u Melburnu?",
+      "correct": "Australijan open",
+      "wrong": [
+        "Vimbldon",
+        "Rolan Garos",
+        "Ju-Es open"
+      ]
+    },
+    {
+      "id": "q-spo22",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Za koju zemlju je Rafael Nadal osvajao Dejvis kup?",
+      "correct": "Španiju",
+      "wrong": [
+        "Portugal",
+        "Argentinu",
+        "Italiju"
+      ]
+    },
+    {
+      "id": "q-spo23",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Do koliko se poena igra set u stonom tenisu ako nema produžetka?",
+      "correct": "11",
+      "wrong": [
+        "15",
+        "21",
+        "25"
+      ]
+    },
+    {
+      "id": "q-spo24",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "U kom sportu se koristi loptica sa perima?",
+      "correct": "Badminton",
+      "wrong": [
+        "Skvoš",
+        "Padel",
+        "Golf"
+      ]
+    },
+    {
+      "id": "q-spo25",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Kako se zove predmet koji se predaje u atletskoj štafeti?",
+      "correct": "Štafetna palica",
+      "wrong": [
+        "Zastavica",
+        "Baklja",
+        "Disk"
+      ]
+    },
+    {
+      "id": "q-spo26",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koliko metara ima jedan krug prvom stazom na standardnom stadionu?",
+      "correct": "400",
+      "wrong": [
+        "200",
+        "500",
+        "800"
+      ]
+    },
+    {
+      "id": "q-spo27",
+      "category": "Sport",
+      "difficulty": 3,
+      "prompt": "Koja trka je poslednja disciplina olimpijskog desetoboja?",
+      "correct": "1.500 m",
+      "wrong": [
+        "800 m",
+        "400 m",
+        "5.000 m"
+      ]
+    },
+    {
+      "id": "q-spo28",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koja disciplina je prva u olimpijskom triatlonu?",
+      "correct": "Plivanje",
+      "wrong": [
+        "Trčanje",
+        "Vožnja bicikla",
+        "Veslanje"
+      ]
+    },
+    {
+      "id": "q-spo29",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koju atletsku disciplinu je proslavio Dik Fosberi?",
+      "correct": "Skok uvis",
+      "wrong": [
+        "Skok udalj",
+        "Troskok",
+        "Trčanje na 100 m"
+      ]
+    },
+    {
+      "id": "q-spo30",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koliko metara je dug olimpijski plivački bazen za letnje Igre?",
+      "correct": "50",
+      "wrong": [
+        "25",
+        "75",
+        "100"
+      ]
+    },
+    {
+      "id": "q-spo31",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koja je prva tehnika u pojedinačnom mešovitom plivanju?",
+      "correct": "Delfin",
+      "wrong": [
+        "Leđno",
+        "Prsno",
+        "Slobodno"
+      ]
+    },
+    {
+      "id": "q-spo32",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Kako se zove trka u kojoj biciklisti voze protiv sata?",
+      "correct": "Hronometar",
+      "wrong": [
+        "Kriterijum",
+        "Slalom",
+        "Štafeta"
+      ]
+    },
+    {
+      "id": "q-spo33",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koji dres nosi vodeći u ukupnom plasmanu Tur de Fransa?",
+      "correct": "Žuti",
+      "wrong": [
+        "Zeleni",
+        "Beli",
+        "Crveni"
+      ]
+    },
+    {
+      "id": "q-spo34",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koji se zimski sport igra kamenovima i četkama na ledu?",
+      "correct": "Karling",
+      "wrong": [
+        "Hokej",
+        "Skeleton",
+        "Slalom"
+      ]
+    },
+    {
+      "id": "q-spo35",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koja disciplina u alpskom skijanju ima najgušće postavljene kapije?",
+      "correct": "Slalom",
+      "wrong": [
+        "Spust",
+        "Superveleslalom",
+        "Veleslalom"
+      ]
+    },
+    {
+      "id": "q-spo36",
+      "category": "Sport",
+      "difficulty": 2,
+      "prompt": "Koja šahovska figura uvek ostaje na poljima iste boje?",
+      "correct": "Lovac",
+      "wrong": [
+        "Skakač",
+        "Top",
+        "Kralj"
+      ]
+    },
+    {
+      "id": "q-spo37",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Kako se zove šahovski potez u kojem se pomeraju kralj i top?",
+      "correct": "Rokada",
+      "wrong": [
+        "Promocija",
+        "Pat",
+        "Gambit"
+      ]
+    },
+    {
+      "id": "q-spo38",
+      "category": "Sport",
+      "difficulty": 3,
+      "prompt": "Šta u golfu znači „berdi“?",
+      "correct": "Jedan ispod para",
+      "wrong": [
+        "Jedan iznad para",
+        "Dva ispod para",
+        "Tačno par"
+      ]
+    },
+    {
+      "id": "q-spo39",
+      "category": "Sport",
+      "difficulty": 3,
+      "prompt": "U kojoj zemlji je Šamoni ugostio zimske olimpijce 1924?",
+      "correct": "Francuskoj",
+      "wrong": [
+        "Švajcarskoj",
+        "Italiji",
+        "Austriji"
+      ]
+    },
+    {
+      "id": "q-spo40",
+      "category": "Sport",
+      "difficulty": 1,
+      "prompt": "Koja zemlja je bila domaćin muškog Mundijala 2014. godine?",
+      "correct": "Brazil",
+      "wrong": [
+        "Južna Afrika",
+        "Nemačka",
+        "Katar"
+      ]
+    },
+    {
+      "id": "q-raz01",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koliko minuta ima sat i po?",
+      "correct": "90",
+      "wrong": [
+        "60",
+        "75",
+        "105"
+      ]
+    },
+    {
+      "id": "q-raz02",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koliko strana ima kocka?",
+      "correct": "6",
+      "wrong": [
+        "4",
+        "8",
+        "12"
+      ]
+    },
+    {
+      "id": "q-raz03",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koliko dijagonala ima pravilni petougao?",
+      "correct": "5",
+      "wrong": [
+        "3",
+        "7",
+        "10"
+      ]
+    },
+    {
+      "id": "q-raz04",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koji broj predstavlja rimski zapis XL?",
+      "correct": "40",
+      "wrong": [
+        "60",
+        "90",
+        "110"
+      ]
+    },
+    {
+      "id": "q-raz05",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Za koliko minuta kazaljka za minute pređe pravi ugao?",
+      "correct": "15",
+      "wrong": [
+        "10",
+        "20",
+        "30"
+      ]
+    },
+    {
+      "id": "q-raz06",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koliko iznosi osmina od 200?",
+      "correct": "25",
+      "wrong": [
+        "20",
+        "30",
+        "40"
+      ]
+    },
+    {
+      "id": "q-raz07",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koliki je zbir unutrašnjih uglova ravnog četvorougla?",
+      "correct": "360°",
+      "wrong": [
+        "90°",
+        "180°",
+        "540°"
+      ]
+    },
+    {
+      "id": "q-raz08",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koji od ovih brojeva je prost?",
+      "correct": "29",
+      "wrong": [
+        "21",
+        "27",
+        "33"
+      ]
+    },
+    {
+      "id": "q-raz09",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koliko različitih cifara koristi binarni brojni sistem?",
+      "correct": "Dve",
+      "wrong": [
+        "Četiri",
+        "Osam",
+        "Deset"
+      ]
+    },
+    {
+      "id": "q-raz10",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Ako se cena od 800 dinara smanji za 25%, kolika je nova cena?",
+      "correct": "600 dinara",
+      "wrong": [
+        "550 dinara",
+        "650 dinara",
+        "700 dinara"
+      ]
+    },
+    {
+      "id": "q-raz11",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Od čega se tradicionalno pravi humus, namaz sa tahinijem?",
+      "correct": "Leblebija",
+      "wrong": [
+        "Pirinča",
+        "Kukuruza",
+        "Ovsa"
+      ]
+    },
+    {
+      "id": "q-raz12",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koje voće je osnovni sastojak gvakamolea?",
+      "correct": "Avokado",
+      "wrong": [
+        "Mango",
+        "Banana",
+        "Jabuka"
+      ]
+    },
+    {
+      "id": "q-raz13",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Od kojeg se dela šafrana dobija istoimeni začin?",
+      "correct": "Žigova tučka",
+      "wrong": [
+        "Korena",
+        "Listova",
+        "Semenki"
+      ]
+    },
+    {
+      "id": "q-raz14",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koji orašasti plod se tradicionalno koristi za marcipan?",
+      "correct": "Badem",
+      "wrong": [
+        "Lešnik",
+        "Orah",
+        "Kesten"
+      ]
+    },
+    {
+      "id": "q-raz15",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Čiji se listovi najčešće koriste za pripremu pesta iz Đenove?",
+      "correct": "Bosiljka",
+      "wrong": [
+        "Nane",
+        "Lovora",
+        "Koprive"
+      ]
+    },
+    {
+      "id": "q-raz16",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Po kom je voću naročito poznat kraj oko Arilja?",
+      "correct": "Malinama",
+      "wrong": [
+        "Maslinama",
+        "Smokvama",
+        "Mandarinama"
+      ]
+    },
+    {
+      "id": "q-raz17",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koji začin dobijamo od kore drveta?",
+      "correct": "Cimet",
+      "wrong": [
+        "Kim",
+        "Biber",
+        "Karanfilić"
+      ]
+    },
+    {
+      "id": "q-raz18",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koji sastojak je osnova italijanskog rižota?",
+      "correct": "Pirinač",
+      "wrong": [
+        "Krompir",
+        "Pasulj",
+        "Testenina"
+      ]
+    },
+    {
+      "id": "q-raz19",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koje japansko jelo najčešće sadrži rezance u toploj supi?",
+      "correct": "Ramen",
+      "wrong": [
+        "Suši",
+        "Tempura",
+        "Moči"
+      ]
+    },
+    {
+      "id": "q-raz20",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koji napitak čini osnovu kapućina pre dodavanja mleka?",
+      "correct": "Espreso",
+      "wrong": [
+        "Čaj",
+        "Kakao",
+        "Limunada"
+      ]
+    },
+    {
+      "id": "q-raz21",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koja je zvanična valuta Švajcarske?",
+      "correct": "Švajcarski franak",
+      "wrong": [
+        "Evro",
+        "Funta",
+        "Marka"
+      ]
+    },
+    {
+      "id": "q-raz22",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koji znak u adresi e-pošte razdvaja ime od domena?",
+      "correct": "Et (@)",
+      "wrong": [
+        "Taraba (#)",
+        "Upitnik (?)",
+        "Uzvičnik (!)"
+      ]
+    },
+    {
+      "id": "q-raz23",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Šta predstavlja poslednje slovo u skraćenici USB?",
+      "correct": "Bus",
+      "wrong": [
+        "Byte",
+        "Base",
+        "Bit"
+      ]
+    },
+    {
+      "id": "q-raz24",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Za šta najčešće služi taster Esc u meniju?",
+      "correct": "Izlaz ili otkazivanje",
+      "wrong": [
+        "Štampanje",
+        "Kopiranje",
+        "Pojačavanje zvuka"
+      ]
+    },
+    {
+      "id": "q-raz25",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koji je format posebno namenjen vektorskim slikama?",
+      "correct": "SVG",
+      "wrong": [
+        "JPEG",
+        "GIF",
+        "PNG"
+      ]
+    },
+    {
+      "id": "q-raz26",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Šta u digitalnoj fotografiji označava jedan megapiksel?",
+      "correct": "Milion piksela",
+      "wrong": [
+        "Hiljadu piksela",
+        "Sto piksela",
+        "Milijardu piksela"
+      ]
+    },
+    {
+      "id": "q-raz27",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koja boja u štampi nedostaje nizu cijan, magenta i žuta za CMYK?",
+      "correct": "Crna",
+      "wrong": [
+        "Bela",
+        "Plava",
+        "Siva"
+      ]
+    },
+    {
+      "id": "q-raz28",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Kako zovemo knjigu koja sadrži zbirku geografskih karata?",
+      "correct": "Atlas",
+      "wrong": [
+        "Rečnik",
+        "Adresar",
+        "Godišnjak"
+      ]
+    },
+    {
+      "id": "q-raz29",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "U kom smeru se tradicionalno čita tekst na arapskom jeziku?",
+      "correct": "Zdesna nalevo",
+      "wrong": [
+        "Sleva nadesno",
+        "Odozgo nadole",
+        "Odozdo nagore"
+      ]
+    },
+    {
+      "id": "q-raz30",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Kako se zove železnica koja se kreće po jednoj šini?",
+      "correct": "Monorejl",
+      "wrong": [
+        "Tramvaj",
+        "Trolejbus",
+        "Funikular"
+      ]
+    },
+    {
+      "id": "q-raz31",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Kako se zove japanska veština savijanja papira u figure?",
+      "correct": "Origami",
+      "wrong": [
+        "Ikebana",
+        "Bonsai",
+        "Sudoku"
+      ]
+    },
+    {
+      "id": "q-raz32",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Kako zovemo japansku veštinu aranžiranja cveća?",
+      "correct": "Ikebana",
+      "wrong": [
+        "Origami",
+        "Kaligrafija",
+        "Karaoke"
+      ]
+    },
+    {
+      "id": "q-raz33",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Šta sakuplja filatelista?",
+      "correct": "Poštanske marke",
+      "wrong": [
+        "Stari novac",
+        "Minerale",
+        "Satove"
+      ]
+    },
+    {
+      "id": "q-raz34",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Kako se zove proučavanje kovanog novca i medalja?",
+      "correct": "Numizmatika",
+      "wrong": [
+        "Heraldika",
+        "Kartografija",
+        "Genealogija"
+      ]
+    },
+    {
+      "id": "q-raz35",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "U čemu se meri masa dijamanta u zlatarstvu?",
+      "correct": "Karatima",
+      "wrong": [
+        "Litrima",
+        "Čvorovima",
+        "Hektarima"
+      ]
+    },
+    {
+      "id": "q-raz36",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koliki je zbir tačkica na suprotnim stranama kockice za igru?",
+      "correct": "7",
+      "wrong": [
+        "6",
+        "8",
+        "9"
+      ]
+    },
+    {
+      "id": "q-raz37",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Koji simbol je na sredini zastave Kanade?",
+      "correct": "List javora",
+      "wrong": [
+        "Zvezda",
+        "Kruna",
+        "Pahuljica"
+      ]
+    },
+    {
+      "id": "q-raz38",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koji od ovih meseci ima tačno 30 dana?",
+      "correct": "Novembar",
+      "wrong": [
+        "Januar",
+        "Mart",
+        "Avgust"
+      ]
+    },
+    {
+      "id": "q-raz39",
+      "category": "Razno",
+      "difficulty": 1,
+      "prompt": "Kako se zove strana sveta naspram jugozapada?",
+      "correct": "Severoistok",
+      "wrong": [
+        "Severozapad",
+        "Jugoistok",
+        "Istok"
+      ]
+    },
+    {
+      "id": "q-raz40",
+      "category": "Razno",
+      "difficulty": 2,
+      "prompt": "Koliko godina sadrži jedan milenijum?",
+      "correct": "1.000",
+      "wrong": [
+        "100",
+        "10.000",
+        "500"
+      ]
+    }
+  ],
+  "words": [
+    {
+      "id": "w-ziv01",
+      "category": "Životinje",
+      "word": "flamingo"
+    },
+    {
+      "id": "w-ziv02",
+      "category": "Životinje",
+      "word": "panda"
+    },
+    {
+      "id": "w-ziv03",
+      "category": "Životinje",
+      "word": "nilski konj"
+    },
+    {
+      "id": "w-ziv04",
+      "category": "Životinje",
+      "word": "zebra"
+    },
+    {
+      "id": "w-ziv05",
+      "category": "Životinje",
+      "word": "tigar"
+    },
+    {
+      "id": "w-ziv06",
+      "category": "Životinje",
+      "word": "orao"
+    },
+    {
+      "id": "w-ziv07",
+      "category": "Životinje",
+      "word": "morski konjić"
+    },
+    {
+      "id": "w-ziv08",
+      "category": "Životinje",
+      "word": "dabar"
+    },
+    {
+      "id": "w-ziv09",
+      "category": "Životinje",
+      "word": "los"
+    },
+    {
+      "id": "w-ziv10",
+      "category": "Životinje",
+      "word": "medved"
+    },
+    {
+      "id": "w-ziv11",
+      "category": "Životinje",
+      "word": "veverica"
+    },
+    {
+      "id": "w-ziv12",
+      "category": "Životinje",
+      "word": "nosorog"
+    },
+    {
+      "id": "w-ziv13",
+      "category": "Životinje",
+      "word": "jež"
+    },
+    {
+      "id": "w-ziv14",
+      "category": "Životinje",
+      "word": "koala"
+    },
+    {
+      "id": "w-ziv15",
+      "category": "Životinje",
+      "word": "hobotnica"
+    },
+    {
+      "id": "w-ziv16",
+      "category": "Životinje",
+      "word": "rakun"
+    },
+    {
+      "id": "w-ziv17",
+      "category": "Životinje",
+      "word": "žaba"
+    },
+    {
+      "id": "w-ziv18",
+      "category": "Životinje",
+      "word": "jazavac"
+    },
+    {
+      "id": "w-ziv19",
+      "category": "Životinje",
+      "word": "lisica"
+    },
+    {
+      "id": "w-ziv20",
+      "category": "Životinje",
+      "word": "jelen"
+    },
+    {
+      "id": "w-ziv21",
+      "category": "Životinje",
+      "word": "noj"
+    },
+    {
+      "id": "w-ziv22",
+      "category": "Životinje",
+      "word": "papagaj"
+    },
+    {
+      "id": "w-ziv23",
+      "category": "Životinje",
+      "word": "rak"
+    },
+    {
+      "id": "w-ziv24",
+      "category": "Životinje",
+      "word": "ždral"
+    },
+    {
+      "id": "w-ziv25",
+      "category": "Životinje",
+      "word": "roda"
+    },
+    {
+      "id": "w-ziv26",
+      "category": "Životinje",
+      "word": "pelikan"
+    },
+    {
+      "id": "w-ziv27",
+      "category": "Životinje",
+      "word": "morska zvezda"
+    },
+    {
+      "id": "w-ziv28",
+      "category": "Životinje",
+      "word": "foka"
+    },
+    {
+      "id": "w-ziv29",
+      "category": "Životinje",
+      "word": "kit"
+    },
+    {
+      "id": "w-ziv30",
+      "category": "Životinje",
+      "word": "delfin"
+    },
+    {
+      "id": "w-ziv31",
+      "category": "Životinje",
+      "word": "patka"
+    },
+    {
+      "id": "w-ziv32",
+      "category": "Životinje",
+      "word": "majmun"
+    },
+    {
+      "id": "w-ziv33",
+      "category": "Životinje",
+      "word": "pčela"
+    },
+    {
+      "id": "w-ziv34",
+      "category": "Životinje",
+      "word": "slepi miš"
+    },
+    {
+      "id": "w-ziv35",
+      "category": "Životinje",
+      "word": "bubamara"
+    },
+    {
+      "id": "w-ziv36",
+      "category": "Životinje",
+      "word": "krtica"
+    },
+    {
+      "id": "w-ziv37",
+      "category": "Životinje",
+      "word": "lama"
+    },
+    {
+      "id": "w-ziv38",
+      "category": "Životinje",
+      "word": "miš"
+    },
+    {
+      "id": "w-ziv39",
+      "category": "Životinje",
+      "word": "mrav"
+    },
+    {
+      "id": "w-ziv40",
+      "category": "Životinje",
+      "word": "ovan"
+    },
+    {
+      "id": "w-hra01",
+      "category": "Hrana",
+      "word": "pereca"
+    },
+    {
+      "id": "w-hra02",
+      "category": "Hrana",
+      "word": "kroasan"
+    },
+    {
+      "id": "w-hra03",
+      "category": "Hrana",
+      "word": "lizalica"
+    },
+    {
+      "id": "w-hra04",
+      "category": "Hrana",
+      "word": "knedla"
+    },
+    {
+      "id": "w-hra05",
+      "category": "Hrana",
+      "word": "keks"
+    },
+    {
+      "id": "w-hra06",
+      "category": "Hrana",
+      "word": "pita"
+    },
+    {
+      "id": "w-hra07",
+      "category": "Hrana",
+      "word": "vafl"
+    },
+    {
+      "id": "w-hra08",
+      "category": "Hrana",
+      "word": "dinja"
+    },
+    {
+      "id": "w-hra09",
+      "category": "Hrana",
+      "word": "kesten"
+    },
+    {
+      "id": "w-hra10",
+      "category": "Hrana",
+      "word": "čokolada"
+    },
+    {
+      "id": "w-hra11",
+      "category": "Hrana",
+      "word": "ananas"
+    },
+    {
+      "id": "w-hra12",
+      "category": "Hrana",
+      "word": "kukuruz"
+    },
+    {
+      "id": "w-hra13",
+      "category": "Hrana",
+      "word": "trešnja"
+    },
+    {
+      "id": "w-hra14",
+      "category": "Hrana",
+      "word": "grožđe"
+    },
+    {
+      "id": "w-hra15",
+      "category": "Hrana",
+      "word": "malina"
+    },
+    {
+      "id": "w-hra16",
+      "category": "Hrana",
+      "word": "kruška"
+    },
+    {
+      "id": "w-hra17",
+      "category": "Hrana",
+      "word": "šljiva"
+    },
+    {
+      "id": "w-hra18",
+      "category": "Hrana",
+      "word": "avokado"
+    },
+    {
+      "id": "w-hra19",
+      "category": "Hrana",
+      "word": "šargarepa"
+    },
+    {
+      "id": "w-hra20",
+      "category": "Hrana",
+      "word": "limun"
+    },
+    {
+      "id": "w-hra21",
+      "category": "Hrana",
+      "word": "paprika"
+    },
+    {
+      "id": "w-hra22",
+      "category": "Hrana",
+      "word": "patlidžan"
+    },
+    {
+      "id": "w-hra23",
+      "category": "Hrana",
+      "word": "bundeva"
+    },
+    {
+      "id": "w-hra24",
+      "category": "Hrana",
+      "word": "rotkvica"
+    },
+    {
+      "id": "w-hra25",
+      "category": "Hrana",
+      "word": "paradajz"
+    },
+    {
+      "id": "w-hra26",
+      "category": "Hrana",
+      "word": "krastavac"
+    },
+    {
+      "id": "w-hra27",
+      "category": "Hrana",
+      "word": "krompir"
+    },
+    {
+      "id": "w-hra28",
+      "category": "Hrana",
+      "word": "luk"
+    },
+    {
+      "id": "w-hra29",
+      "category": "Hrana",
+      "word": "kupus"
+    },
+    {
+      "id": "w-hra30",
+      "category": "Hrana",
+      "word": "grašak"
+    },
+    {
+      "id": "w-hra31",
+      "category": "Hrana",
+      "word": "supa"
+    },
+    {
+      "id": "w-hra32",
+      "category": "Hrana",
+      "word": "sendvič"
+    },
+    {
+      "id": "w-hra33",
+      "category": "Hrana",
+      "word": "omlet"
+    },
+    {
+      "id": "w-hra34",
+      "category": "Hrana",
+      "word": "kifla"
+    },
+    {
+      "id": "w-hra35",
+      "category": "Hrana",
+      "word": "špagete"
+    },
+    {
+      "id": "w-hra36",
+      "category": "Hrana",
+      "word": "jogurt"
+    },
+    {
+      "id": "w-hra37",
+      "category": "Hrana",
+      "word": "palačinka"
+    },
+    {
+      "id": "w-hra38",
+      "category": "Hrana",
+      "word": "slanina"
+    },
+    {
+      "id": "w-hra39",
+      "category": "Hrana",
+      "word": "puter"
+    },
+    {
+      "id": "w-hra40",
+      "category": "Hrana",
+      "word": "med"
+    },
+    {
+      "id": "w-pre01",
+      "category": "Predmeti",
+      "word": "igla"
+    },
+    {
+      "id": "w-pre02",
+      "category": "Predmeti",
+      "word": "kalkulator"
+    },
+    {
+      "id": "w-pre03",
+      "category": "Predmeti",
+      "word": "spajalica"
+    },
+    {
+      "id": "w-pre04",
+      "category": "Predmeti",
+      "word": "kompas"
+    },
+    {
+      "id": "w-pre05",
+      "category": "Predmeti",
+      "word": "koverta"
+    },
+    {
+      "id": "w-pre06",
+      "category": "Predmeti",
+      "word": "dvogled"
+    },
+    {
+      "id": "w-pre07",
+      "category": "Predmeti",
+      "word": "lupa"
+    },
+    {
+      "id": "w-pre08",
+      "category": "Predmeti",
+      "word": "sveska"
+    },
+    {
+      "id": "w-pre09",
+      "category": "Predmeti",
+      "word": "pečat"
+    },
+    {
+      "id": "w-pre10",
+      "category": "Predmeti",
+      "word": "lenjir"
+    },
+    {
+      "id": "w-pre11",
+      "category": "Predmeti",
+      "word": "gumica"
+    },
+    {
+      "id": "w-pre12",
+      "category": "Predmeti",
+      "word": "šestar"
+    },
+    {
+      "id": "w-pre13",
+      "category": "Predmeti",
+      "word": "heftalica"
+    },
+    {
+      "id": "w-pre14",
+      "category": "Predmeti",
+      "word": "mapa"
+    },
+    {
+      "id": "w-pre15",
+      "category": "Predmeti",
+      "word": "ranac"
+    },
+    {
+      "id": "w-pre16",
+      "category": "Predmeti",
+      "word": "bojica"
+    },
+    {
+      "id": "w-pre17",
+      "category": "Predmeti",
+      "word": "lepak"
+    },
+    {
+      "id": "w-pre18",
+      "category": "Predmeti",
+      "word": "selotejp"
+    },
+    {
+      "id": "w-pre19",
+      "category": "Predmeti",
+      "word": "krejon"
+    },
+    {
+      "id": "w-pre20",
+      "category": "Predmeti",
+      "word": "flomaster"
+    },
+    {
+      "id": "w-pre21",
+      "category": "Predmeti",
+      "word": "klešta"
+    },
+    {
+      "id": "w-pre22",
+      "category": "Predmeti",
+      "word": "čekić"
+    },
+    {
+      "id": "w-pre23",
+      "category": "Predmeti",
+      "word": "šrafciger"
+    },
+    {
+      "id": "w-pre24",
+      "category": "Predmeti",
+      "word": "metar"
+    },
+    {
+      "id": "w-pre25",
+      "category": "Predmeti",
+      "word": "lopata"
+    },
+    {
+      "id": "w-pre26",
+      "category": "Predmeti",
+      "word": "grabulje"
+    },
+    {
+      "id": "w-pre27",
+      "category": "Predmeti",
+      "word": "kolica"
+    },
+    {
+      "id": "w-pre28",
+      "category": "Predmeti",
+      "word": "četka"
+    },
+    {
+      "id": "w-pre29",
+      "category": "Predmeti",
+      "word": "ekser"
+    },
+    {
+      "id": "w-pre30",
+      "category": "Predmeti",
+      "word": "vaga"
+    },
+    {
+      "id": "w-pre31",
+      "category": "Predmeti",
+      "word": "zvono"
+    },
+    {
+      "id": "w-pre32",
+      "category": "Predmeti",
+      "word": "ventilator"
+    },
+    {
+      "id": "w-pre33",
+      "category": "Predmeti",
+      "word": "baterija"
+    },
+    {
+      "id": "w-pre34",
+      "category": "Predmeti",
+      "word": "fen"
+    },
+    {
+      "id": "w-pre35",
+      "category": "Predmeti",
+      "word": "sveća"
+    },
+    {
+      "id": "w-pre36",
+      "category": "Predmeti",
+      "word": "novčanik"
+    },
+    {
+      "id": "w-pre37",
+      "category": "Predmeti",
+      "word": "novčić"
+    },
+    {
+      "id": "w-pre38",
+      "category": "Predmeti",
+      "word": "sijalica"
+    },
+    {
+      "id": "w-pre39",
+      "category": "Predmeti",
+      "word": "daljinski"
+    },
+    {
+      "id": "w-pre40",
+      "category": "Predmeti",
+      "word": "peščanik"
+    },
+    {
+      "id": "w-mes01",
+      "category": "Mesta",
+      "word": "tvrđava"
+    },
+    {
+      "id": "w-mes02",
+      "category": "Mesta",
+      "word": "koliba"
+    },
+    {
+      "id": "w-mes03",
+      "category": "Mesta",
+      "word": "svetionik"
+    },
+    {
+      "id": "w-mes04",
+      "category": "Mesta",
+      "word": "vetrenjača"
+    },
+    {
+      "id": "w-mes05",
+      "category": "Mesta",
+      "word": "iglo"
+    },
+    {
+      "id": "w-mes06",
+      "category": "Mesta",
+      "word": "toranj"
+    },
+    {
+      "id": "w-mes07",
+      "category": "Mesta",
+      "word": "piramida"
+    },
+    {
+      "id": "w-mes08",
+      "category": "Mesta",
+      "word": "tunel"
+    },
+    {
+      "id": "w-mes09",
+      "category": "Mesta",
+      "word": "vijadukt"
+    },
+    {
+      "id": "w-mes10",
+      "category": "Mesta",
+      "word": "fontana"
+    },
+    {
+      "id": "w-mes11",
+      "category": "Mesta",
+      "word": "pećina"
+    },
+    {
+      "id": "w-mes12",
+      "category": "Mesta",
+      "word": "farma"
+    },
+    {
+      "id": "w-mes13",
+      "category": "Mesta",
+      "word": "park"
+    },
+    {
+      "id": "w-mes14",
+      "category": "Mesta",
+      "word": "svetilište"
+    },
+    {
+      "id": "w-mes15",
+      "category": "Mesta",
+      "word": "pristanište"
+    },
+    {
+      "id": "w-mes16",
+      "category": "Mesta",
+      "word": "kamp"
+    },
+    {
+      "id": "w-mes17",
+      "category": "Mesta",
+      "word": "bazen"
+    },
+    {
+      "id": "w-mes18",
+      "category": "Mesta",
+      "word": "fabrika"
+    },
+    {
+      "id": "w-mes19",
+      "category": "Mesta",
+      "word": "radionica"
+    },
+    {
+      "id": "w-mes20",
+      "category": "Mesta",
+      "word": "mlin"
+    },
+    {
+      "id": "w-mes21",
+      "category": "Mesta",
+      "word": "pozorište"
+    },
+    {
+      "id": "w-mes22",
+      "category": "Mesta",
+      "word": "galerija"
+    },
+    {
+      "id": "w-mes23",
+      "category": "Mesta",
+      "word": "knjižara"
+    },
+    {
+      "id": "w-mes24",
+      "category": "Mesta",
+      "word": "ambulanta"
+    },
+    {
+      "id": "w-mes25",
+      "category": "Mesta",
+      "word": "cirkus"
+    },
+    {
+      "id": "w-mes26",
+      "category": "Mesta",
+      "word": "botanička bašta"
+    },
+    {
+      "id": "w-mes27",
+      "category": "Mesta",
+      "word": "pekara"
+    },
+    {
+      "id": "w-mes28",
+      "category": "Mesta",
+      "word": "poslastičarnica"
+    },
+    {
+      "id": "w-mes29",
+      "category": "Mesta",
+      "word": "muzej"
+    },
+    {
+      "id": "w-mes30",
+      "category": "Mesta",
+      "word": "akvarijum"
+    },
+    {
+      "id": "w-mes31",
+      "category": "Mesta",
+      "word": "biblioteka"
+    },
+    {
+      "id": "w-mes32",
+      "category": "Mesta",
+      "word": "autoput"
+    },
+    {
+      "id": "w-mes33",
+      "category": "Mesta",
+      "word": "igralište"
+    },
+    {
+      "id": "w-mes34",
+      "category": "Mesta",
+      "word": "raskrsnica"
+    },
+    {
+      "id": "w-mes35",
+      "category": "Mesta",
+      "word": "garaža"
+    },
+    {
+      "id": "w-mes36",
+      "category": "Mesta",
+      "word": "autobuska stanica"
+    },
+    {
+      "id": "w-mes37",
+      "category": "Mesta",
+      "word": "parking"
+    },
+    {
+      "id": "w-mes38",
+      "category": "Mesta",
+      "word": "apoteka"
+    },
+    {
+      "id": "w-mes39",
+      "category": "Mesta",
+      "word": "učionica"
+    },
+    {
+      "id": "w-mes40",
+      "category": "Mesta",
+      "word": "lift"
+    },
+    {
+      "id": "w-put01",
+      "category": "Putovanje",
+      "word": "vozna karta"
+    },
+    {
+      "id": "w-put02",
+      "category": "Putovanje",
+      "word": "turista"
+    },
+    {
+      "id": "w-put03",
+      "category": "Putovanje",
+      "word": "pasoš"
+    },
+    {
+      "id": "w-put04",
+      "category": "Putovanje",
+      "word": "šator"
+    },
+    {
+      "id": "w-put05",
+      "category": "Putovanje",
+      "word": "ležaljka"
+    },
+    {
+      "id": "w-put06",
+      "category": "Putovanje",
+      "word": "putokaz"
+    },
+    {
+      "id": "w-put07",
+      "category": "Putovanje",
+      "word": "fotoaparat"
+    },
+    {
+      "id": "w-put08",
+      "category": "Putovanje",
+      "word": "razglednica"
+    },
+    {
+      "id": "w-put09",
+      "category": "Putovanje",
+      "word": "prtljag"
+    },
+    {
+      "id": "w-put10",
+      "category": "Putovanje",
+      "word": "kamp prikolica"
+    },
+    {
+      "id": "w-put11",
+      "category": "Putovanje",
+      "word": "jedrilica"
+    },
+    {
+      "id": "w-put12",
+      "category": "Putovanje",
+      "word": "kanu"
+    },
+    {
+      "id": "w-put13",
+      "category": "Putovanje",
+      "word": "splav"
+    },
+    {
+      "id": "w-put14",
+      "category": "Putovanje",
+      "word": "katamaran"
+    },
+    {
+      "id": "w-put15",
+      "category": "Putovanje",
+      "word": "gliser"
+    },
+    {
+      "id": "w-put16",
+      "category": "Putovanje",
+      "word": "kajak"
+    },
+    {
+      "id": "w-put17",
+      "category": "Putovanje",
+      "word": "gondola"
+    },
+    {
+      "id": "w-put18",
+      "category": "Putovanje",
+      "word": "trajekt"
+    },
+    {
+      "id": "w-put19",
+      "category": "Putovanje",
+      "word": "sidro"
+    },
+    {
+      "id": "w-put20",
+      "category": "Putovanje",
+      "word": "veslo"
+    },
+    {
+      "id": "w-put21",
+      "category": "Putovanje",
+      "word": "dron"
+    },
+    {
+      "id": "w-put22",
+      "category": "Putovanje",
+      "word": "padobran"
+    },
+    {
+      "id": "w-put23",
+      "category": "Putovanje",
+      "word": "hidroavion"
+    },
+    {
+      "id": "w-put24",
+      "category": "Putovanje",
+      "word": "cepelin"
+    },
+    {
+      "id": "w-put25",
+      "category": "Putovanje",
+      "word": "paraglajder"
+    },
+    {
+      "id": "w-put26",
+      "category": "Putovanje",
+      "word": "satelit"
+    },
+    {
+      "id": "w-put27",
+      "category": "Putovanje",
+      "word": "pilot"
+    },
+    {
+      "id": "w-put28",
+      "category": "Putovanje",
+      "word": "pista"
+    },
+    {
+      "id": "w-put29",
+      "category": "Putovanje",
+      "word": "propeler"
+    },
+    {
+      "id": "w-put30",
+      "category": "Putovanje",
+      "word": "žičara"
+    },
+    {
+      "id": "w-put31",
+      "category": "Putovanje",
+      "word": "romobil"
+    },
+    {
+      "id": "w-put32",
+      "category": "Putovanje",
+      "word": "skejtbord"
+    },
+    {
+      "id": "w-put33",
+      "category": "Putovanje",
+      "word": "buldožer"
+    },
+    {
+      "id": "w-put34",
+      "category": "Putovanje",
+      "word": "kran"
+    },
+    {
+      "id": "w-put35",
+      "category": "Putovanje",
+      "word": "bager"
+    },
+    {
+      "id": "w-put36",
+      "category": "Putovanje",
+      "word": "kamion"
+    },
+    {
+      "id": "w-put37",
+      "category": "Putovanje",
+      "word": "lokomotiva"
+    },
+    {
+      "id": "w-put38",
+      "category": "Putovanje",
+      "word": "vagon"
+    },
+    {
+      "id": "w-put39",
+      "category": "Putovanje",
+      "word": "kočija"
+    },
+    {
+      "id": "w-put40",
+      "category": "Putovanje",
+      "word": "sanke"
+    },
+    {
+      "id": "w-pos01",
+      "category": "Zanimanja",
+      "word": "prodavac"
+    },
+    {
+      "id": "w-pos02",
+      "category": "Zanimanja",
+      "word": "krojač"
+    },
+    {
+      "id": "w-pos03",
+      "category": "Zanimanja",
+      "word": "obućar"
+    },
+    {
+      "id": "w-pos04",
+      "category": "Zanimanja",
+      "word": "pčelar"
+    },
+    {
+      "id": "w-pos05",
+      "category": "Zanimanja",
+      "word": "dimničar"
+    },
+    {
+      "id": "w-pos06",
+      "category": "Zanimanja",
+      "word": "moler"
+    },
+    {
+      "id": "w-pos07",
+      "category": "Zanimanja",
+      "word": "apotekar"
+    },
+    {
+      "id": "w-pos08",
+      "category": "Zanimanja",
+      "word": "zlatar"
+    },
+    {
+      "id": "w-pos09",
+      "category": "Zanimanja",
+      "word": "poslastičar"
+    },
+    {
+      "id": "w-pos10",
+      "category": "Zanimanja",
+      "word": "kovač"
+    },
+    {
+      "id": "w-pos11",
+      "category": "Zanimanja",
+      "word": "fotograf"
+    },
+    {
+      "id": "w-pos12",
+      "category": "Zanimanja",
+      "word": "kapetan"
+    },
+    {
+      "id": "w-pos13",
+      "category": "Zanimanja",
+      "word": "ronilac"
+    },
+    {
+      "id": "w-pos14",
+      "category": "Zanimanja",
+      "word": "poštar"
+    },
+    {
+      "id": "w-pos15",
+      "category": "Zanimanja",
+      "word": "arheolog"
+    },
+    {
+      "id": "w-pos16",
+      "category": "Zanimanja",
+      "word": "baštovan"
+    },
+    {
+      "id": "w-pos17",
+      "category": "Zanimanja",
+      "word": "učitelj"
+    },
+    {
+      "id": "w-pos18",
+      "category": "Zanimanja",
+      "word": "zidar"
+    },
+    {
+      "id": "w-pos19",
+      "category": "Zanimanja",
+      "word": "stolar"
+    },
+    {
+      "id": "w-pos20",
+      "category": "Zanimanja",
+      "word": "slikar"
+    },
+    {
+      "id": "w-pos21",
+      "category": "Zanimanja",
+      "word": "mađioničar"
+    },
+    {
+      "id": "w-pos22",
+      "category": "Zanimanja",
+      "word": "klovn"
+    },
+    {
+      "id": "w-pos23",
+      "category": "Zanimanja",
+      "word": "balerina"
+    },
+    {
+      "id": "w-pos24",
+      "category": "Zanimanja",
+      "word": "pijanista"
+    },
+    {
+      "id": "w-pos25",
+      "category": "Zanimanja",
+      "word": "dirigent"
+    },
+    {
+      "id": "w-pos26",
+      "category": "Zanimanja",
+      "word": "bubnjar"
+    },
+    {
+      "id": "w-pos27",
+      "category": "Zanimanja",
+      "word": "violinista"
+    },
+    {
+      "id": "w-pos28",
+      "category": "Zanimanja",
+      "word": "glumac"
+    },
+    {
+      "id": "w-pos29",
+      "category": "Zanimanja",
+      "word": "plesač"
+    },
+    {
+      "id": "w-pos30",
+      "category": "Zanimanja",
+      "word": "žongler"
+    },
+    {
+      "id": "w-pos31",
+      "category": "Zanimanja",
+      "word": "arhitekta"
+    },
+    {
+      "id": "w-pos32",
+      "category": "Zanimanja",
+      "word": "sudija"
+    },
+    {
+      "id": "w-pos33",
+      "category": "Zanimanja",
+      "word": "mehaničar"
+    },
+    {
+      "id": "w-pos34",
+      "category": "Zanimanja",
+      "word": "šofer"
+    },
+    {
+      "id": "w-pos35",
+      "category": "Zanimanja",
+      "word": "mašinovođa"
+    },
+    {
+      "id": "w-pos36",
+      "category": "Zanimanja",
+      "word": "ribar"
+    },
+    {
+      "id": "w-pos37",
+      "category": "Zanimanja",
+      "word": "farmer"
+    },
+    {
+      "id": "w-pos38",
+      "category": "Zanimanja",
+      "word": "naučnik"
+    },
+    {
+      "id": "w-pos39",
+      "category": "Zanimanja",
+      "word": "kosac"
+    },
+    {
+      "id": "w-pos40",
+      "category": "Zanimanja",
+      "word": "veterinar"
+    },
+    {
+      "id": "w-pri01",
+      "category": "Priroda",
+      "word": "vodopad"
+    },
+    {
+      "id": "w-pri02",
+      "category": "Priroda",
+      "word": "brdo"
+    },
+    {
+      "id": "w-pri03",
+      "category": "Priroda",
+      "word": "glečer"
+    },
+    {
+      "id": "w-pri04",
+      "category": "Priroda",
+      "word": "pustinja"
+    },
+    {
+      "id": "w-pri05",
+      "category": "Priroda",
+      "word": "peščara"
+    },
+    {
+      "id": "w-pri06",
+      "category": "Priroda",
+      "word": "kanjon"
+    },
+    {
+      "id": "w-pri07",
+      "category": "Priroda",
+      "word": "reka"
+    },
+    {
+      "id": "w-pri08",
+      "category": "Priroda",
+      "word": "talas"
+    },
+    {
+      "id": "w-pri09",
+      "category": "Priroda",
+      "word": "močvara"
+    },
+    {
+      "id": "w-pri10",
+      "category": "Priroda",
+      "word": "dolina"
+    },
+    {
+      "id": "w-pri11",
+      "category": "Priroda",
+      "word": "oblak"
+    },
+    {
+      "id": "w-pri12",
+      "category": "Priroda",
+      "word": "magla"
+    },
+    {
+      "id": "w-pri13",
+      "category": "Priroda",
+      "word": "kiša"
+    },
+    {
+      "id": "w-pri14",
+      "category": "Priroda",
+      "word": "pahuljica"
+    },
+    {
+      "id": "w-pri15",
+      "category": "Priroda",
+      "word": "grad"
+    },
+    {
+      "id": "w-pri16",
+      "category": "Priroda",
+      "word": "oluja"
+    },
+    {
+      "id": "w-pri17",
+      "category": "Priroda",
+      "word": "sunce"
+    },
+    {
+      "id": "w-pri18",
+      "category": "Priroda",
+      "word": "vetar"
+    },
+    {
+      "id": "w-pri19",
+      "category": "Priroda",
+      "word": "led"
+    },
+    {
+      "id": "w-pri20",
+      "category": "Priroda",
+      "word": "sneg"
+    },
+    {
+      "id": "w-pri21",
+      "category": "Priroda",
+      "word": "žir"
+    },
+    {
+      "id": "w-pri22",
+      "category": "Priroda",
+      "word": "šišarka"
+    },
+    {
+      "id": "w-pri23",
+      "category": "Priroda",
+      "word": "list"
+    },
+    {
+      "id": "w-pri24",
+      "category": "Priroda",
+      "word": "grana"
+    },
+    {
+      "id": "w-pri25",
+      "category": "Priroda",
+      "word": "panj"
+    },
+    {
+      "id": "w-pri26",
+      "category": "Priroda",
+      "word": "bor"
+    },
+    {
+      "id": "w-pri27",
+      "category": "Priroda",
+      "word": "hrast"
+    },
+    {
+      "id": "w-pri28",
+      "category": "Priroda",
+      "word": "palma"
+    },
+    {
+      "id": "w-pri29",
+      "category": "Priroda",
+      "word": "paprat"
+    },
+    {
+      "id": "w-pri30",
+      "category": "Priroda",
+      "word": "mahovina"
+    },
+    {
+      "id": "w-pri31",
+      "category": "Priroda",
+      "word": "ruža"
+    },
+    {
+      "id": "w-pri32",
+      "category": "Priroda",
+      "word": "lala"
+    },
+    {
+      "id": "w-pri33",
+      "category": "Priroda",
+      "word": "maslačak"
+    },
+    {
+      "id": "w-pri34",
+      "category": "Priroda",
+      "word": "detelina"
+    },
+    {
+      "id": "w-pri35",
+      "category": "Priroda",
+      "word": "jagoda"
+    },
+    {
+      "id": "w-pri36",
+      "category": "Priroda",
+      "word": "gnezdo"
+    },
+    {
+      "id": "w-pri37",
+      "category": "Priroda",
+      "word": "školjka"
+    },
+    {
+      "id": "w-pri38",
+      "category": "Priroda",
+      "word": "kamen"
+    },
+    {
+      "id": "w-pri39",
+      "category": "Priroda",
+      "word": "kristal"
+    },
+    {
+      "id": "w-pri40",
+      "category": "Priroda",
+      "word": "kometa"
+    },
+    {
+      "id": "w-igr01",
+      "category": "Sport i igra",
+      "word": "lopta"
+    },
+    {
+      "id": "w-igr02",
+      "category": "Sport i igra",
+      "word": "reket"
+    },
+    {
+      "id": "w-igr03",
+      "category": "Sport i igra",
+      "word": "mreža"
+    },
+    {
+      "id": "w-igr04",
+      "category": "Sport i igra",
+      "word": "gol"
+    },
+    {
+      "id": "w-igr05",
+      "category": "Sport i igra",
+      "word": "koš"
+    },
+    {
+      "id": "w-igr06",
+      "category": "Sport i igra",
+      "word": "medalja"
+    },
+    {
+      "id": "w-igr07",
+      "category": "Sport i igra",
+      "word": "pehar"
+    },
+    {
+      "id": "w-igr08",
+      "category": "Sport i igra",
+      "word": "zviždaljka"
+    },
+    {
+      "id": "w-igr09",
+      "category": "Sport i igra",
+      "word": "zastavica"
+    },
+    {
+      "id": "w-igr10",
+      "category": "Sport i igra",
+      "word": "štoperica"
+    },
+    {
+      "id": "w-igr11",
+      "category": "Sport i igra",
+      "word": "trampolina"
+    },
+    {
+      "id": "w-igr12",
+      "category": "Sport i igra",
+      "word": "teg"
+    },
+    {
+      "id": "w-igr13",
+      "category": "Sport i igra",
+      "word": "patika"
+    },
+    {
+      "id": "w-igr14",
+      "category": "Sport i igra",
+      "word": "skije"
+    },
+    {
+      "id": "w-igr15",
+      "category": "Sport i igra",
+      "word": "klizaljke"
+    },
+    {
+      "id": "w-igr16",
+      "category": "Sport i igra",
+      "word": "plivač"
+    },
+    {
+      "id": "w-igr17",
+      "category": "Sport i igra",
+      "word": "kaciga"
+    },
+    {
+      "id": "w-igr18",
+      "category": "Sport i igra",
+      "word": "dres"
+    },
+    {
+      "id": "w-igr19",
+      "category": "Sport i igra",
+      "word": "rukavica"
+    },
+    {
+      "id": "w-igr20",
+      "category": "Sport i igra",
+      "word": "peraja"
+    },
+    {
+      "id": "w-igr21",
+      "category": "Sport i igra",
+      "word": "klackalica"
+    },
+    {
+      "id": "w-igr22",
+      "category": "Sport i igra",
+      "word": "ljuljaška"
+    },
+    {
+      "id": "w-igr23",
+      "category": "Sport i igra",
+      "word": "tobogan"
+    },
+    {
+      "id": "w-igr24",
+      "category": "Sport i igra",
+      "word": "slagalica"
+    },
+    {
+      "id": "w-igr25",
+      "category": "Sport i igra",
+      "word": "klikeri"
+    },
+    {
+      "id": "w-igr26",
+      "category": "Sport i igra",
+      "word": "lastiš"
+    },
+    {
+      "id": "w-igr27",
+      "category": "Sport i igra",
+      "word": "kockica"
+    },
+    {
+      "id": "w-igr28",
+      "category": "Sport i igra",
+      "word": "lutka"
+    },
+    {
+      "id": "w-igr29",
+      "category": "Sport i igra",
+      "word": "plišanac"
+    },
+    {
+      "id": "w-igr30",
+      "category": "Sport i igra",
+      "word": "kreda"
+    },
+    {
+      "id": "w-igr31",
+      "category": "Sport i igra",
+      "word": "domine"
+    },
+    {
+      "id": "w-igr32",
+      "category": "Sport i igra",
+      "word": "šah"
+    },
+    {
+      "id": "w-igr33",
+      "category": "Sport i igra",
+      "word": "čigra"
+    },
+    {
+      "id": "w-igr34",
+      "category": "Sport i igra",
+      "word": "jojo"
+    },
+    {
+      "id": "w-igr35",
+      "category": "Sport i igra",
+      "word": "frizbi"
+    },
+    {
+      "id": "w-igr36",
+      "category": "Sport i igra",
+      "word": "vijača"
+    },
+    {
+      "id": "w-igr37",
+      "category": "Sport i igra",
+      "word": "obruč"
+    },
+    {
+      "id": "w-igr38",
+      "category": "Sport i igra",
+      "word": "pikado"
+    },
+    {
+      "id": "w-igr39",
+      "category": "Sport i igra",
+      "word": "badminton"
+    },
+    {
+      "id": "w-igr40",
+      "category": "Sport i igra",
+      "word": "kuglanje"
+    },
+    {
+      "id": "w-ode01",
+      "category": "Odeća i dodaci",
+      "word": "kaput"
+    },
+    {
+      "id": "w-ode02",
+      "category": "Odeća i dodaci",
+      "word": "jakna"
+    },
+    {
+      "id": "w-ode03",
+      "category": "Odeća i dodaci",
+      "word": "košulja"
+    },
+    {
+      "id": "w-ode04",
+      "category": "Odeća i dodaci",
+      "word": "pantalone"
+    },
+    {
+      "id": "w-ode05",
+      "category": "Odeća i dodaci",
+      "word": "čarape"
+    },
+    {
+      "id": "w-ode06",
+      "category": "Odeća i dodaci",
+      "word": "suknja"
+    },
+    {
+      "id": "w-ode07",
+      "category": "Odeća i dodaci",
+      "word": "haljina"
+    },
+    {
+      "id": "w-ode08",
+      "category": "Odeća i dodaci",
+      "word": "džemper"
+    },
+    {
+      "id": "w-ode09",
+      "category": "Odeća i dodaci",
+      "word": "prsluk"
+    },
+    {
+      "id": "w-ode10",
+      "category": "Odeća i dodaci",
+      "word": "majica"
+    },
+    {
+      "id": "w-ode11",
+      "category": "Odeća i dodaci",
+      "word": "bermude"
+    },
+    {
+      "id": "w-ode12",
+      "category": "Odeća i dodaci",
+      "word": "pidžama"
+    },
+    {
+      "id": "w-ode13",
+      "category": "Odeća i dodaci",
+      "word": "kecelja"
+    },
+    {
+      "id": "w-ode14",
+      "category": "Odeća i dodaci",
+      "word": "bademantil"
+    },
+    {
+      "id": "w-ode15",
+      "category": "Odeća i dodaci",
+      "word": "duks"
+    },
+    {
+      "id": "w-ode16",
+      "category": "Odeća i dodaci",
+      "word": "bluza"
+    },
+    {
+      "id": "w-ode17",
+      "category": "Odeća i dodaci",
+      "word": "kravata"
+    },
+    {
+      "id": "w-ode18",
+      "category": "Odeća i dodaci",
+      "word": "mašna"
+    },
+    {
+      "id": "w-ode19",
+      "category": "Odeća i dodaci",
+      "word": "kaiš"
+    },
+    {
+      "id": "w-ode20",
+      "category": "Odeća i dodaci",
+      "word": "tregeri"
+    },
+    {
+      "id": "w-ode21",
+      "category": "Odeća i dodaci",
+      "word": "ogrlica"
+    },
+    {
+      "id": "w-ode22",
+      "category": "Odeća i dodaci",
+      "word": "narukvica"
+    },
+    {
+      "id": "w-ode23",
+      "category": "Odeća i dodaci",
+      "word": "prsten"
+    },
+    {
+      "id": "w-ode24",
+      "category": "Odeća i dodaci",
+      "word": "minđuša"
+    },
+    {
+      "id": "w-ode25",
+      "category": "Odeća i dodaci",
+      "word": "broš"
+    },
+    {
+      "id": "w-ode26",
+      "category": "Odeća i dodaci",
+      "word": "biser"
+    },
+    {
+      "id": "w-ode27",
+      "category": "Odeća i dodaci",
+      "word": "kruna"
+    },
+    {
+      "id": "w-ode28",
+      "category": "Odeća i dodaci",
+      "word": "torbica"
+    },
+    {
+      "id": "w-ode29",
+      "category": "Odeća i dodaci",
+      "word": "lepeza"
+    },
+    {
+      "id": "w-ode30",
+      "category": "Odeća i dodaci",
+      "word": "šal"
+    },
+    {
+      "id": "w-ode31",
+      "category": "Odeća i dodaci",
+      "word": "papuče"
+    },
+    {
+      "id": "w-ode32",
+      "category": "Odeća i dodaci",
+      "word": "čizme"
+    },
+    {
+      "id": "w-ode33",
+      "category": "Odeća i dodaci",
+      "word": "sandale"
+    },
+    {
+      "id": "w-ode34",
+      "category": "Odeća i dodaci",
+      "word": "cipele"
+    },
+    {
+      "id": "w-ode35",
+      "category": "Odeća i dodaci",
+      "word": "pertla"
+    },
+    {
+      "id": "w-ode36",
+      "category": "Odeća i dodaci",
+      "word": "dugme"
+    },
+    {
+      "id": "w-ode37",
+      "category": "Odeća i dodaci",
+      "word": "kačket"
+    },
+    {
+      "id": "w-ode38",
+      "category": "Odeća i dodaci",
+      "word": "šešir"
+    },
+    {
+      "id": "w-ode39",
+      "category": "Odeća i dodaci",
+      "word": "kapa"
+    },
+    {
+      "id": "w-ode40",
+      "category": "Odeća i dodaci",
+      "word": "marama"
+    },
+    {
+      "id": "w-dom01",
+      "category": "U kući",
+      "word": "kada"
+    },
+    {
+      "id": "w-dom02",
+      "category": "U kući",
+      "word": "tuš"
+    },
+    {
+      "id": "w-dom03",
+      "category": "U kući",
+      "word": "sapun"
+    },
+    {
+      "id": "w-dom04",
+      "category": "U kući",
+      "word": "peškir"
+    },
+    {
+      "id": "w-dom05",
+      "category": "U kući",
+      "word": "ogledalo"
+    },
+    {
+      "id": "w-dom06",
+      "category": "U kući",
+      "word": "slavina"
+    },
+    {
+      "id": "w-dom07",
+      "category": "U kući",
+      "word": "lavabo"
+    },
+    {
+      "id": "w-dom08",
+      "category": "U kući",
+      "word": "sunđer"
+    },
+    {
+      "id": "w-dom09",
+      "category": "U kući",
+      "word": "češalj"
+    },
+    {
+      "id": "w-dom10",
+      "category": "U kući",
+      "word": "toalet papir"
+    },
+    {
+      "id": "w-dom11",
+      "category": "U kući",
+      "word": "tanjir"
+    },
+    {
+      "id": "w-dom12",
+      "category": "U kući",
+      "word": "viljuška"
+    },
+    {
+      "id": "w-dom13",
+      "category": "U kući",
+      "word": "kašika"
+    },
+    {
+      "id": "w-dom14",
+      "category": "U kući",
+      "word": "šolja"
+    },
+    {
+      "id": "w-dom15",
+      "category": "U kući",
+      "word": "čaša"
+    },
+    {
+      "id": "w-dom16",
+      "category": "U kući",
+      "word": "lonac"
+    },
+    {
+      "id": "w-dom17",
+      "category": "U kući",
+      "word": "tiganj"
+    },
+    {
+      "id": "w-dom18",
+      "category": "U kući",
+      "word": "rende"
+    },
+    {
+      "id": "w-dom19",
+      "category": "U kući",
+      "word": "cediljka"
+    },
+    {
+      "id": "w-dom20",
+      "category": "U kući",
+      "word": "oklagija"
+    },
+    {
+      "id": "w-dom21",
+      "category": "U kući",
+      "word": "frižider"
+    },
+    {
+      "id": "w-dom22",
+      "category": "U kući",
+      "word": "šporet"
+    },
+    {
+      "id": "w-dom23",
+      "category": "U kući",
+      "word": "mikser"
+    },
+    {
+      "id": "w-dom24",
+      "category": "U kući",
+      "word": "čajnik"
+    },
+    {
+      "id": "w-dom25",
+      "category": "U kući",
+      "word": "toster"
+    },
+    {
+      "id": "w-dom26",
+      "category": "U kući",
+      "word": "blender"
+    },
+    {
+      "id": "w-dom27",
+      "category": "U kući",
+      "word": "poklopac"
+    },
+    {
+      "id": "w-dom28",
+      "category": "U kući",
+      "word": "tegla"
+    },
+    {
+      "id": "w-dom29",
+      "category": "U kući",
+      "word": "flaša"
+    },
+    {
+      "id": "w-dom30",
+      "category": "U kući",
+      "word": "kuhinja"
+    },
+    {
+      "id": "w-dom31",
+      "category": "U kući",
+      "word": "jastuk"
+    },
+    {
+      "id": "w-dom32",
+      "category": "U kući",
+      "word": "ćebe"
+    },
+    {
+      "id": "w-dom33",
+      "category": "U kući",
+      "word": "tepih"
+    },
+    {
+      "id": "w-dom34",
+      "category": "U kući",
+      "word": "luster"
+    },
+    {
+      "id": "w-dom35",
+      "category": "U kući",
+      "word": "zavesa"
+    },
+    {
+      "id": "w-dom36",
+      "category": "U kući",
+      "word": "fotelja"
+    },
+    {
+      "id": "w-dom37",
+      "category": "U kući",
+      "word": "ormar"
+    },
+    {
+      "id": "w-dom38",
+      "category": "U kući",
+      "word": "polica"
+    },
+    {
+      "id": "w-dom39",
+      "category": "U kući",
+      "word": "kauč"
+    },
+    {
+      "id": "w-dom40",
+      "category": "U kući",
+      "word": "radijator"
+    }
+  ]
+}

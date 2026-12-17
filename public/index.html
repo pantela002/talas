@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="sr-Latn">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#172a72">
+  <title>Talas! — Igra za ekipu</title>
+  <link rel="icon" href="/logo.svg">
+  <link rel="preload" href="/title-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/text-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/app.css">
+  <script type="module" src="/app.js"></script>
+</head>
+<body>
+  <div id="sky" aria-hidden="true">
+    <svg class="sea" viewBox="0 0 1600 210" preserveAspectRatio="none">
+      <path fill="#1f79cd" d="M0 1q210 114 451 68t450 10 430-14Q1457 4 1600 40v180H0Z"/>
+      <path fill="#18a9cf" d="M0 33q220 106 482 55t452 10 420-17Q1480 30 1600 59v160H0Z"/>
+      <path fill="#46decf" d="M0 60q200 103 506 39t420 17 448-19Q1520 55 1600 78v140H0Z"/>
+      <path fill="#1361bb" d="M0 64q195 111 507 42t418 17 448-19Q1510 61 1600 84v130H0Z"/>
+      <path fill="#133d92" d="M0 113q217 95 469 41t449 15 426-12Q1525 89 1600 107v110H0Z"/>
+      <path fill="#172f78" d="M0 153q218 92 460 35t450 17 420-17Q1490 124 1600 146v80H0Z"/>
+    </svg>
+  </div>
+  <div id="app"></div>
+  <dialog id="modal"></dialog>
+  <div id="notice" role="status" aria-live="polite"></div>
+  <div id="net" role="alert" hidden>Povezivanje…</div>
+  <noscript>Uključi JavaScript da bi pokrenuo igru.</noscript>
+</body>
+</html>

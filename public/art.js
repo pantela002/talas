@@ -1,0 +1,80 @@
+import { COLORS } from './catalog.js';
+
+const icons = {
+  play: '<path fill="currentColor" d="M6 4v16l14-8Z"/>',
+  pause: '<path stroke-width="5" d="M7 5v14M17 5v14"/>',
+  tv: '<rect x="2" y="3" width="20" height="15" rx="3"/><path d="M7 21h10M12 18v3M10 8l5 3-5 3z"/>',
+  phone: '<rect x="5" y="2" width="14" height="20" rx="3"/><path d="M10 5h4M11 19h2"/>',
+  sound: '<path d="M3 9h4l5-5v16l-5-5H3ZM16 9q3 3 0 6m3-9q6 6 0 12"/>',
+  mute: '<path d="M3 9h4l5-5v16l-5-5H3ZM16 10l6 6m0-6-6 6"/>',
+  help: '<circle cx="12" cy="12" r="10"/><path d="M9 9a3 3 0 1 1 4 3l-1 1v1m0 3.2h.01"/>',
+  max: '<path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/>',
+  grid: '<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/>',
+  right: '<path d="M3 12h17M13 5l7 7-7 7"/>',
+  back: '<path d="M21 12H4m7-7-7 7 7 7"/>',
+  close: '<path d="m5 5 14 14M19 5 5 19"/>',
+  check: '<path d="m4 12 5 5L20 6" stroke-width="3"/>',
+  add: '<path d="M5 12h14M12 5v14"/>',
+  people: '<circle cx="9" cy="8" r="4"/><path d="M2 20v-1a7 6 0 0 1 14 0v1M16 4a4 4 0 0 1 0 8m3 2q3 1 3 6"/>',
+  gamepad: '<path d="M7 6h10q3 0 4 5l1 6q0 4-4 2l-3-3H9l-3 3q-4 2-4-2l1-6q1-5 4-5Z"/><path d="M6 11h4M8 9v4m7-1h.01M18 10h.01"/>',
+  settings: '<path d="M3 7h5m4 0h9M3 17h9m4 0h5"/><circle cx="10" cy="7" r="2.5"/><circle cx="14" cy="17" r="2.5"/>',
+  link: '<path d="m10 8 3-3a5 5 0 0 1 7 7l-3 3m-3 1-3 3a5 5 0 0 1-7-7l3-3m1 7 8-8"/>',
+  crown: '<path d="M4 17 2 6l5 4 5-7 5 7 5-4-2 11ZM5 21h14"/>',
+  trophy: '<path d="M6 3h12v7a6 6 0 0 1-12 0Zm0 2H2q0 7 4 7m12-7h4q0 7-4 7m-6 4v5m-4 0h8"/>',
+  again: '<path d="M3 11a9 9 0 1 1 2 7M3 4v7h7"/>',
+  exit: '<path d="M10 4H3v16h7m-1-8h12m-5-5 5 5-5 5"/>',
+  bot: '<rect x="3" y="7" width="18" height="13" rx="4"/><path d="M12 7V3M7.5 12v2m9-2v2M10 17h4M1 12v3m22-3v3"/>',
+  pearl: '<path d="M3 13c-3-9 4-8 5-8q4-6 8 0 7-1 5 8l-5 7H8ZM8 5l1 5m7-5-1 5"/><circle cx="12" cy="15" r="4"/>',
+  quiz: '<path d="M7 18H4a2 2 0 0 1-2-2V5q0-2 3-2h14q3 0 3 3v9q0 3-3 3h-6l-6 4Z"/><path d="M10 8a2.3 2.3 0 1 1 3 2.4L12 12m0 3h.01"/>',
+  island: '<path d="M2 20q9-7 20 0M12 16q2-6-2-10M2 10q0-5 8-4 6-7 11 3l-11-3M3 3q4-2 7 3-3 1-4 6m4-6q5 0 7 6"/>',
+  note: '<path d="M9 17V5l12-3v13M9 9l12-3"/><ellipse cx="5.5" cy="18" rx="3.5" ry="3"/><ellipse cx="17.5" cy="15" rx="3.5" ry="3"/>',
+  box: '<path d="m2 7 10-5 10 5v11l-10 5-10-5ZM2 7l10 5 10-5m-10 5v10M7 5l10 5v4"/>',
+  glass: '<path d="M4 8h16l-2 13H6ZM11 12l4-9h5M7 13h10"/><circle cx="6" cy="5" r="3"/>',
+  letters: '<path d="M2 18 8 5l6 13M4 14h8m3-5q7-3 7 2v7m0-5q-8-1-7 3 1 4 7 0"/>',
+  light: '<path d="m8 12-2 9h12l-2-9M6 12h12m-9 0V6h6v6m-8-6 5-4 5 4M5 8 1 10m18-2 4 2M8 16h8"/>',
+  fish: '<path d="M17 9Q8 1 2 12q6 11 15 3l5 3V6ZM7 11h.01m4-4q-3 4 0 10"/>',
+  pulse: '<path d="M2 12h4L9 3l5 18 3-9h5"/>',
+  arrows: '<path d="M3 7h17l-4-4m4 4-4 4M21 17H4l4-4m-4 4 4 4"/>',
+  treasure: '<path d="M3 11V9a5 5 0 0 1 5-5h8q5 0 5 5v11H3Zm0 0h18m-13 0V5m8 6V5"/><rect x="10" y="10" width="4" height="5" rx="1" fill="currentColor"/>',
+  sun: '<circle cx="12" cy="12" r="5" fill="currentColor"/><path d="M12 1v2m0 18v2M1 12h2m18 0h2M4 4l2 2m12 12 2 2m0-16-2 2M6 18l-2 2"/>',
+  star: '<path d="m12 2 3.1 6.1 6.9 1-5 4.8 1.2 7.1-6.2-3.4L5.8 21 7 14 2 9.1l6.9-1Z" fill="currentColor"/>',
+  moon: '<path d="M20 16a9.6 9.6 0 0 1-11-13 10 10 0 1 0 11 13Z" fill="currentColor"/>',
+  heart: '<path d="M12 21 4 13C-3 5 7 0 12 7 17 0 27 5 20 13Z" fill="currentColor"/>'
+};
+
+export function icon(name, size = 24) {
+  return `<svg aria-hidden="true" width="${size}" height="${size}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">${icons[name]}</svg>`;
+}
+
+export function esc(text) {
+  return String(text).replaceAll('&', '&amp;').replaceAll('<', '&lt;').replaceAll('>', '&gt;').replaceAll('"', '&quot;').replaceAll("'", '&#39;');
+}
+
+const hats = [
+  '<path fill="#ffd54c" d="m34 33-7-21 17 8 6-15 8 14 16-8-6 23Z"/>',
+  '<path fill="#57e5ca" d="M43 32q-4-13-19-20 27-4 30 17Q59 5 80 8 63 19 61 34Z"/>',
+  '<g fill="#ff716c"><path d="M28 42q-8-27 22-27 26 0 28 27Z"/><path d="M32 39q34-13 58-3-4 11-58 8Z"/></g>',
+  '<path fill="#fff5da" d="M23 37q-16-5-6-16 6-6 13 0 0-18 18-15 13 0 14 11 18-13 23 3 3 14-10 15l-3 8-49-2Z"/>',
+  '<g fill="#67b7ff"><path d="M24 39Q0 36 14 8q16 4 24 22m14 1Q80 0 87 16q7 22-17 28Z"/><path fill="#ffd852" d="m54 34 4-18 13-4-2 21Z"/></g>',
+  '<path fill="#ffb34a" d="M37 25Q24 1 48 13l7 5Q83-4 73 23L62 34Z"/><path fill="#ff716e" d="M14 43q35-17 70 0l-1 7q-30-13-69 0Z"/>',
+  '<path fill="#9174f5" d="M30 32q0-24 21-21 22-1 22 24Z"/><g fill="#fff6d5"><circle cx="26" cy="33" r="12"/><circle cx="74" cy="33" r="12"/></g>',
+  '<path fill="#7cd85e" d="M37 31 23 16l21 2L55 4l5 16 20 4-21 11Z"/><path fill="#fff7c1" d="m22 34 10-8 9 10-11 9Z"/>'
+];
+
+export function avatar(skin) {
+  const color = COLORS[skin];
+  const eyes = skin === 4 || skin === 5
+    ? '<path fill="#19204a" d="M22 52h56l-4 11q-9 10-20 0l-4-7-4 7q-10 10-21 0Z"/><path stroke="white" stroke-width="3" d="m31 60 4-4m24 4 4-4"/>'
+    : '<g fill="#181d46" stroke="none"><ellipse cx="35" cy="56" rx="6" ry="9"/><ellipse cx="65" cy="56" rx="6" ry="9"/></g><path stroke="white" stroke-width="4" d="M37 53h.1m30 0h.1"/>';
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100" class="avatar" aria-hidden="true">
+    <g stroke="#151c49" stroke-width="4.6" stroke-linecap="round" stroke-linejoin="round">
+      <path fill="${color}" d="M13 59Q13 24 50 24t37 35q0 10 5 16c11 13-7 21-18 10q-8 16-24 3-14 13-24-3C14 97-1 86 8 76q5-6 5-17Z"/>
+      <path stroke="white" opacity=".55" stroke-width="6" d="M22 48q3-9 10-11"/>
+      ${hats[skin]}${eyes}
+      <path d="M42 69q8 11 16 0" fill="none"/>
+      <path d="M24 67h5m42 0h5" stroke="#e74b65" opacity=".58" stroke-width="5"/>
+    </g></svg>`;
+}
+
+export const shapes = [COLORS[2], COLORS[1], COLORS[3], COLORS[0]];
+export const logo = `<img class="brand-icon" src="/logo.svg" alt=""><span class="brand-text">Talas!</span>`;
